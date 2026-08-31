@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mangroves — Global Context</title>
+
+  <style>
+    :root {
+      --cream: #FDEB9E;
+      --mint: #7AE2CF;
+      --teal: #077A7D;
+      --navy: #06202B;
+      --white: #FFFFFF;
+      --soft: #F7FBF9;
+      --muted: #46636A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--navy);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       PAGE
+    ========================== */
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: clamp(16px, 4vw, 52px);
+      padding-bottom: 145px;
+    }
+
+    .content {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      isolation: isolate;
+
+      display: flex;
+      align-items: center;
+
+      padding: clamp(28px, 5vw, 58px);
+      border-radius: 32px;
+
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      width: min(56%, 610px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      margin-bottom: 18px;
+      padding: 7px 14px;
+
+      border-radius: 100px;
+      background: var(--mint);
+      color: var(--navy);
+
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "●";
+      font-size: 0.65rem;
+    }
+
+    h1 {
+      max-width: 610px;
+
+      font-size: clamp(2.15rem, 5.3vw, 4.3rem);
+      line-height: 0.99;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-subtitle {
+      max-width: 550px;
+      margin-top: 18px;
+
+      color: #d9eeee;
+      font-size: clamp(0.96rem, 1.8vw, 1.12rem);
+    }
+
+    /* =========================
+       GLOBAL MANGROVE VECTOR
+    ========================== */
+
+    .hero-art {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+
+      width: min(48%, 550px);
+      height: 100%;
+
+      pointer-events: none;
+    }
+
+    .hero-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ocean {
+      fill: var(--teal);
+      opacity: 0.65;
+    }
+
+    .island {
+      fill: var(--mint);
+    }
+
+    .island-dark {
+      fill: var(--teal);
+    }
+
+    .tree {
+      fill: var(--mint);
+    }
+
+    .tree-light {
+      fill: var(--cream);
+    }
+
+    .trunk {
+      fill: var(--mint);
+    }
+
+    .root {
+      fill: none;
+      stroke: var(--mint);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .sun {
+      fill: var(--cream);
+    }
+
+    .map-dot {
+      fill: var(--cream);
+    }
+
+    .map-line {
+      fill: none;
+      stroke: var(--mint);
+      stroke-width: 3;
+      stroke-dasharray: 6 7;
+      opacity: 0.7;
+    }
+
+    .bird {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    /* =========================
+       GLOBAL STAT GRID
+    ========================== */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+
+      padding: clamp(23px, 3vw, 32px);
+
+      border-radius: 25px;
+      border: 2px solid rgba(6, 32, 43, 0.07);
+
+      background: var(--white);
+
+      box-shadow:
+        0 12px 35px rgba(6, 32, 43, 0.08);
+    }
+
+    .stat-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 12px;
+
+      color: var(--teal);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .label::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .stat-number {
+      color: var(--teal);
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+    }
+
+    .stat-unit {
+      margin-left: 7px;
+
+      color: var(--navy);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 850;
+    }
+
+    .stat-card h2 {
+      margin-top: 8px;
+
+      font-size: clamp(1.15rem, 2.3vw, 1.5rem);
+      line-height: 1.25;
+    }
+
+    .stat-card p {
+      margin-top: 7px;
+
+      color: var(--muted);
+      font-size: clamp(0.94rem, 1.6vw, 1.04rem);
+    }
+
+    /* =========================
+       DISTRIBUTION
+    ========================== */
+
+    .distribution {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1.3fr);
+      gap: 26px;
+      align-items: center;
+    }
+
+    .country-number {
+      color: var(--teal);
+      font-size: clamp(3rem, 7vw, 5rem);
+      line-height: 0.9;
+      font-weight: 950;
+      letter-spacing: -0.07em;
+    }
+
+    .country-number small {
+      display: block;
+      margin-top: 8px;
+
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .concentration {
+      min-width: 0;
+    }
+
+    .concentration-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .concentration-bar {
+      position: relative;
+
+      height: 25px;
+      margin-top: 13px;
+
+      overflow: hidden;
+      border-radius: 100px;
+      background: #e5eeee;
+    }
+
+    .concentration-fill {
+      width: 63%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+    }
+
+    .concentration-text {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+
+      margin-top: 7px;
+
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    /* =========================
+       TOP FIVE COUNTRIES
+    ========================== */
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+
+      margin-top: 19px;
+    }
+
+    .country {
+      min-width: 0;
+
+      padding: 17px 12px;
+
+      border-radius: 17px;
+      background: var(--soft);
+
+      text-align: center;
+      border: 1px solid rgba(7, 122, 125, 0.1);
+    }
+
+    .country-rank {
+      display: grid;
+      place-items: center;
+
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 9px;
+
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--navy);
+
+      font-weight: 950;
+    }
+
+    .country-name {
+      font-size: clamp(0.76rem, 1.5vw, 0.94rem);
+      font-weight: 850;
+      line-height: 1.2;
+    }
+
+    .top-five-note {
+      margin-top: 14px;
+
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    /* =========================
+       LOSS + DEFORESTATION
+    ========================== */
+
+    .loss-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+
+      margin-top: 18px;
+    }
+
+    .loss-box {
+      padding: 22px;
+
+      border-radius: 20px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .loss-box.accent {
+      background: var(--teal);
+    }
+
+    .loss-box h3 {
+      color: var(--mint);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .loss-box.accent h3 {
+      color: var(--cream);
+    }
+
+    .loss-value {
+      margin-top: 8px;
+
+      color: var(--cream);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -0.05em;
+    }
+
+    .loss-box.accent .loss-value {
+      color: var(--mint);
+    }
+
+    .loss-box p {
+      margin-top: 8px;
+
+      color: #d9eeee;
+      font-size: 0.9rem;
+    }
+
+    /* =========================
+       DRIVERS
+    ========================== */
+
+    .drivers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      margin-top: 18px;
+    }
+
+    .driver {
+      flex: 1 1 145px;
+      min-width: 0;
+
+      padding: 13px 15px;
+
+      border-radius: 14px;
+      background: var(--cream);
+
+      color: var(--navy);
+      text-align: center;
+
+      font-size: 0.88rem;
+      font-weight: 850;
+    }
+
+    /* =========================
+       SUMMARY
+    ========================== */
+
+    .summary {
+      position: relative;
+      overflow: hidden;
+
+      margin-top: 24px;
+      padding: clamp(25px, 4vw, 38px);
+
+      border-radius: 27px;
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .summary::after {
+      content: "0.5%";
+
+      position: absolute;
+      right: -18px;
+      bottom: -48px;
+
+      color: var(--mint);
+      opacity: 0.13;
+
+      font-size: clamp(6rem, 15vw, 12rem);
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .summary-content {
+      position: relative;
+      z-index: 2;
+      max-width: 830px;
+    }
+
+    .summary h2 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .summary p {
+      margin-top: 9px;
+
+      color: #efffff;
+      font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+    }
+
+    /* =========================
+       FLOATING NAVIGATION
+    ========================== */
+
+    .floating-nav {
+      position: fixed;
+      z-index: 100;
+
+      left: 50%;
+      bottom: 22px;
+
+      transform: translateX(-50%);
+
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      max-width: calc(100vw - 24px);
+      padding: 10px;
+
+      border-radius: 100px;
+      background: rgba(6, 32, 43, 0.97);
+
+      box-shadow:
+        0 14px 40px rgba(6, 32, 43, 0.3);
+    }
+
+    .nav-button {
+      min-width: 92px;
+      min-height: 46px;
+
+      padding: 9px 16px;
+      border: none;
+      border-radius: 100px;
+
+      background: var(--teal);
+      color: var(--white);
+
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 850;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .nav-button.home {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .nav-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 850px) {
+
+      .hero {
+        min-height: 480px;
+        align-items: flex-start;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+
+      .hero-art {
+        width: 100%;
+        height: 55%;
+        right: -5%;
+      }
+
+      .hero::after {
+        content: "";
+
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(6, 32, 43, 0) 25%,
+            rgba(6, 32, 43, 0.6) 100%
+          );
+
+        pointer-events: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card.wide {
+        grid-column: auto;
+      }
+
+      .distribution {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .country-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .loss-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .page {
+        padding: 13px;
+        padding-bottom: 125px;
+      }
+
+      .hero {
+        min-height: 520px;
+        padding: 25px 21px;
+        border-radius: 24px;
+      }
+
+      .hero-art {
+        width: 120%;
+        height: 51%;
+        right: -22%;
+        bottom: -2%;
+      }
+
+      .stats {
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .stat-card {
+        padding: 21px;
+        border-radius: 20px;
+      }
+
+      .country-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .country:last-child {
+        grid-column: 1 / -1;
+        width: 50%;
+        justify-self: center;
+      }
+
+      .summary {
+        margin-top: 14px;
+        border-radius: 20px;
+      }
+
+      .floating-nav {
+        bottom: 12px;
+        padding: 7px;
+        gap: 6px;
+      }
+
+      .nav-button {
+        min-width: 0;
+        min-height: 44px;
+        padding: 9px 14px;
+        font-size: 0.78rem;
+      }
+
+      .nav-button .label {
+        display: none;
+      }
+
+      .nav-icon {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+
+      .hero {
+        min-height: 535px;
+      }
+
+      .hero-art {
+        width: 132%;
+        right: -30%;
+      }
+
+      .country-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .country:last-child {
+        width: 100%;
+      }
+
+      .driver {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .nav-button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <div class="content">
+
+      <!-- =========================
+           HERO
+      ========================== -->
+
+      <section class="hero">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            Block 4 · Global Context
+          </div>
+
+          <h1>
+            Mangroves:
+            small area, global importance
+          </h1>
+
+          <p class="hero-subtitle">
+            Mangrove forests occupy only a tiny fraction of the
+            world's coastal and tropical forest area, yet they
+            span more than a hundred countries.
+          </p>
+
+        </div>
+
+
+        <!--
+          Vector illustration:
+          stylized global map + mangrove coastline
+        -->
+
+        <div class="hero-art" aria-hidden="true">
+
+          <svg
+            viewBox="0 0 560 420"
+            preserveAspectRatio="xMidYMax meet"
+          >
+
+            <!-- Sun -->
+            <circle
+              class="sun"
+              cx="425"
+              cy="75"
+              r="42"
+            />
+
+            <!-- Stylized world / coastline -->
+            <path
+              class="island"
+              d="
+                M265 190
+                C245 170 218 160 198 168
+                C180 175 166 168 152 180
+                C136 194 145 211 165 215
+                C184 220 192 238 211 238
+                C232 238 244 225 261 220
+                C277 215 284 202 265 190 Z
+              "
+            />
+
+            <path
+              class="island-dark"
+              d="
+                M325 155
+                C348 143 376 150 392 165
+                C405 178 427 180 436 195
+                C444 208 432 222 415 221
+                C396 220 389 238 369 236
+                C351 234 344 218 329 210
+                C313 202 305 184 325 155 Z
+              "
+            />
+
+            <path
+              class="island"
+              d="
+                M245 265
+                C262 252 279 254 290 266
+                C299 276 313 277 320 290
+                C327 303 316 315 302 315
+                C286 314 276 326 260 320
+                C244 314 233 295 245 265 Z
+              "
+            />
+
+            <!-- Global connection lines -->
+            <path
+              class="map-line"
+              d="M180 195 Q280 110 400 180"
+            />
+
+            <path
+              class="map-line"
+              d="M215 240 Q300 205 375 220"
+            />
+
+            <path
+              class="map-line"
+              d="M290 125 Q320 200 300 285"
+            />
+
+            <!-- Mangrove coastline -->
+            <path
+              class="trunk"
+              d="
+                M320 350
+                C322 316 319 290 329 260
+                C336 238 348 220 361 207
+                C345 235 346 270 350 300
+                C352 320 350 337 354 350
+                Z
+              "
+            />
+
+            <!-- Roots -->
+            <path
+              class="root"
+              d="M337 305 Q310 330 298 363"
+            />
+
+            <path
+              class="root"
+              d="M346 310 Q372 334 390 364"
+            />
+
+            <path
+              class="root"
+              d="M342 315 Q344 342 335 369"
+            />
+
+            <!-- Mangrove foliage -->
+            <ellipse
+              class="tree"
+              cx="290"
+              cy="225"
+              rx="65"
+              ry="35"
+              transform="rotate(-18 290 225)"
+            />
+
+            <ellipse
+              class="tree-light"
+              cx="355"
+              cy="200"
+              rx="70"
+              ry="38"
+              transform="rotate(18 355 200)"
+            />
+
+            <ellipse
+              class="tree"
+              cx="380"
+              cy="245"
+              rx="52"
+              ry="30"
+              transform="rotate(-8 380 245)"
+            />
+
+            <ellipse
+              class="tree-light"
+              cx="330"
+              cy="160"
+              rx="55"
+              ry="30"
+            />
+
+            <!-- Map location dots -->
+            <circle class="map-dot" cx="194" cy="194" r="5"/>
+            <circle class="map-dot" cx="360" cy="177" r="5"/>
+            <circle class="map-dot" cx="283" cy="284" r="5"/>
+            <circle class="map-dot" cx="421" cy="205" r="5"/>
+
+            <!-- Birds -->
+            <path
+              class="bird"
+              d="M405 125 Q418 113 431 125 Q444 113 457 125"
+            />
+
+            <path
+              class="bird"
+              d="M455 160 Q466 150 477 160 Q488 150 499 160"
+            />
+
+          </svg>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           KEY GLOBAL STATS
+      ========================== -->
+
+      <section class="stats">
+
+        <!-- Coverage -->
+
+        <article class="stat-card">
+
+          <div class="label">
+            Global Coverage
+          </div>
+
+          <div>
+            <span class="stat-number">0.5%</span>
+            <span class="stat-unit">coastal ocean area</span>
+          </div>
+
+          <h2>
+            Only a tiny fraction of coastal waters
+          </h2>
+
+          <p>
+            Mangroves cover just 0.5% of the global coastal
+            ocean area.
+          </p>
+
+        </article>
+
+
+        <!-- Tropical forests -->
+
+        <article class="stat-card">
+
+          <div class="label">
+            Tropical Forests
+          </div>
+
+          <div>
+            <span class="stat-number">0.7%</span>
+            <span class="stat-unit">of tropical forests</span>
+          </div>
+
+          <h2>
+            Small in area, disproportionately important
+          </h2>
+
+          <p>
+            Mangroves account for only 0.7% of tropical forest
+            area.
+          </p>
+
+        </article>
+
+
+        <!-- =========================
+             DISTRIBUTION
+        ========================== -->
+
+        <article class="stat-card wide">
+
+          <div class="label">
+            Global Distribution
+          </div>
+
+          <div class="distribution">
+
+            <div>
+
+              <div class="country-number">
+                118
+              </div>
+
+              <small>
+                countries with<br>
+                mangrove forests
+              </small>
+
+            </div>
+
+
+            <div class="concentration">
+
+              <div class="concentration-title">
+                63% of global mangroves are concentrated
+                in just 10 countries
+              </div>
+
+              <div class="concentration-bar">
+                <div class="concentration-fill"></div>
+              </div>
+
+              <div class="concentration-text">
+                <span>10 countries</span>
+                <span>63% of global area</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- =========================
+             TOP 5 COUNTRIES
+        ========================== -->
+
+        <article class="stat-card wide">
+
+          <div class="label">
+            Top 5 Countries
+          </div>
+
+          <h2>
+            Together they hold 47% of the global mangrove area
+          </h2>
+
+          <div class="country-grid">
+
+            <div class="country">
+
+              <div class="country-rank">1</div>
+
+              <div class="country-name">
+                Indonesia
+              </div>
+
+            </div>
+
+
+            <div class="country">
+
+              <div class="country-rank">2</div>
+
+              <div class="country-name">
+                Brazil
+              </div>
+
+            </div>
+
+
+            <div class="country">
+
+              <div class="country-rank">3</div>
+
+              <div class="country-name">
+                Nigeria
+              </div>
+
+            </div>
+
+
+            <div class="country">
+
+              <div class="country-rank">4</div>
+
+              <div class="country-name">
+                Mexico
+              </div>
+
+            </div>
+
+
+            <div class="country">
+
+              <div class="country-rank">5</div>
+
+              <div class="country-name">
+                Australia
+              </div>
+
+            </div>
+
+          </div>
+
+          <p class="top-five-note">
+            These five countries alone account for nearly half
+            of the world's mangrove area.
+          </p>
+
+        </article>
+
+
+        <!-- =========================
+             GLOBAL LOSS
+        ========================== -->
+
+        <article class="stat-card wide">
+
+          <div class="label">
+            Global Mangrove Loss
+          </div>
+
+          <div class="loss-grid">
+
+            <div class="loss-box">
+
+              <h3>
+                Net Loss
+              </h3>
+
+              <div class="loss-value">
+                0.284 million ha
+              </div>
+
+              <p>
+                Global net mangrove loss reported by FAO (2023).
+              </p>
+
+            </div>
+
+
+            <div class="loss-box accent">
+
+              <h3>
+                Annual Deforestation
+              </h3>
+
+              <div class="loss-value">
+                0.1–0.2 million ha
+              </div>
+
+              <p>
+                Estimated mangrove area lost each year.
+              </p>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- =========================
+             LOSS DRIVERS
+        ========================== -->
+
+        <article class="stat-card wide">
+
+          <div class="label">
+            Main Drivers of Loss
+          </div>
+
+          <h2>
+            Human land-use pressure is a major threat
+          </h2>
+
+          <div class="drivers">
+
+            <div class="driver">
+              🌾 Farming
+            </div>
+
+            <div class="driver">
+              🦐 Aquaculture
+            </div>
+
+            <div class="driver">
+              🦐 Shrimp farming
+            </div>
+
+            <div class="driver">
+              🏙 Urban settlement
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- =========================
+           SUMMARY
+      ========================== -->
+
+      <section class="summary">
+
+        <div class="summary-content">
+
+          <h2>
+            Mangroves are globally rare and increasingly pressured.
+          </h2>
+
+          <p>
+            Despite occupying a very small share of coastal and
+            tropical forest area, mangroves are distributed across
+            118 countries. Their continued loss is driven largely
+            by land-use changes including farming, aquaculture,
+            shrimp farming and urban settlement.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- =========================
+       FLOATING NAVIGATION
+  ========================== -->
+
+  <nav
+    class="floating-nav"
+    aria-label="Study navigation"
+  >
+
+    <button
+      class="nav-button home"
+      type="button"
+      onclick="goHome()"
+      aria-label="Home"
+    >
+      <span class="nav-icon">⌂</span>
+      <span class="label">Home</span>
+    </button>
+
+
+    <button
+      class="nav-button"
+      type="button"
+      onclick="goBack()"
+      aria-label="Previous block"
+    >
+      <span class="nav-icon">←</span>
+      <span class="label">Back</span>
+    </button>
+
+
+    <button
+      class="nav-button"
+      type="button"
+      onclick="goNext()"
+      aria-label="Next block"
+    >
+      <span class="label">Next</span>
+      <span class="nav-icon">→</span>
+    </button>
+
+  </nav>
+
+
+  <script>
+
+    /*
+      Update these filenames when the complete
+      study HTML pages are available.
+    */
+
+    const HOME_PAGE = "main.html";
+    const NEXT_PAGE = "5.html";
+    const BACK_PAGE = "3.html";
+
+
+    function goHome() {
+      window.location.href = HOME_PAGE;
+    }
+
+
+    function goNext() {
+      window.location.href = NEXT_PAGE;
+    }
+
+
+    function goBack() {
+      window.location.href = BACK_PAGE;
+    }
+
+  </script>
+
+</body>
+</html>

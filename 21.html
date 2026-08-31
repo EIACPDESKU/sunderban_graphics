@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Block 21 — Annual NDVI vs Climate Correlations</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F4FBF9;
+  --muted:#587078;
+  --red:#D96C5F;
+  --line:rgba(6,32,43,.10);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:clamp(14px,4vw,48px)
+           clamp(14px,4vw,48px)
+           145px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:570px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,60px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:8;
+  width:min(52%,570px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.73rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.55rem;
+}
+
+h1{
+  max-width:610px;
+
+  font-size:clamp(2.25rem,5.7vw,4.6rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+
+.hero-subtitle{
+  max-width:510px;
+  margin-top:21px;
+
+  color:#D8EEEE;
+  font-size:clamp(.95rem,1.8vw,1.1rem);
+}
+
+
+/* =====================================================
+   HERO VECTOR GRAPHIC
+===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-2%;
+  bottom:0;
+
+  width:min(65%,740px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.sun{
+  fill:var(--cream);
+}
+
+.water{
+  fill:var(--teal);
+}
+
+.water-line{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:5;
+  stroke-linecap:round;
+}
+
+.mangrove{
+  fill:var(--mint);
+}
+
+.mangrove-dark{
+  fill:var(--teal);
+}
+
+.panel{
+  fill:rgba(7,122,125,.88);
+  stroke:var(--mint);
+  stroke-width:2;
+}
+
+.chart-grid{
+  stroke:#D8EEEE;
+  stroke-width:1;
+  opacity:.18;
+}
+
+.chart-label{
+  fill:#D8EEEE;
+  font-family:Inter,Arial,sans-serif;
+  font-weight:800;
+}
+
+.chart-line{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.chart-line-alt{
+  fill:none;
+  stroke:var(--cream);
+  stroke-width:5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.chart-dot{
+  fill:var(--cream);
+  stroke:var(--navy);
+  stroke-width:3;
+}
+
+
+/* =====================================================
+   GENERAL CARDS
+===================================================== */
+
+.card{
+  margin-top:24px;
+
+  padding:clamp(22px,4vw,36px);
+
+  border:2px solid var(--line);
+  border-radius:27px;
+
+  background:var(--white);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+
+  width:9px;
+  height:9px;
+
+  flex:0 0 9px;
+
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.card h2{
+  margin-top:10px;
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.2;
+}
+
+.intro{
+  max-width:850px;
+
+  margin-top:9px;
+
+  color:var(--muted);
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* =====================================================
+   CORRELATION GRID
+===================================================== */
+
+.correlation-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap:18px;
+
+  margin-top:30px;
+}
+
+.correlation-card{
+  position:relative;
+  overflow:hidden;
+
+  min-width:0;
+
+  padding:26px;
+
+  border-radius:23px;
+
+  background:var(--soft);
+
+  border:1px solid rgba(6,32,43,.06);
+}
+
+.correlation-card::after{
+  position:absolute;
+
+  right:-20px;
+  bottom:-35px;
+
+  font-size:7rem;
+  font-weight:950;
+  line-height:1;
+
+  opacity:.10;
+}
+
+.correlation-card.precipitation::after{
+  content:"≈";
+  color:var(--teal);
+}
+
+.correlation-card.lst::after{
+  content:"°";
+  color:var(--red);
+}
+
+.correlation-card.air::after{
+  content:"↑";
+  color:var(--teal);
+}
+
+.card-top{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.icon{
+  width:45px;
+  height:45px;
+
+  display:grid;
+  place-items:center;
+
+  flex:0 0 45px;
+
+  border-radius:14px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:1.3rem;
+  font-weight:950;
+}
+
+.lst .icon{
+  background:var(--cream);
+}
+
+.card-name{
+  flex:1;
+
+  font-size:1.05rem;
+  font-weight:950;
+}
+
+.correlation-main{
+  position:relative;
+  z-index:2;
+
+  margin-top:25px;
+}
+
+.percent{
+  color:var(--teal);
+
+  font-size:clamp(2.4rem,5vw,3.6rem);
+  line-height:1;
+  font-weight:950;
+  letter-spacing:-.06em;
+}
+
+.lst .percent{
+  color:var(--red);
+}
+
+.percent-label{
+  margin-top:6px;
+
+  color:var(--muted);
+
+  font-size:.8rem;
+  font-weight:800;
+}
+
+
+/* =====================================================
+   CORRELATION BARS
+===================================================== */
+
+.corr-bars{
+  margin-top:22px;
+}
+
+.bar-row{
+  margin-top:12px;
+}
+
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+
+  margin-bottom:6px;
+
+  color:var(--muted);
+
+  font-size:.72rem;
+  font-weight:850;
+}
+
+.bar{
+  height:11px;
+
+  overflow:hidden;
+
+  border-radius:100px;
+
+  background:#DDE9E8;
+}
+
+.fill{
+  height:100%;
+  border-radius:100px;
+}
+
+.positive{
+  background:var(--teal);
+}
+
+.negative{
+  background:var(--red);
+}
+
+.precip-positive{
+  width:76%;
+}
+
+.precip-negative{
+  width:6%;
+}
+
+.lst-negative{
+  width:56%;
+}
+
+.lst-positive{
+  width:44%;
+}
+
+.air-positive{
+  width:78%;
+}
+
+.air-negative{
+  width:8%;
+}
+
+
+/* =====================================================
+   EXCEPTION / REGIONAL NOTES
+===================================================== */
+
+.note{
+  position:relative;
+  z-index:2;
+
+  margin-top:18px;
+  padding:11px 13px;
+
+  border-radius:13px;
+
+  background:var(--white);
+
+  color:var(--muted);
+
+  font-size:.76rem;
+  line-height:1.45;
+}
+
+.note strong{
+  color:var(--navy);
+}
+
+.note.warning{
+  border-left:4px solid var(--red);
+}
+
+.note.highlight{
+  border-left:4px solid var(--teal);
+}
+
+
+/* =====================================================
+   REGIONAL CLIMATE MAP-STYLE PANEL
+===================================================== */
+
+.regional{
+  margin-top:25px;
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1.15fr)
+    minmax(260px,.85fr);
+
+  gap:20px;
+}
+
+.region-map{
+  position:relative;
+  overflow:hidden;
+
+  min-height:300px;
+
+  padding:27px;
+
+  border-radius:23px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.region-map h3{
+  position:relative;
+  z-index:3;
+
+  color:var(--cream);
+
+  font-size:1.25rem;
+}
+
+.region-map p{
+  position:relative;
+  z-index:3;
+
+  max-width:450px;
+
+  margin-top:6px;
+
+  color:#D8EEEE;
+
+  font-size:.85rem;
+}
+
+
+/* Abstract Sundarbans map */
+
+.map-shape{
+  position:absolute;
+
+  right:7%;
+  bottom:15%;
+
+  width:68%;
+  height:45%;
+
+  transform:rotate(-5deg);
+
+  border-radius:
+    55% 45% 38% 62% /
+    55% 38% 62% 45%;
+
+  background:var(--teal);
+
+  opacity:.9;
+}
+
+.map-shape::before,
+.map-shape::after{
+  content:"";
+
+  position:absolute;
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.map-shape::before{
+  width:80px;
+  height:34px;
+
+  left:12%;
+  top:28%;
+
+  transform:rotate(-15deg);
+}
+
+.map-shape::after{
+  width:100px;
+  height:30px;
+
+  right:12%;
+  bottom:18%;
+
+  transform:rotate(12deg);
+}
+
+.region-dot{
+  position:absolute;
+
+  width:17px;
+  height:17px;
+
+  border:3px solid var(--navy);
+  border-radius:50%;
+
+  background:var(--cream);
+
+  box-shadow:0 0 0 6px rgba(122,226,207,.18);
+}
+
+.dot-south{
+  right:30%;
+  bottom:27%;
+}
+
+.dot-central{
+  right:49%;
+  bottom:42%;
+
+  background:var(--red);
+}
+
+.dot-west{
+  right:67%;
+  bottom:47%;
+}
+
+.region-legend{
+  position:absolute;
+  z-index:4;
+
+  left:27px;
+  bottom:23px;
+
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.legend{
+  display:flex;
+  align-items:center;
+  gap:6px;
+
+  padding:5px 9px;
+
+  border-radius:100px;
+
+  background:rgba(255,255,255,.10);
+
+  font-size:.66rem;
+  font-weight:800;
+}
+
+.legend-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.legend-dot.red{
+  background:var(--red);
+}
+
+
+/* =====================================================
+   KEY REGIONAL STATISTICS
+===================================================== */
+
+.region-stats{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.stat{
+  padding:20px;
+
+  border-radius:20px;
+
+  background:var(--soft);
+}
+
+.stat strong{
+  display:block;
+
+  color:var(--teal);
+
+  font-size:1.8rem;
+  line-height:1;
+  font-weight:950;
+}
+
+.stat span{
+  display:block;
+
+  margin-top:7px;
+
+  color:var(--muted);
+
+  font-size:.78rem;
+  font-weight:750;
+}
+
+
+/* =====================================================
+   INTERPRETATION
+===================================================== */
+
+.interpretation{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,38px);
+
+  border-radius:26px;
+
+  background:var(--teal);
+  color:var(--white);
+}
+
+.interpretation::after{
+  content:"↔";
+
+  position:absolute;
+
+  right:5px;
+  bottom:-60px;
+
+  color:var(--mint);
+  opacity:.14;
+
+  font-size:12rem;
+  font-weight:950;
+  line-height:1;
+}
+
+.interpretation-content{
+  position:relative;
+  z-index:2;
+
+  max-width:900px;
+}
+
+.interpretation h2{
+  color:var(--cream);
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.25;
+}
+
+.interpretation p{
+  margin-top:10px;
+
+  color:#EFFFFC;
+
+  font-size:clamp(.94rem,1.8vw,1.06rem);
+}
+
+.takeaways{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+
+  margin-top:21px;
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+
+  padding:8px 12px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.73rem;
+  font-weight:900;
+}
+
+.pill::before{
+  content:"✓";
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:
+    0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:620px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:59%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.78) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .correlation-grid{
+    grid-template-columns:1fr;
+  }
+
+  .regional{
+    grid-template-columns:1fr;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:
+      13px
+      13px
+      135px;
+  }
+
+  .hero{
+    min-height:650px;
+    padding:25px 21px;
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:56%;
+    right:-34%;
+  }
+
+  .card{
+    margin-top:15px;
+    padding:21px;
+    border-radius:21px;
+  }
+
+  .correlation-grid{
+    gap:14px;
+    margin-top:23px;
+  }
+
+  .regional{
+    margin-top:18px;
+  }
+
+  .region-map{
+    min-height:310px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+    padding:9px 14px;
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:665px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+
+  .correlation-card{
+    padding:22px;
+  }
+
+  .region-map{
+    min-height:330px;
+    padding:22px;
+  }
+
+  .map-shape{
+    width:78%;
+    right:4%;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 21 · Climate Relationships
+    </div>
+
+    <h1>
+      Annual NDVI<br>
+      vs Climate
+    </h1>
+
+    <p class="hero-subtitle">
+      How precipitation, land-surface temperature and air
+      temperature relate to vegetation greenness across the
+      Sundarbans.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       RELATABLE VECTOR GRAPHIC
+  ==================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 700 500"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Sun -->
+
+      <circle
+        class="sun"
+        cx="605"
+        cy="62"
+        r="34"
+      />
+
+
+      <!-- Main correlation panel -->
+
+      <rect
+        class="panel"
+        x="28"
+        y="35"
+        width="320"
+        height="205"
+        rx="25"
+      />
+
+      <text
+        class="chart-label"
+        x="52"
+        y="67"
+        font-size="11"
+      >
+        CLIMATE ↔ NDVI
+      </text>
+
+
+      <!-- Grid -->
+
+      <line
+        class="chart-grid"
+        x1="55" y1="195"
+        x2="320" y2="195"
+      />
+
+      <line
+        class="chart-grid"
+        x1="55" y1="155"
+        x2="320" y2="155"
+      />
+
+      <line
+        class="chart-grid"
+        x1="55" y1="115"
+        x2="320" y2="115"
+      />
+
+      <line
+        class="chart-grid"
+        x1="55" y1="75"
+        x2="320" y2="75"
+      />
+
+
+      <!-- Precipitation positive -->
+
+      <path
+        class="chart-line"
+        d="
+          M60 185
+          C92 177 115 165 143 151
+          C173 136 200 121 226 101
+          C254 81 286 64 317 49
+        "
+      />
+
+
+      <!-- LST contrasting relationship -->
+
+      <path
+        class="chart-line-alt"
+        d="
+          M60 75
+          C90 86 118 101 145 119
+          C174 139 197 153 226 169
+          C255 184 285 191 317 195
+        "
+      />
+
+
+      <circle class="chart-dot" cx="60" cy="185" r="6"/>
+      <circle class="chart-dot" cx="143" cy="151" r="6"/>
+      <circle class="chart-dot" cx="226" cy="101" r="6"/>
+      <circle class="chart-dot" cx="317" cy="49" r="6"/>
+
+
+      <text
+        class="chart-label"
+        x="53"
+        y="224"
+        font-size="9"
+      >
+        LOWER CLIMATE INPUT
+      </text>
+
+      <text
+        class="chart-label"
+        x="215"
+        y="224"
+        font-size="9"
+      >
+        HIGHER
+      </text>
+
+
+      <!-- 76% panel -->
+
+      <rect
+        class="panel"
+        x="430"
+        y="105"
+        width="210"
+        height="132"
+        rx="24"
+      />
+
+      <text
+        class="chart-label"
+        x="453"
+        y="135"
+        font-size="10"
+      >
+        PRECIPITATION
+      </text>
+
+      <text
+        x="453"
+        y="184"
+        fill="#FDEB9E"
+        font-size="38"
+        font-family="Inter,Arial,sans-serif"
+        font-weight="950"
+      >
+        76%
+      </text>
+
+      <text
+        class="chart-label"
+        x="453"
+        y="214"
+        font-size="9"
+      >
+        POSITIVE NDVI RELATION
+      </text>
+
+
+      <!-- Mangrove landscape -->
+
+      <path
+        class="water"
+        d="
+          M0 392
+          C76 368 136 413 210 389
+          C284 365 344 411 419 387
+          C495 363 568 403 700 374
+          L700 500
+          L0 500Z
+        "
+      />
+
+
+      <!-- Mangroves -->
+
+      <g transform="translate(355 267)">
+
+        <rect
+          class="mangrove-dark"
+          x="28"
+          y="73"
+          width="10"
+          height="82"
+          rx="5"
+        />
+
+        <circle
+          class="mangrove"
+          cx="33"
+          cy="57"
+          r="37"
+        />
+
+        <circle
+          class="mangrove"
+          cx="2"
+          cy="73"
+          r="22"
+        />
+
+        <circle
+          class="mangrove"
+          cx="64"
+          cy="72"
+          r="23"
+        />
+
+      </g>
+
+
+      <g transform="translate(480 286)">
+
+        <rect
+          class="mangrove-dark"
+          x="24"
+          y="65"
+          width="9"
+          height="70"
+          rx="4"
+        />
+
+        <circle
+          class="mangrove"
+          cx="29"
+          cy="50"
+          r="31"
+        />
+
+        <circle
+          class="mangrove"
+          cx="4"
+          cy="64"
+          r="19"
+        />
+
+        <circle
+          class="mangrove"
+          cx="54"
+          cy="64"
+          r="20"
+        />
+
+      </g>
+
+
+      <g transform="translate(590 304)">
+
+        <rect
+          class="mangrove-dark"
+          x="22"
+          y="58"
+          width="8"
+          height="62"
+          rx="4"
+        />
+
+        <circle
+          class="mangrove"
+          cx="26"
+          cy="45"
+          r="27"
+        />
+
+        <circle
+          class="mangrove"
+          cx="5"
+          cy="58"
+          r="17"
+        />
+
+        <circle
+          class="mangrove"
+          cx="47"
+          cy="58"
+          r="18"
+        />
+
+      </g>
+
+
+      <!-- Water waves -->
+
+      <path
+        class="water-line"
+        d="
+          M65 430
+          C135 410 195 450 270 427
+          C341 405 401 450 474 426
+          C540 405 601 442 674 419
+        "
+      />
+
+      <path
+        class="water-line"
+        d="
+          M110 465
+          C170 446 230 480 292 461
+          C353 441 414 481 475 461
+          C535 442 593 470 652 452
+        "
+      />
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRODUCTION
+===================================================== -->
+
+<section class="card">
+
+  <div class="label">
+    Correlation Overview
+  </div>
+
+  <h2>
+    Climate variables do not influence NDVI uniformly
+  </h2>
+
+  <p class="intro">
+    The annual correlation analysis reveals three distinct
+    relationships. Precipitation is predominantly positive,
+    LST is predominantly negative, while air temperature has
+    a broadly positive association with vegetation greenness.
+    Spatial exceptions highlight the importance of local
+    environmental conditions.
+  </p>
+
+
+  <!-- ===================================================
+       THREE CORRELATION CARDS
+  ==================================================== -->
+
+  <div class="correlation-grid">
+
+
+    <!-- Precipitation -->
+
+    <article class="correlation-card precipitation">
+
+      <div class="card-top">
+
+        <div class="icon">
+          ≈
+        </div>
+
+        <div class="card-name">
+          Precipitation ↔ NDVI
+        </div>
+
+      </div>
+
+
+      <div class="correlation-main">
+
+        <div class="percent">
+          76%
+        </div>
+
+        <div class="percent-label">
+          of pixels show a positive correlation
+        </div>
+
+
+        <div class="corr-bars">
+
+          <div class="bar-row">
+
+            <div class="bar-label">
+              <span>Positive</span>
+              <strong>76%</strong>
+            </div>
+
+            <div class="bar">
+              <div class="fill positive precip-positive"></div>
+            </div>
+
+          </div>
+
+
+          <div class="bar-row">
+
+            <div class="bar-label">
+              <span>Southwest negative</span>
+              <strong>6%</strong>
+            </div>
+
+            <div class="bar">
+              <div class="fill negative precip-negative"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="note highlight">
+          <strong>Exception:</strong>
+          the southwest contains a small area where the
+          precipitation–NDVI relationship is negative.
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- LST -->
+
+    <article class="correlation-card lst">
+
+      <div class="card-top">
+
+        <div class="icon">
+          °
+        </div>
+
+        <div class="card-name">
+          LST ↔ NDVI
+        </div>
+
+      </div>
+
+
+      <div class="correlation-main">
+
+        <div class="percent">
+          56%
+        </div>
+
+        <div class="percent-label">
+          of pixels show a negative correlation
+        </div>
+
+
+        <div class="corr-bars">
+
+          <div class="bar-row">
+
+            <div class="bar-label">
+              <span>Negative</span>
+              <strong>56%</strong>
+            </div>
+
+            <div class="bar">
+              <div class="fill negative lst-negative"></div>
+            </div>
+
+          </div>
+
+
+          <div class="bar-row">
+
+            <div class="bar-label">
+              <span>Positive</span>
+              <strong>44%</strong>
+            </div>
+
+            <div class="bar">
+              <div class="fill positive lst-positive"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="note warning">
+          The mixed response suggests that warming does not
+          affect all parts of the mangrove ecosystem equally.
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- Air Temperature -->
+
+    <article class="correlation-card air">
+
+      <div class="card-top">
+
+        <div class="icon">
+          ↑
+        </div>
+
+        <div class="card-name">
+          Air Temperature ↔ NDVI
+        </div>
+
+      </div>
+
+
+      <div class="correlation-main">
+
+        <div class="percent">
+          78%
+        </div>
+
+        <div class="percent-label">
+          of pixels show a positive correlation
+        </div>
+
+
+        <div class="corr-bars">
+
+          <div class="bar-row">
+
+            <div class="bar-label">
+              <span>Positive</span>
+              <strong>78%</strong>
+            </div>
+
+            <div class="bar">
+              <div class="fill positive air-positive"></div>
+            </div>
+
+          </div>
+
+
+          <div class="bar-row">
+
+            <div class="bar-label">
+              <span>Central negative</span>
+              <strong>8%</strong>
+            </div>
+
+            <div class="bar">
+              <div class="fill negative air-negative"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="note highlight">
+          <strong>Possible mechanism:</strong>
+          warmer air may enhance photosynthetic activity
+          in some areas.
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+
+  <!-- ===================================================
+       REGIONAL DIFFERENCES
+  ==================================================== -->
+
+  <div class="regional">
+
+
+    <div class="region-map">
+
+      <h3>
+        Spatially variable climate response
+      </h3>
+
+      <p>
+        The same climate variable can have different
+        relationships with NDVI across different parts
+        of the Sundarbans.
+      </p>
+
+
+      <!-- Stylized landscape/map -->
+
+      <div class="map-shape">
+
+        <div class="region-dot dot-south"></div>
+        <div class="region-dot dot-central"></div>
+        <div class="region-dot dot-west"></div>
+
+      </div>
+
+
+      <div class="region-legend">
+
+        <span class="legend">
+          <span class="legend-dot"></span>
+          Positive
+        </span>
+
+        <span class="legend">
+          <span class="legend-dot red"></span>
+          Negative
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="region-stats">
+
+      <div class="stat">
+
+        <strong>10%</strong>
+
+        <span>
+          Southern region — strongest positive
+          air-temperature relationship
+        </span>
+
+      </div>
+
+
+      <div class="stat">
+
+        <strong>8%</strong>
+
+        <span>
+          Central region — negative
+          air-temperature relationship
+        </span>
+
+      </div>
+
+
+      <div class="stat">
+
+        <strong>6%</strong>
+
+        <span>
+          Southwest — negative
+          precipitation relationship
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       INTERPRETATION
+  ==================================================== -->
+
+  <div class="interpretation">
+
+    <div class="interpretation-content">
+
+      <h2>
+        Key insight: water availability has the clearest
+        positive connection
+      </h2>
+
+      <p>
+        Precipitation shows a positive relationship with NDVI
+        across <strong>76% of pixels</strong>, reinforcing the
+        importance of water availability for mangrove greenness.
+        LST shows a predominantly negative relationship
+        (<strong>56%</strong>), while air temperature is positive
+        across <strong>78%</strong> of pixels. The contrasting
+        LST and air-temperature patterns indicate that the
+        vegetation response is spatially complex rather than
+        controlled by temperature alone.
+      </p>
+
+
+      <div class="takeaways">
+
+        <span class="pill">
+          Rainfall: 76% positive
+        </span>
+
+        <span class="pill">
+          LST: 56% negative
+        </span>
+
+        <span class="pill">
+          Air temperature: 78% positive
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Change these filenames if your project
+  uses a different naming convention.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "20.html";
+const NEXT_PAGE = "22.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

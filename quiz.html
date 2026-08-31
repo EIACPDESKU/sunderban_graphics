@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sundarbans Study Quiz — 30 MCQs</title>
+
+<style>
+:root{
+    --cream:#FDEB9E;
+    --mint:#7AE2CF;
+    --teal:#077A7D;
+    --navy:#06202B;
+
+    --white:#FFFFFF;
+    --soft:#F5FBFA;
+    --muted:#61777C;
+
+    --green:#16845D;
+    --green-soft:#DDF5EA;
+
+    --red:#B64242;
+    --red-soft:#FBE3E3;
+
+    --border:rgba(6,32,43,.12);
+    --shadow:0 12px 35px rgba(6,32,43,.09);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(122,226,207,.28),
+            transparent 25%
+        ),
+        var(--cream);
+
+    color:var(--navy);
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    line-height:1.55;
+
+    padding-bottom:120px;
+}
+
+
+/* =====================================================
+   PAGE
+   ===================================================== */
+
+.page{
+    width:min(1050px, calc(100% - 28px));
+    margin:auto;
+    padding:28px 0;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.header{
+    position:relative;
+    overflow:hidden;
+
+    padding:
+        clamp(28px,5vw,50px)
+        clamp(22px,5vw,55px);
+
+    border-radius:30px;
+
+    background:var(--navy);
+    color:var(--white);
+
+    box-shadow:var(--shadow);
+}
+
+.header::before{
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    right:-80px;
+    top:-100px;
+
+    border-radius:50%;
+
+    border:35px solid rgba(122,226,207,.12);
+}
+
+.header::after{
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    left:-75px;
+    bottom:-90px;
+
+    border-radius:50%;
+
+    background:rgba(253,235,158,.08);
+}
+
+.header-content{
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:7px 14px;
+
+    border-radius:100px;
+
+    background:var(--mint);
+    color:var(--navy);
+
+    font-size:.72rem;
+    font-weight:950;
+
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.badge::before{
+    content:"●";
+    font-size:.45rem;
+}
+
+.header h1{
+    max-width:750px;
+
+    margin-top:17px;
+
+    font-size:
+        clamp(2rem,6vw,4rem);
+
+    line-height:.98;
+
+    letter-spacing:-.055em;
+}
+
+.header p{
+    max-width:720px;
+
+    margin-top:16px;
+
+    color:#D7ECEB;
+
+    font-size:
+        clamp(.88rem,2vw,1rem);
+}
+
+.scoring{
+    display:flex;
+    flex-wrap:wrap;
+
+    gap:9px;
+
+    margin-top:24px;
+}
+
+.score-pill{
+    padding:8px 13px;
+
+    border-radius:100px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:var(--cream);
+
+    font-size:.72rem;
+    font-weight:800;
+}
+
+
+/* =====================================================
+   PROGRESS
+   ===================================================== */
+
+.progress-card{
+    margin-top:20px;
+
+    padding:19px 22px;
+
+    border-radius:22px;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:11px;
+}
+
+.progress-top strong{
+    font-size:.85rem;
+}
+
+.progress-top span{
+    color:var(--teal);
+
+    font-size:.78rem;
+    font-weight:900;
+}
+
+.progress-track{
+    width:100%;
+    height:10px;
+
+    overflow:hidden;
+
+    border-radius:100px;
+
+    background:#E5EFED;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+
+    border-radius:100px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--teal),
+            var(--mint)
+        );
+
+    transition:width .25s ease;
+}
+
+
+/* =====================================================
+   QUIZ
+   ===================================================== */
+
+.quiz{
+    margin-top:20px;
+
+    display:grid;
+    gap:18px;
+}
+
+.question{
+    position:relative;
+
+    padding:
+        clamp(22px,4vw,30px);
+
+    border-radius:25px;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    scroll-margin-top:20px;
+}
+
+.question-number{
+    display:inline-flex;
+    align-items:center;
+
+    min-width:38px;
+    height:30px;
+
+    padding:0 11px;
+
+    border-radius:100px;
+
+    background:var(--mint);
+
+    color:var(--navy);
+
+    font-size:.68rem;
+    font-weight:950;
+}
+
+.question h2{
+    margin-top:13px;
+
+    font-size:
+        clamp(1rem,2.2vw,1.18rem);
+
+    line-height:1.4;
+}
+
+.options{
+    display:grid;
+
+    gap:10px;
+
+    margin-top:18px;
+}
+
+.option{
+    position:relative;
+
+    display:flex;
+    align-items:flex-start;
+
+    gap:12px;
+
+    padding:13px 15px;
+
+    border:2px solid var(--border);
+
+    border-radius:15px;
+
+    background:var(--soft);
+
+    cursor:pointer;
+
+    transition:
+        border-color .15s ease,
+        background .15s ease,
+        transform .15s ease;
+}
+
+.option:hover{
+    transform:translateY(-1px);
+
+    border-color:var(--teal);
+
+    background:#EFFAF8;
+}
+
+.option input{
+    position:absolute;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+.radio{
+    flex:0 0 22px;
+
+    width:22px;
+    height:22px;
+
+    margin-top:1px;
+
+    border-radius:50%;
+
+    border:2px solid #9AB1B1;
+
+    background:white;
+
+    display:grid;
+    place-items:center;
+}
+
+.option input:checked + .radio{
+    border-color:var(--teal);
+}
+
+.option input:checked + .radio::after{
+    content:"";
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--teal);
+}
+
+.option-text{
+    flex:1;
+
+    color:#27434A;
+
+    font-size:.87rem;
+}
+
+.option-letter{
+    color:var(--teal);
+
+    font-weight:950;
+}
+
+
+/* =====================================================
+   RESULT STATES
+   ===================================================== */
+
+.question.correct{
+    border:
+        2px solid var(--green);
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFFFF,
+            var(--green-soft)
+        );
+}
+
+.question.incorrect{
+    border:
+        2px solid var(--red);
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFFFF,
+            var(--red-soft)
+        );
+}
+
+.question.unanswered{
+    border:
+        2px solid #C89D27;
+}
+
+.option.correct-answer{
+    border-color:var(--green);
+
+    background:var(--green-soft);
+}
+
+.option.correct-answer .radio{
+    border-color:var(--green);
+}
+
+.option.correct-answer .radio::after{
+    content:"";
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--green);
+}
+
+.option.user-wrong{
+    border-color:var(--red);
+
+    background:var(--red-soft);
+}
+
+.result-message{
+    display:none;
+
+    margin-top:14px;
+
+    padding:11px 14px;
+
+    border-radius:13px;
+
+    font-size:.78rem;
+    font-weight:800;
+}
+
+.question.correct .result-message{
+    display:block;
+
+    background:var(--green-soft);
+    color:var(--green);
+}
+
+.question.incorrect .result-message{
+    display:block;
+
+    background:var(--red-soft);
+    color:var(--red);
+}
+
+.question.unanswered .result-message{
+    display:block;
+
+    background:#FFF5CF;
+    color:#80620B;
+}
+
+
+/* =====================================================
+   SCORE PANEL
+   ===================================================== */
+
+.result{
+    display:none;
+
+    margin-top:24px;
+
+    padding:
+        clamp(27px,5vw,45px);
+
+    border-radius:28px;
+
+    background:var(--navy);
+
+    color:var(--white);
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+}
+
+.result.visible{
+    display:block;
+
+    animation:resultIn .45s ease both;
+}
+
+@keyframes resultIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.result-label{
+    color:var(--mint);
+
+    font-size:.72rem;
+    font-weight:950;
+
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.score{
+    margin-top:8px;
+
+    color:var(--cream);
+
+    font-size:
+        clamp(3rem,10vw,6rem);
+
+    line-height:1;
+
+    font-weight:950;
+
+    letter-spacing:-.07em;
+}
+
+.score-denom{
+    margin-top:6px;
+
+    color:#B8D8D6;
+
+    font-size:.8rem;
+}
+
+.result-stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+
+    max-width:620px;
+
+    margin:25px auto 0;
+}
+
+.stat{
+    padding:15px 10px;
+
+    border-radius:17px;
+
+    background:rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+}
+
+.stat strong{
+    display:block;
+
+    color:var(--cream);
+
+    font-size:1.3rem;
+}
+
+.stat span{
+    color:#B8D8D6;
+
+    font-size:.68rem;
+}
+
+.result-note{
+    max-width:700px;
+
+    margin:22px auto 0;
+
+    color:#D7ECEB;
+
+    font-size:.78rem;
+}
+
+
+/* =====================================================
+   FLOATING NAV
+   ===================================================== */
+
+.floating-nav{
+    position:fixed;
+
+    z-index:100;
+
+    left:50%;
+    bottom:17px;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    align-items:center;
+
+    gap:7px;
+
+    max-width:
+        calc(100vw - 20px);
+
+    padding:8px;
+
+    border-radius:100px;
+
+    background:
+        rgba(6,32,43,.97);
+
+    box-shadow:
+        0 15px 45px
+        rgba(6,32,43,.30);
+}
+
+.nav-button{
+    min-width:104px;
+    min-height:47px;
+
+    padding:9px 17px;
+
+    border:none;
+    border-radius:100px;
+
+    background:var(--teal);
+
+    color:white;
+
+    cursor:pointer;
+
+    font:inherit;
+
+    font-size:.78rem;
+    font-weight:900;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+
+    transition:
+        transform .18s ease,
+        background .18s ease;
+}
+
+.nav-button:hover{
+    transform:translateY(-2px);
+
+    background:var(--mint);
+
+    color:var(--navy);
+}
+
+.nav-button.main{
+    background:var(--cream);
+
+    color:var(--navy);
+}
+
+.nav-button.submit{
+    background:var(--mint);
+
+    color:var(--navy);
+}
+
+.nav-icon{
+    font-size:1.05rem;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:650px){
+
+    .page{
+        width:min(100% - 18px,1050px);
+
+        padding-top:10px;
+    }
+
+    .header{
+        border-radius:23px;
+    }
+
+    .progress-card{
+        border-radius:19px;
+    }
+
+    .question{
+        border-radius:20px;
+    }
+
+    .result{
+        border-radius:22px;
+    }
+
+    .result-stats{
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .floating-nav{
+        bottom:10px;
+
+        padding:6px;
+
+        gap:5px;
+    }
+
+    .nav-button{
+        min-width:0;
+
+        min-height:44px;
+
+        padding:
+            9px 14px;
+    }
+
+}
+
+
+@media(max-width:440px){
+
+    body{
+        padding-bottom:105px;
+    }
+
+    .header h1{
+        font-size:2.15rem;
+    }
+
+    .scoring{
+        gap:6px;
+    }
+
+    .score-pill{
+        font-size:.65rem;
+
+        padding:
+            7px 10px;
+    }
+
+    .option{
+        padding:12px;
+    }
+
+    .option-text{
+        font-size:.82rem;
+    }
+
+    .result-stats{
+        gap:6px;
+    }
+
+    .stat{
+        padding:12px 5px;
+    }
+
+    .stat strong{
+        font-size:1.05rem;
+    }
+
+    .stat span{
+        font-size:.59rem;
+    }
+
+    .nav-button{
+        padding:
+            9px 12px;
+
+        font-size:.7rem;
+    }
+
+    .nav-icon{
+        font-size:.95rem;
+    }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+<!-- =====================================================
+     HEADER
+     ===================================================== -->
+
+<header class="header">
+
+    <div class="header-content">
+
+        <div class="badge">
+            Sundarbans · Comprehensive Quiz
+        </div>
+
+        <h1>
+            Climate, NDVI &amp;<br>
+            Mangrove Dynamics
+        </h1>
+
+        <p>
+            Test your understanding of the study overview,
+            climate trends, satellite data, NDVI patterns,
+            LULC changes, statistical methods, discussion,
+            limitations and conclusions.
+        </p>
+
+        <div class="scoring">
+
+            <span class="score-pill">
+                30 MCQs
+            </span>
+
+            <span class="score-pill">
+                +1 Correct
+            </span>
+
+            <span class="score-pill">
+                −0.25 Incorrect
+            </span>
+
+            <span class="score-pill">
+                0 Unanswered
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     PROGRESS
+     ===================================================== -->
+
+<section class="progress-card">
+
+    <div class="progress-top">
+
+        <strong>
+            Quiz Progress
+        </strong>
+
+        <span id="answeredCount">
+            0 / 30 answered
+        </span>
+
+    </div>
+
+    <div class="progress-track">
+
+        <div
+            class="progress-bar"
+            id="progressBar"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     QUIZ
+     ===================================================== -->
+
+<form
+    class="quiz"
+    id="quizForm"
+>
+
+
+<!-- =====================================================
+     Q1
+     ===================================================== -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q01</span>
+
+    <h2>
+        What is the primary subject of the study?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q1" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Coral reef biodiversity
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q1" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Long-term vegetation greenness dynamics in the Sundarbans
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q1" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Himalayan forest fires
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q1" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Urban air pollution
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q2 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q02</span>
+
+    <h2>
+        Which satellite dataset provided monthly NDVI data from 2000–2020?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q2" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Landsat
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q2" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                CHIRPS
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q2" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                MODIS MOD13A3.006
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q2" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                ERA5
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q3 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q03</span>
+
+    <h2>
+        What was the annual greenness increase reported by the study?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q3" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                0.0021/year
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q3" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                0.021/year
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q3" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                0.21/year
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q3" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                2.1/year
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q4 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q04</span>
+
+    <h2>
+        What does NDVI primarily measure?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q4" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Soil salinity
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q4" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Ocean depth
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q4" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Atmospheric pressure
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q4" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Living photosynthetic vegetation activity
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q5 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q05</span>
+
+    <h2>
+        Approximately what percentage of coastal ocean area is covered by mangroves?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q5" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                5%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q5" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                0.5%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q5" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                10%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q5" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                15%
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q6 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q06</span>
+
+    <h2>
+        How much mangrove forest did the Indian Sundarbans lose between 2000 and 2017?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q6" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                74 km²
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q6" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                174 km²
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q6" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                374 km²
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q6" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                734 km²
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q7 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q07</span>
+
+    <h2>
+        Approximately how large is the Sundarbans region?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q7" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                About 10,000 km²
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q7" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                About 1,000 km²
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q7" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                About 50,000 km²
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q7" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                About 100,000 km²
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q8 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q08</span>
+
+    <h2>
+        In which year was the Sundarbans designated a UNESCO World Heritage Site?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q8" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                1972
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q8" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                1980
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q8" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                1992
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q8" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                1987
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q9 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q09</span>
+
+    <h2>
+        Which period represents the wet season in the study?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q9" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                October–March
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q9" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                April–September
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q9" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                January–June
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q9" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                May–November
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q10 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q10</span>
+
+    <h2>
+        Approximately what percentage of annual precipitation comes from the monsoon?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q10" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                30%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q10" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                50%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q10" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                80%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q10" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                95%
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q11 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q11</span>
+
+    <h2>
+        What is the spatial resolution of the MODIS NDVI and LST data used?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q11" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                1 × 1 km
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q11" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                5 × 5 km
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q11" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                10 × 10 km
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q11" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                0.05 × 0.05 km
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q12 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q12</span>
+
+    <h2>
+        Which dataset was used for precipitation?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q12" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                ERA5
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q12" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                MOD11A2
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q12" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Landsat
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q12" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                CHIRPS
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q13 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q13</span>
+
+    <h2>
+        Which R package was used for controlling confounding variables?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q13" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                rasterVis
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q13" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                ppcor
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q13" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                spatialEco
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q13" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                rgdal
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q14 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q14</span>
+
+    <h2>
+        What was the main purpose of the Mann-Kendall trend analysis?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q14" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Classify land-use types
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q14" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Convert Kelvin to Celsius
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q14" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Assess NDVI trends without assuming a specific distribution
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q14" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Measure aquaculture area
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q15 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q15</span>
+
+    <h2>
+        Which years were used for Landsat-based LULC classification?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q15" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                1989, 2000, 2010 and 2020
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q15" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                1990, 2005, 2015 and 2025
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q15" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                1980, 1990, 2000 and 2010
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q15" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                2000, 2005, 2010 and 2020
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q16 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q16</span>
+
+    <h2>
+        Which LULC category increased from 8.4% to 14.2%?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q16" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Dense vegetation
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q16" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Agricultural land
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q16" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Rural settlements
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q16" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Aquaculture
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q17 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q17</span>
+
+    <h2>
+        What was the mean annual precipitation during 2000–2020?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q17" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                1181 mm
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q17" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                1818 mm
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q17" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                2818 mm
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q17" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                3818 mm
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q18 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q18</span>
+
+    <h2>
+        At what rate did precipitation increase overall?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q18" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                0.84 mm/year
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q18" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                4.81 mm/year
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q18" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                8.41 mm/year
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q18" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                84.1 mm/year
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q19 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q19</span>
+
+    <h2>
+        What was the mean annual LST?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q19" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                26.85°C
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q19" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                16.85°C
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q19" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                36.85°C
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q19" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                46.85°C
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q20 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q20</span>
+
+    <h2>
+        What was the mean annual NDVI during 2000–2020?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q20" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                0.15 ± 0.05
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q20" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                0.31 ± 0.10
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q20" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                0.71 ± 0.15
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q20" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                0.51 ± 0.15
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q21 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q21</span>
+
+    <h2>
+        Which region had the highest NDVI, reaching approximately 0.6–0.8?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q21" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Central Sundarbans
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q21" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Southeast
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q21" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Southwest
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q21" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                West
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q22 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q22</span>
+
+    <h2>
+        What percentage of pixels showed a positive NDVI trend according to Sen's slope analysis?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q22" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                56%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q22" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                76%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q22" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                94%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q22" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                98%
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q23 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q23</span>
+
+    <h2>
+        During which season was NDVI growth stronger?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q23" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Wet season
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q23" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Dry season
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q23" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Both were identical
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q23" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Neither showed growth
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q24 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q24</span>
+
+    <h2>
+        In what percentage of pixels was precipitation positively correlated with annual NDVI?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q24" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                51%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q24" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                61%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q24" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                68%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q24" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                76%
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q25 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q25</span>
+
+    <h2>
+        What was the overall increase in aquaculture area from 1989–2020?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q25" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                2.8%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q25" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                5.8%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q25" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                8.5%
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q25" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                14.2%
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q26 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q26</span>
+
+    <h2>
+        Which two climatic factors were identified as the primary drivers of regional greenness?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q26" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Salinity and acidity
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q26" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                <span class="option-letter">B.</span>
+                Wind speed and pressure
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q26" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Precipitation and air temperature
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q26" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                LST and salinity
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q27 -->
+
+<article class="question" data-answer="A">
+
+    <span class="question-number">Q27</span>
+
+    <h2>
+        What relationship did the study find between LST and vegetation greenness?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q27" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Generally negative
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q27" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Always strongly positive
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q27" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                No relationship
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q27" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Positive only in the central region
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q28 -->
+
+<article class="question" data-answer="D">
+
+    <span class="question-number">Q28</span>
+
+    <h2>
+        Which major threat is emphasized in the study's conclusion?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q28" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Tourism alone
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q28" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Earthquakes
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q28" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Coral bleaching
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q28" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Expansion of agriculture and aquaculture
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q29 -->
+
+<article class="question" data-answer="B">
+
+    <span class="question-number">Q29</span>
+
+    <h2>
+        Which factor was NOT included in the study but was identified as important for future research?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q29" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Precipitation
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q29" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Soil properties
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q29" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Air temperature
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q29" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                NDVI
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+<!-- Q30 -->
+
+<article class="question" data-answer="C">
+
+    <span class="question-number">Q30</span>
+
+    <h2>
+        What is the main recommendation for the central Sundarbans?
+    </h2>
+
+    <div class="options">
+
+        <label class="option">
+            <input type="radio" name="q30" value="A">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">A.</span>
+                Expand aquaculture
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q30" value="B">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">B.</span>
+                Increase urban settlement
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q30" value="C">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">C.</span>
+                Targeted reforestation
+            </span>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q30" value="D">
+            <span class="radio"></span>
+            <span class="option-text">
+                <span class="option-letter">D.</span>
+                Reduce precipitation
+            </span>
+        </label>
+
+    </div>
+
+    <div class="result-message"></div>
+
+</article>
+
+
+</form>
+
+
+<!-- =====================================================
+     RESULT
+     ===================================================== -->
+
+<section
+    class="result"
+    id="result"
+    aria-live="polite"
+>
+
+    <div class="result-label">
+        Quiz Complete
+    </div>
+
+    <div
+        class="score"
+        id="score"
+    >
+        0
+    </div>
+
+    <div class="score-denom">
+        Maximum possible score: 30
+    </div>
+
+
+    <div class="result-stats">
+
+        <div class="stat">
+
+            <strong id="correctCount">
+                0
+            </strong>
+
+            <span>
+                Correct
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong id="wrongCount">
+                0
+            </strong>
+
+            <span>
+                Incorrect
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong id="unansweredCount">
+                0
+            </strong>
+
+            <span>
+                Unanswered
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <p class="result-note">
+
+        Correct answers are now highlighted in green.
+        Incorrect selections are highlighted in red.
+        Unanswered questions are marked separately.
+
+    </p>
+
+</section>
+
+</div>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+    class="floating-nav"
+    aria-label="Quiz navigation"
+>
+
+    <button
+        class="nav-button main"
+        type="button"
+        onclick="goMainMenu()"
+    >
+
+        <span class="nav-icon">⌂</span>
+
+        <span>
+            Main Menu
+        </span>
+
+    </button>
+
+
+    <button
+        class="nav-button"
+        type="button"
+        onclick="goBack()"
+    >
+
+        <span class="nav-icon">←</span>
+
+        <span>
+            Back
+        </span>
+
+    </button>
+
+
+    <button
+        class="nav-button submit"
+        type="button"
+        id="submitButton"
+        onclick="submitQuiz()"
+    >
+
+        <span>
+            Submit
+        </span>
+
+        <span class="nav-icon">✓</span>
+
+    </button>
+
+</nav>
+
+
+<script>
+
+/* =====================================================
+   QUIZ CONFIGURATION
+   ===================================================== */
+
+const TOTAL_QUESTIONS = 30;
+
+const CORRECT_MARKS = 1;
+
+const WRONG_MARKS = -0.25;
+
+let submitted = false;
+
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+function goMainMenu(){
+
+    /*
+       Change this filename if your main menu
+       uses a different filename.
+    */
+
+    window.location.href = "main.html";
+}
+
+
+function goBack(){
+
+    /*
+       Change this filename if your previous page
+       uses a different filename.
+    */
+
+    window.location.href = "32.html";
+}
+
+
+/* =====================================================
+   PROGRESS
+   ===================================================== */
+
+function updateProgress(){
+
+    let answered = 0;
+
+    for(let i = 1; i <= TOTAL_QUESTIONS; i++){
+
+        const selected =
+            document.querySelector(
+                `input[name="q${i}"]:checked`
+            );
+
+        if(selected){
+            answered++;
+        }
+    }
+
+    const percentage =
+        (answered / TOTAL_QUESTIONS) * 100;
+
+    document.getElementById(
+        "answeredCount"
+    ).textContent =
+        `${answered} / ${TOTAL_QUESTIONS} answered`;
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        `${percentage}%`;
+}
+
+
+/* =====================================================
+   ANSWER SELECTION
+   ===================================================== */
+
+document
+    .querySelectorAll(
+        'input[type="radio"]'
+    )
+    .forEach(input => {
+
+        input.addEventListener(
+            "change",
+            function(){
+
+                if(!submitted){
+                    updateProgress();
+                }
+
+            }
+        );
+
+    });
+
+
+/* =====================================================
+   SUBMIT QUIZ
+   ===================================================== */
+
+function submitQuiz(){
+
+    if(submitted){
+        return;
+    }
+
+    submitted = true;
+
+    let score = 0;
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+
+    const questions =
+        document.querySelectorAll(
+            ".question"
+        );
+
+
+    questions.forEach(question => {
+
+        const correctAnswer =
+            question.dataset.answer;
+
+        const selected =
+            question.querySelector(
+                "input:checked"
+            );
+
+        const options =
+            question.querySelectorAll(
+                ".option"
+            );
+
+        const resultMessage =
+            question.querySelector(
+                ".result-message"
+            );
+
+
+        /* ---------------------------------------------
+           Mark the correct option
+        --------------------------------------------- */
+
+        options.forEach(option => {
+
+            const input =
+                option.querySelector(
+                    "input"
+                );
+
+            if(
+                input.value ===
+                correctAnswer
+            ){
+
+                option.classList.add(
+                    "correct-answer"
+                );
+
+            }
+
+        });
+
+
+        /* ---------------------------------------------
+           Unanswered
+        --------------------------------------------- */
+
+        if(!selected){
+
+            unanswered++;
+
+            question.classList.add(
+                "unanswered"
+            );
+
+            resultMessage.textContent =
+                `Unanswered · Correct answer: ${correctAnswer}`;
+
+            return;
+        }
+
+
+        /* ---------------------------------------------
+           Correct
+        --------------------------------------------- */
+
+        if(
+            selected.value ===
+            correctAnswer
+        ){
+
+            correct++;
+
+            score += CORRECT_MARKS;
+
+            question.classList.add(
+                "correct"
+            );
+
+            resultMessage.textContent =
+                `Correct · +${CORRECT_MARKS}`;
+
+        }
+
+
+        /* ---------------------------------------------
+           Incorrect
+        --------------------------------------------- */
+
+        else{
+
+            incorrect++;
+
+            score += WRONG_MARKS;
+
+            question.classList.add(
+                "incorrect"
+            );
+
+            const selectedOption =
+                selected.closest(".option");
+
+            if(selectedOption){
+
+                selectedOption.classList.add(
+                    "user-wrong"
+                );
+
+            }
+
+            resultMessage.textContent =
+                `Incorrect · ${WRONG_MARKS} · Correct answer: ${correctAnswer}`;
+
+        }
+
+    });
+
+
+    /* ---------------------------------------------
+       Prevent negative final score
+       --------------------------------------------- */
+
+    /*
+       With the given marking scheme,
+       the theoretical score can become negative.
+
+       This implementation preserves the actual
+       marking scheme, so a completely wrong quiz
+       can result in -7.50.
+    */
+
+    const formattedScore =
+        score.toFixed(2);
+
+
+    /* ---------------------------------------------
+       Result panel
+    --------------------------------------------- */
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        formattedScore;
+
+    document.getElementById(
+        "correctCount"
+    ).textContent =
+        correct;
+
+    document.getElementById(
+        "wrongCount"
+    ).textContent =
+        incorrect;
+
+    document.getElementById(
+        "unansweredCount"
+    ).textContent =
+        unanswered;
+
+
+    const result =
+        document.getElementById(
+            "result"
+        );
+
+    result.classList.add(
+        "visible"
+    );
+
+
+    /* ---------------------------------------------
+       Disable answer changing
+    --------------------------------------------- */
+
+    document
+        .querySelectorAll(
+            'input[type="radio"]'
+        )
+        .forEach(input => {
+
+            input.disabled = true;
+
+        });
+
+
+    /* ---------------------------------------------
+       Change submit button
+    --------------------------------------------- */
+
+    const submitButton =
+        document.getElementById(
+            "submitButton"
+        );
+
+    submitButton.innerHTML =
+        '<span>Submitted</span><span class="nav-icon">✓</span>';
+
+    submitButton.style.cursor =
+        "default";
+
+
+    /* ---------------------------------------------
+       Move result into view
+    --------------------------------------------- */
+
+    setTimeout(() => {
+
+        result.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    }, 150);
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+   ===================================================== */
+
+updateProgress();
+
+</script>
+
+</body>
+</html>

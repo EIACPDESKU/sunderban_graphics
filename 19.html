@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Block 19 — Mann-Kendall NDVI Trend Results</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F4FBF9;
+  --muted:#536D73;
+  --line:rgba(6,32,43,.10);
+  --negative:#D96C5F;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:clamp(14px,4vw,50px)
+          clamp(14px,4vw,50px)
+          150px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+
+  min-height:570px;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,60px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:8;
+
+  width:min(53%,570px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.74rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.55rem;
+}
+
+h1{
+  max-width:620px;
+
+  font-size:clamp(2.25rem,5.7vw,4.65rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+
+.hero-subtitle{
+  max-width:510px;
+
+  margin-top:21px;
+
+  color:#D8EEEE;
+
+  font-size:clamp(.95rem,1.8vw,1.1rem);
+}
+
+
+/* =====================================================
+   HERO VECTOR GRAPHIC
+   Trend line + mangrove landscape + statistics panel
+===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-1%;
+  bottom:0;
+
+  width:min(62%,720px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  overflow:visible;
+}
+
+.sun{
+  fill:var(--cream);
+}
+
+.water{
+  fill:var(--teal);
+}
+
+.water-line{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:5;
+  stroke-linecap:round;
+}
+
+.mangrove{
+  fill:var(--mint);
+}
+
+.mangrove-dark{
+  fill:var(--teal);
+}
+
+.hero-panel{
+  fill:rgba(7,122,125,.86);
+  stroke:var(--mint);
+  stroke-width:2;
+}
+
+.hero-label{
+  fill:#D8EEEE;
+
+  font-family:Inter,Arial,sans-serif;
+  font-weight:800;
+}
+
+.hero-number{
+  fill:var(--cream);
+
+  font-family:Inter,Arial,sans-serif;
+  font-weight:950;
+}
+
+.trend-line{
+  fill:none;
+
+  stroke:var(--mint);
+  stroke-width:8;
+
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.trend-line-secondary{
+  fill:none;
+
+  stroke:var(--cream);
+  stroke-width:5;
+
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.trend-dot{
+  fill:var(--cream);
+
+  stroke:var(--navy);
+  stroke-width:4;
+}
+
+
+/* =====================================================
+   GENERAL CARDS
+===================================================== */
+
+.section-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:20px;
+  margin-top:24px;
+}
+
+.card{
+  min-width:0;
+
+  padding:clamp(22px,3vw,32px);
+
+  border:2px solid var(--line);
+  border-radius:25px;
+
+  background:var(--white);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  margin-bottom:12px;
+
+  color:var(--teal);
+
+  font-size:.74rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.card h2{
+  font-size:clamp(1.3rem,2.6vw,1.8rem);
+  line-height:1.25;
+}
+
+.intro{
+  max-width:850px;
+
+  margin-top:9px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.05rem);
+}
+
+
+/* =====================================================
+   REGIONAL TREND CARDS
+===================================================== */
+
+.regions{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:15px;
+
+  margin-top:26px;
+}
+
+.region{
+  position:relative;
+  overflow:hidden;
+
+  min-width:0;
+
+  padding:24px;
+
+  border-radius:21px;
+
+  background:var(--soft);
+}
+
+.region::after{
+  content:"";
+
+  position:absolute;
+
+  right:-20px;
+  bottom:-30px;
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  background:var(--mint);
+  opacity:.25;
+}
+
+.region-icon{
+  position:relative;
+  z-index:2;
+
+  width:43px;
+  height:43px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:14px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:1.1rem;
+  font-weight:950;
+}
+
+.region h3{
+  position:relative;
+  z-index:2;
+
+  margin-top:17px;
+
+  font-size:1.05rem;
+}
+
+.region p{
+  position:relative;
+  z-index:2;
+
+  margin-top:6px;
+
+  color:var(--muted);
+
+  font-size:.84rem;
+}
+
+.region-badge{
+  position:relative;
+  z-index:2;
+
+  display:inline-block;
+
+  margin-top:15px;
+  padding:5px 10px;
+
+  border-radius:100px;
+
+  background:var(--white);
+
+  color:var(--teal);
+
+  font-size:.7rem;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+
+.region.negative .region-icon{
+  background:var(--negative);
+  color:var(--white);
+}
+
+.region.negative .region-badge{
+  color:var(--negative);
+}
+
+.region.neutral .region-icon{
+  background:var(--cream);
+}
+
+
+/* =====================================================
+   SEN'S SLOPE
+===================================================== */
+
+.sen-layout{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1.1fr)
+    minmax(280px,.9fr);
+
+  gap:25px;
+
+  margin-top:28px;
+}
+
+.sen-copy{
+  padding:25px;
+
+  border-radius:22px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.sen-copy h3{
+  color:var(--cream);
+
+  font-size:1.35rem;
+}
+
+.sen-copy p{
+  margin-top:10px;
+
+  color:#D8EEEE;
+
+  font-size:.92rem;
+}
+
+.sen-visual{
+  position:relative;
+
+  min-height:280px;
+
+  padding:25px;
+
+  border-radius:22px;
+
+  background:var(--soft);
+
+  border:1px solid rgba(6,32,43,.06);
+}
+
+
+/* =====================================================
+   94 / 6 PIXEL SPLIT
+===================================================== */
+
+.pixel-circle{
+  position:relative;
+
+  width:min(220px,55vw);
+  aspect-ratio:1;
+
+  margin:0 auto;
+
+  border-radius:50%;
+
+  background:
+    conic-gradient(
+      var(--teal) 0deg 338.4deg,
+      var(--negative) 338.4deg 360deg
+    );
+
+  box-shadow:
+    inset 0 0 0 15px var(--white),
+    0 12px 28px rgba(6,32,43,.10);
+}
+
+.pixel-circle::after{
+  content:"94%";
+
+  position:absolute;
+  inset:32px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  background:var(--white);
+  color:var(--navy);
+
+  font-size:2rem;
+  font-weight:950;
+}
+
+.pixel-caption{
+  margin-top:18px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:.82rem;
+  font-weight:750;
+}
+
+.pixel-caption strong{
+  color:var(--teal);
+}
+
+
+/* =====================================================
+   TREND BAR
+===================================================== */
+
+.trend-meter{
+  margin-top:25px;
+}
+
+.meter-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:8px;
+
+  font-size:.8rem;
+  font-weight:850;
+}
+
+.meter{
+  height:17px;
+
+  overflow:hidden;
+
+  border-radius:100px;
+
+  background:#E5EEEE;
+}
+
+.meter-positive{
+  width:94%;
+  height:100%;
+
+  border-radius:100px;
+
+  background:var(--mint);
+}
+
+.meter-negative{
+  width:6%;
+  height:100%;
+
+  margin-top:4px;
+
+  border-radius:100px;
+
+  background:var(--negative);
+}
+
+
+/* =====================================================
+   REGRESSION RESULT
+===================================================== */
+
+.regression{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,1fr);
+
+  gap:18px;
+
+  margin-top:25px;
+}
+
+.metric{
+  padding:25px;
+
+  border-radius:22px;
+
+  background:var(--cream);
+}
+
+.metric:nth-child(2){
+  background:var(--mint);
+}
+
+.metric-label{
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.metric-value{
+  margin-top:8px;
+
+  color:var(--navy);
+
+  font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:950;
+  line-height:1;
+  letter-spacing:-.05em;
+}
+
+.metric-note{
+  margin-top:8px;
+
+  color:var(--muted);
+
+  font-size:.82rem;
+}
+
+
+/* =====================================================
+   KEY INSIGHT
+===================================================== */
+
+.insight{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+  padding:clamp(27px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--teal);
+  color:var(--white);
+}
+
+.insight::after{
+  content:"↑";
+
+  position:absolute;
+
+  right:10px;
+  bottom:-65px;
+
+  color:var(--mint);
+  opacity:.14;
+
+  font-size:13rem;
+  font-weight:950;
+  line-height:1;
+}
+
+.insight-content{
+  position:relative;
+  z-index:2;
+
+  max-width:880px;
+}
+
+.insight h2{
+  color:var(--cream);
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.25;
+}
+
+.insight p{
+  margin-top:10px;
+
+  color:#EFFFFC;
+
+  font-size:clamp(.95rem,1.8vw,1.08rem);
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:22px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:10px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:92px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.88rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.1rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:620px;
+
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:58%;
+
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.78) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .regions{
+    grid-template-columns:1fr;
+  }
+
+  .sen-layout{
+    grid-template-columns:1fr;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:
+      13px
+      13px
+      135px;
+  }
+
+  .hero{
+    min-height:650px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:143%;
+    height:55%;
+
+    right:-32%;
+    bottom:-1%;
+  }
+
+  .section-grid{
+    grid-template-columns:1fr;
+
+    gap:14px;
+    margin-top:14px;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  .card{
+    padding:21px;
+    border-radius:20px;
+  }
+
+  .regression{
+    grid-template-columns:1fr;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:665px;
+  }
+
+  .hero-art{
+    width:155%;
+    right:-43%;
+  }
+
+  .sen-copy,
+  .sen-visual{
+    padding:21px;
+  }
+
+  .metric{
+    padding:21px;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 19 · Trend Analysis
+    </div>
+
+    <h1>
+      Mann-Kendall<br>
+      NDVI Trend Results
+    </h1>
+
+    <p class="hero-subtitle">
+      Most of the Sundarbans shows a positive long-term
+      vegetation trend, although the central region exhibits
+      a contrasting decline in greenness.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       RELATABLE VECTOR GRAPHIC
+  ==================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 700 500"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Sun -->
+
+      <circle
+        class="sun"
+        cx="590"
+        cy="65"
+        r="34"
+      />
+
+
+      <!-- Trend analysis panel -->
+
+      <rect
+        class="hero-panel"
+        x="25"
+        y="35"
+        width="285"
+        height="190"
+        rx="25"
+      />
+
+      <text
+        class="hero-label"
+        x="48"
+        y="68"
+        font-size="11"
+      >
+        NDVI TREND · 2000–2020
+      </text>
+
+
+      <!-- Chart grid -->
+
+      <line
+        x1="52" y1="185"
+        x2="282" y2="185"
+        stroke="#D8EEEE"
+        stroke-width="2"
+        opacity=".3"
+      />
+
+      <line
+        x1="52" y1="145"
+        x2="282" y2="145"
+        stroke="#D8EEEE"
+        stroke-width="1"
+        opacity=".18"
+      />
+
+      <line
+        x1="52" y1="105"
+        x2="282" y2="105"
+        stroke="#D8EEEE"
+        stroke-width="1"
+        opacity=".18"
+      />
+
+
+      <!-- Positive trend -->
+
+      <path
+        class="trend-line"
+        d="
+          M55 172
+          C90 165 112 158 140 146
+          C171 133 191 119 216 99
+          C242 78 259 67 280 52
+        "
+      />
+
+      <!-- Small negative central signal -->
+
+      <path
+        class="trend-line-secondary"
+        d="
+          M55 174
+          C95 174 126 171 153 174
+          C181 178 204 188 225 182
+          C247 176 263 170 280 173
+        "
+      />
+
+
+      <!-- Positive trend points -->
+
+      <circle
+        class="trend-dot"
+        cx="55"
+        cy="172"
+        r="6"
+      />
+
+      <circle
+        class="trend-dot"
+        cx="140"
+        cy="146"
+        r="6"
+      />
+
+      <circle
+        class="trend-dot"
+        cx="216"
+        cy="99"
+        r="6"
+      />
+
+      <circle
+        class="trend-dot"
+        cx="280"
+        cy="52"
+        r="6"
+      />
+
+
+      <text
+        class="hero-label"
+        x="50"
+        y="210"
+        font-size="9"
+      >
+        2000
+      </text>
+
+      <text
+        class="hero-label"
+        x="260"
+        y="210"
+        font-size="9"
+      >
+        2020
+      </text>
+
+
+      <!-- 94% badge -->
+
+      <rect
+        class="hero-panel"
+        x="440"
+        y="110"
+        width="205"
+        height="92"
+        rx="21"
+      />
+
+      <text
+        class="hero-label"
+        x="462"
+        y="139"
+        font-size="10"
+      >
+        POSITIVE PIXELS
+      </text>
+
+      <text
+        class="hero-number"
+        x="462"
+        y="180"
+        font-size="34"
+      >
+        94%
+      </text>
+
+
+      <!-- Mangrove landscape -->
+
+      <path
+        class="water"
+        d="
+          M0 388
+          C72 368 130 408 205 387
+          C280 366 335 408 407 387
+          C484 364 550 403 700 371
+          L700 500
+          L0 500Z
+        "
+      />
+
+
+      <!-- Mangroves -->
+
+      <g transform="translate(340 258)">
+
+        <rect
+          class="mangrove-dark"
+          x="27"
+          y="73"
+          width="10"
+          height="82"
+          rx="5"
+        />
+
+        <circle
+          class="mangrove"
+          cx="32"
+          cy="57"
+          r="37"
+        />
+
+        <circle
+          class="mangrove"
+          cx="2"
+          cy="73"
+          r="22"
+        />
+
+        <circle
+          class="mangrove"
+          cx="64"
+          cy="72"
+          r="23"
+        />
+
+      </g>
+
+
+      <g transform="translate(470 278)">
+
+        <rect
+          class="mangrove-dark"
+          x="24"
+          y="65"
+          width="9"
+          height="70"
+          rx="4"
+        />
+
+        <circle
+          class="mangrove"
+          cx="29"
+          cy="50"
+          r="31"
+        />
+
+        <circle
+          class="mangrove"
+          cx="4"
+          cy="64"
+          r="19"
+        />
+
+        <circle
+          class="mangrove"
+          cx="54"
+          cy="64"
+          r="20"
+        />
+
+      </g>
+
+
+      <g transform="translate(580 294)">
+
+        <rect
+          class="mangrove-dark"
+          x="22"
+          y="58"
+          width="8"
+          height="62"
+          rx="4"
+        />
+
+        <circle
+          class="mangrove"
+          cx="26"
+          cy="45"
+          r="27"
+        />
+
+        <circle
+          class="mangrove"
+          cx="5"
+          cy="58"
+          r="17"
+        />
+
+        <circle
+          class="mangrove"
+          cx="47"
+          cy="58"
+          r="18"
+        />
+
+      </g>
+
+
+      <!-- Water waves -->
+
+      <path
+        class="water-line"
+        d="
+          M70 425
+          C140 405 198 447 270 425
+          C341 403 399 449 470 424
+          C535 402 596 440 670 416
+        "
+      />
+
+      <path
+        class="water-line"
+        d="
+          M105 460
+          C168 441 224 477 285 458
+          C348 438 406 478 466 458
+          C527 439 586 468 650 450
+        "
+      />
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     REGIONAL RESULTS
+===================================================== -->
+
+<section class="section-grid">
+
+  <article class="card full">
+
+    <div class="label">
+      Spatial Trend
+    </div>
+
+    <h2>
+      NDVI trends vary across the Sundarbans
+    </h2>
+
+    <p class="intro">
+      The Mann-Kendall analysis reveals a strong spatial contrast:
+      the western Sundarbans shows significant greening, while
+      the central Sundarbans experiences declining vegetation
+      greenness. The southern region changes only slightly.
+    </p>
+
+
+    <div class="regions">
+
+
+      <!-- Western -->
+
+      <div class="region">
+
+        <div class="region-icon">
+          ↑
+        </div>
+
+        <h3>
+          Western Sundarbans
+        </h3>
+
+        <p>
+          A <strong>significant increase</strong>
+          in NDVI indicates a clear long-term
+          greening trend.
+        </p>
+
+        <span class="region-badge">
+          POSITIVE TREND
+        </span>
+
+      </div>
+
+
+      <!-- Central -->
+
+      <div class="region negative">
+
+        <div class="region-icon">
+          ↓
+        </div>
+
+        <h3>
+          Central Sundarbans
+        </h3>
+
+        <p>
+          NDVI shows a
+          <strong>decrease in greenness</strong>,
+          making this region a key area of concern.
+        </p>
+
+        <span class="region-badge">
+          NEGATIVE TREND
+        </span>
+
+      </div>
+
+
+      <!-- Southern -->
+
+      <div class="region neutral">
+
+        <div class="region-icon">
+          →
+        </div>
+
+        <h3>
+          Southern Sundarbans
+        </h3>
+
+        <p>
+          Only <strong>slight change</strong>
+          is observed compared with the stronger
+          trends elsewhere.
+        </p>
+
+        <span class="region-badge">
+          SLIGHT CHANGE
+        </span>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- =====================================================
+       SEN'S SLOPE
+  ====================================================== -->
+
+  <article class="card full">
+
+    <div class="label">
+      Sen's Slope Analysis
+    </div>
+
+    <h2>
+      Positive trends dominate the landscape
+    </h2>
+
+    <p class="intro">
+      Sen's slope analysis provides a robust estimate of the
+      direction of change at the pixel level. The overwhelming
+      majority of pixels show a positive NDVI trend.
+    </p>
+
+
+    <div class="sen-layout">
+
+
+      <div class="sen-copy">
+
+        <h3>
+          94% of pixels show positive trends
+        </h3>
+
+        <p>
+          Only 6% of pixels exhibit a negative trend.
+          This means that the long-term vegetation signal
+          across the Sundarbans is predominantly upward,
+          despite localized areas of decline.
+        </p>
+
+
+        <div class="trend-meter">
+
+          <div class="meter-label">
+            <span>Positive trend</span>
+            <strong>94%</strong>
+          </div>
+
+          <div class="meter">
+            <div class="meter-positive"></div>
+          </div>
+
+
+          <div
+            class="meter-label"
+            style="margin-top:13px;"
+          >
+            <span>Negative trend</span>
+            <strong>6%</strong>
+          </div>
+
+          <div class="meter">
+            <div class="meter-negative"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="sen-visual">
+
+        <div class="pixel-circle"
+             aria-label="94 percent positive and 6 percent negative">
+        </div>
+
+        <div class="pixel-caption">
+          <strong>94%</strong> positive
+          &nbsp;·&nbsp;
+          <span style="color:var(--negative);font-weight:900;">
+            6%
+          </span>
+          negative
+        </div>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- =====================================================
+       REGRESSION
+  ====================================================== -->
+
+  <article class="card full">
+
+    <div class="label">
+      Regression Evidence
+    </div>
+
+    <h2>
+      The upward NDVI trend is statistically supported
+    </h2>
+
+    <p class="intro">
+      Regression analysis produces an R² of 0.61 with
+      p &lt; 0.05, supporting a robust relationship between
+      NDVI and time over the study period.
+    </p>
+
+
+    <div class="regression">
+
+      <div class="metric">
+
+        <div class="metric-label">
+          Coefficient of determination
+        </div>
+
+        <div class="metric-value">
+          R² = 0.61
+        </div>
+
+        <div class="metric-note">
+          Indicates that the regression explains a substantial
+          portion of the observed temporal variation.
+        </div>
+
+      </div>
+
+
+      <div class="metric">
+
+        <div class="metric-label">
+          Statistical significance
+        </div>
+
+        <div class="metric-value">
+          p &lt; 0.05
+        </div>
+
+        <div class="metric-note">
+          The observed upward trend is statistically significant
+          at the conventional 5% level.
+        </div>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- =====================================================
+       KEY INSIGHT
+  ====================================================== -->
+
+  <article class="insight">
+
+    <div class="insight-content">
+
+      <h2>
+        Key insight: greening dominates, but the central region
+        needs attention
+      </h2>
+
+      <p>
+        Although <strong>94% of pixels</strong> show a positive
+        Sen's slope, the spatial pattern is not uniform.
+        The western Sundarbans shows significant greening,
+        whereas the central Sundarbans shows declining
+        greenness. With <strong>R² = 0.61</strong> and
+        <strong>p &lt; 0.05</strong>, the overall upward NDVI
+        trend is statistically supported.
+      </p>
+
+    </div>
+
+  </article>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Change these filenames if your project
+  uses a different naming convention.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "18.html";
+const NEXT_PAGE = "20.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Block 29 — Conclusion</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F5FBF9;
+  --muted:#60767C;
+  --line:rgba(6,32,43,.12);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+
+  background:var(--cream);
+  color:var(--navy);
+
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+
+  padding:
+    clamp(14px,4vw,48px)
+    clamp(14px,4vw,48px)
+    155px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:620px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,62px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+
+  width:min(52%,590px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.5rem;
+}
+
+h1{
+  max-width:590px;
+
+  font-size:clamp(2.6rem,6vw,4.8rem);
+  line-height:.94;
+  letter-spacing:-.07em;
+}
+
+.hero-subtitle{
+  max-width:520px;
+
+  margin-top:23px;
+
+  color:#D9EEEE;
+
+  font-size:clamp(.94rem,1.8vw,1.08rem);
+}
+
+
+/* =====================================================
+   CONCLUSION VECTOR ILLUSTRATION
+   ===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-2%;
+  bottom:0;
+
+  width:min(68%,780px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  overflow:visible;
+}
+
+
+/* SVG colors */
+
+.tree-dark{
+  fill:#064B51;
+}
+
+.tree{
+  fill:var(--mint);
+}
+
+.tree-light{
+  fill:#4BC7B5;
+}
+
+.water{
+  fill:#073F49;
+}
+
+.land{
+  fill:var(--teal);
+}
+
+.land-light{
+  fill:#0B8B89;
+}
+
+.cream{
+  fill:var(--cream);
+}
+
+.sun{
+  fill:var(--cream);
+}
+
+.arrow{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.arrow-cream{
+  fill:none;
+  stroke:var(--cream);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+
+/* =====================================================
+   MAIN FINDING
+   ===================================================== */
+
+.finding{
+  margin-top:24px;
+
+  padding:clamp(24px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:2px solid var(--line);
+
+  box-shadow:
+    0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.finding h2{
+  margin-top:10px;
+
+  font-size:clamp(1.55rem,3.2vw,2.25rem);
+  line-height:1.15;
+}
+
+.finding-text{
+  max-width:900px;
+
+  margin-top:10px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+.finding-text strong{
+  color:var(--teal);
+}
+
+
+/* =====================================================
+   CONCLUSION CARDS
+   ===================================================== */
+
+.conclusion-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:18px;
+
+  margin-top:24px;
+}
+
+.conclusion-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:245px;
+
+  padding:27px;
+
+  border-radius:24px;
+
+  background:var(--soft);
+
+  border:1px solid var(--line);
+}
+
+.conclusion-card::after{
+  content:"";
+
+  position:absolute;
+
+  width:100px;
+  height:100px;
+
+  right:-35px;
+  bottom:-35px;
+
+  border:18px solid rgba(7,122,125,.08);
+
+  border-radius:50%;
+}
+
+.card-head{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.icon{
+  width:55px;
+  height:55px;
+  flex:0 0 55px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:16px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  font-size:1.4rem;
+  font-weight:950;
+}
+
+.precipitation .icon{
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.central .icon{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.threat .icon{
+  background:var(--navy);
+  color:var(--cream);
+}
+
+.action .icon{
+  background:var(--teal);
+  color:var(--cream);
+}
+
+.card-head h3{
+  font-size:1.08rem;
+  line-height:1.15;
+}
+
+.card-head h3 span{
+  display:block;
+
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:.68rem;
+  font-weight:750;
+}
+
+.conclusion-card p{
+  position:relative;
+  z-index:2;
+
+  margin-top:18px;
+
+  color:var(--muted);
+
+  font-size:.83rem;
+}
+
+.conclusion-card strong{
+  color:var(--navy);
+}
+
+.badge{
+  position:relative;
+  z-index:3;
+
+  display:inline-flex;
+
+  margin-top:18px;
+  padding:7px 12px;
+
+  border-radius:100px;
+
+  background:var(--white);
+
+  color:var(--teal);
+
+  font-size:.7rem;
+  font-weight:950;
+}
+
+
+/* =====================================================
+   PRECIPITATION → NDVI FEATURE
+   ===================================================== */
+
+.climate-feature{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+
+  color:var(--white);
+}
+
+.climate-content{
+  position:relative;
+  z-index:5;
+
+  max-width:650px;
+}
+
+.feature-label{
+  color:var(--mint);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.climate-feature h2{
+  margin-top:8px;
+
+  color:var(--cream);
+
+  font-size:clamp(1.55rem,3.4vw,2.35rem);
+  line-height:1.15;
+}
+
+.climate-feature p{
+  margin-top:10px;
+
+  color:#D9EEEE;
+
+  font-size:.85rem;
+}
+
+.climate-flow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+
+  margin-top:25px;
+}
+
+.climate-pill{
+  padding:10px 16px;
+
+  border-radius:100px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  font-size:.78rem;
+  font-weight:900;
+}
+
+.climate-pill.highlight{
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.climate-arrow{
+  color:var(--cream);
+
+  font-size:1.5rem;
+  font-weight:950;
+}
+
+.climate-art{
+  position:absolute;
+
+  right:2%;
+  bottom:-5px;
+
+  width:390px;
+  height:255px;
+
+  opacity:.95;
+}
+
+
+/* =====================================================
+   CENTRAL SUNDARBANS ACTION
+   ===================================================== */
+
+.central-action{
+  margin-top:24px;
+
+  padding:clamp(25px,4vw,36px);
+
+  border-radius:27px;
+
+  background:var(--teal);
+
+  color:var(--white);
+}
+
+.central-top{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+}
+
+.central-mark{
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:18px;
+
+  background:var(--cream);
+
+  color:var(--navy);
+
+  font-size:1.45rem;
+  font-weight:950;
+}
+
+.central-action h2{
+  color:var(--cream);
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.15;
+}
+
+.central-action h2 span{
+  display:block;
+
+  margin-top:4px;
+
+  color:#C9ECE6;
+
+  font-size:.72rem;
+  font-weight:750;
+}
+
+.central-action p{
+  max-width:900px;
+
+  margin-top:17px;
+
+  color:#EFFFFC;
+
+  font-size:.85rem;
+}
+
+.central-action strong{
+  color:var(--cream);
+}
+
+
+/* =====================================================
+   THREAT + RESPONSE
+   ===================================================== */
+
+.response{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,1fr);
+
+  gap:18px;
+
+  margin-top:24px;
+}
+
+.response-card{
+  padding:27px;
+
+  border-radius:24px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+}
+
+.response-card h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  font-size:1.15rem;
+}
+
+.response-card h3::before{
+  content:"";
+
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.response-card p{
+  margin-top:12px;
+
+  color:var(--muted);
+
+  font-size:.82rem;
+}
+
+.threat-stat{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+
+  margin-top:19px;
+}
+
+.threat-stat strong{
+  color:var(--teal);
+
+  font-size:2.5rem;
+  line-height:1;
+
+  letter-spacing:-.05em;
+}
+
+.threat-stat span{
+  color:var(--muted);
+
+  font-size:.75rem;
+  font-weight:750;
+}
+
+
+/* =====================================================
+   RECOMMENDATIONS
+   ===================================================== */
+
+.recommendations{
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,38px);
+
+  border-radius:27px;
+
+  background:var(--soft);
+
+  border:1px solid var(--line);
+}
+
+.rec-label{
+  color:var(--teal);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.recommendations h2{
+  margin-top:8px;
+
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.15;
+}
+
+.rec-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap:14px;
+
+  margin-top:22px;
+}
+
+.rec{
+  min-height:155px;
+
+  padding:20px;
+
+  border-radius:19px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+}
+
+.rec-number{
+  width:34px;
+  height:34px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:11px;
+
+  background:var(--mint);
+
+  color:var(--navy);
+
+  font-size:.78rem;
+  font-weight:950;
+}
+
+.rec h3{
+  margin-top:13px;
+
+  font-size:.92rem;
+}
+
+.rec p{
+  margin-top:5px;
+
+  color:var(--muted);
+
+  font-size:.72rem;
+}
+
+
+/* =====================================================
+   FINAL TAKEAWAY
+   ===================================================== */
+
+.final{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(28px,5vw,45px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+
+  color:var(--white);
+
+  text-align:center;
+}
+
+.final::before,
+.final::after{
+  content:"";
+
+  position:absolute;
+
+  width:160px;
+  height:160px;
+
+  border:20px solid rgba(122,226,207,.12);
+
+  border-radius:50%;
+}
+
+.final::before{
+  left:-90px;
+  top:-85px;
+}
+
+.final::after{
+  right:-90px;
+  bottom:-85px;
+}
+
+.final-content{
+  position:relative;
+  z-index:2;
+}
+
+.final-label{
+  color:var(--mint);
+
+  font-size:.7rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.final h2{
+  max-width:850px;
+
+  margin:9px auto 0;
+
+  color:var(--cream);
+
+  font-size:clamp(1.6rem,4vw,2.65rem);
+  line-height:1.12;
+  letter-spacing:-.035em;
+}
+
+.final p{
+  max-width:800px;
+
+  margin:12px auto 0;
+
+  color:#D9EEEE;
+
+  font-size:.83rem;
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+   ===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:
+    0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:680px;
+
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:57%;
+
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.86) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .climate-art{
+    opacity:.3;
+  }
+}
+
+
+@media(max-width:760px){
+
+  .conclusion-grid,
+  .response{
+    grid-template-columns:1fr;
+  }
+
+  .rec-grid{
+    grid-template-columns:1fr;
+  }
+
+  .climate-art{
+    width:260px;
+    height:180px;
+
+    right:-20px;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:
+      13px
+      13px
+      135px;
+  }
+
+  .hero{
+    min-height:720px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:55%;
+
+    right:-34%;
+  }
+
+  .finding{
+    padding:21px;
+
+    border-radius:21px;
+  }
+
+  .conclusion-card,
+  .climate-feature,
+  .central-action,
+  .response-card,
+  .recommendations,
+  .final{
+    padding:21px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:735px;
+  }
+
+  .hero-art{
+    width:158%;
+
+    right:-44%;
+  }
+
+  .climate-flow{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .climate-arrow{
+    transform:rotate(90deg);
+
+    margin-left:15px;
+  }
+
+  .central-top{
+    align-items:flex-start;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 29 · Final Conclusion
+    </div>
+
+    <h1>
+      Conclusion
+    </h1>
+
+    <p class="hero-subtitle">
+      The long-term greenness of the Sundarbans is shaped by
+      a combination of regional climate and human land-use
+      pressure — with precipitation emerging as a particularly
+      important driver.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       VECTOR GRAPHIC
+       =================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Sun -->
+
+      <circle
+        class="sun"
+        cx="575"
+        cy="88"
+        r="42"
+      />
+
+      <!-- Sun rays -->
+
+      <g
+        stroke="#FDEB9E"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity=".85"
+      >
+        <line x1="575" y1="22" x2="575" y2="5"/>
+        <line x1="509" y1="88" x2="492" y2="88"/>
+        <line x1="641" y1="88" x2="658" y2="88"/>
+        <line x1="528" y1="41" x2="516" y2="29"/>
+        <line x1="622" y1="41" x2="634" y2="29"/>
+      </g>
+
+
+      <!-- Water -->
+
+      <path
+        class="water"
+        d="
+          M0 420
+          C80 380 145 430 220 405
+          C305 377 355 430 440 402
+          C525 374 620 420 720 390
+          L720 520
+          L0 520Z
+        "
+      />
+
+
+      <!-- Mangrove island -->
+
+      <path
+        class="land"
+        d="
+          M0 425
+          C70 395 125 402 180 410
+          C245 420 295 390 350 395
+          C420 401 480 382 535 400
+          C605 423 655 405 720 415
+          L720 520
+          L0 520Z
+        "
+      />
+
+
+      <!-- Main mangrove -->
+
+      <g transform="translate(100 245)">
+
+        <rect
+          class="tree-dark"
+          x="55"
+          y="105"
+          width="15"
+          height="105"
+          rx="7"
+        />
+
+        <path
+          class="tree-dark"
+          d="
+            M62 145
+            C35 125 20 105 4 88
+            M62 151
+            C85 127 100 106 119 86
+            M62 177
+            C35 162 17 150 0 137
+            M62 177
+            C89 158 106 145 128 128
+          "
+          fill="none"
+          stroke="#064B51"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+
+        <circle
+          class="tree"
+          cx="62"
+          cy="73"
+          r="61"
+        />
+
+        <circle
+          class="tree-light"
+          cx="12"
+          cy="103"
+          r="37"
+        />
+
+        <circle
+          class="tree-light"
+          cx="112"
+          cy="103"
+          r="37"
+        />
+
+      </g>
+
+
+      <!-- Smaller tree -->
+
+      <g transform="translate(250 330) scale(.57)">
+
+        <rect
+          class="tree-dark"
+          x="55"
+          y="105"
+          width="15"
+          height="105"
+          rx="7"
+        />
+
+        <circle
+          class="tree"
+          cx="62"
+          cy="73"
+          r="61"
+        />
+
+        <circle
+          class="tree-light"
+          cx="12"
+          cy="103"
+          r="37"
+        />
+
+        <circle
+          class="tree-light"
+          cx="112"
+          cy="103"
+          r="37"
+        />
+
+      </g>
+
+
+      <!-- Reforestation saplings -->
+
+      <g transform="translate(350 355)">
+
+        <path
+          class="arrow-cream"
+          d="M25 70 L25 15"
+        />
+
+        <path
+          class="arrow-cream"
+          d="M25 35 C12 24 5 20 0 14"
+        />
+
+        <path
+          class="arrow-cream"
+          d="M25 45 C38 34 45 28 51 20"
+        />
+
+        <circle
+          class="tree-light"
+          cx="10"
+          cy="13"
+          r="8"
+        />
+
+        <circle
+          class="tree"
+          cx="48"
+          cy="18"
+          r="9"
+        />
+
+      </g>
+
+
+      <!-- Aquaculture pond -->
+
+      <g transform="translate(455 367)">
+
+        <ellipse
+          cx="75"
+          cy="38"
+          rx="75"
+          ry="32"
+          fill="#4BC7B5"
+        />
+
+        <path
+          d="M25 35 C55 55 95 20 130 38"
+          fill="none"
+          stroke="#FDEB9E"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M35 52 C65 65 95 38 120 48"
+          fill="none"
+          stroke="#077A7D"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+
+      </g>
+
+
+      <!-- Human pressure arrow -->
+
+      <path
+        class="arrow"
+        d="M535 315 C575 290 595 255 608 220"
+      />
+
+      <!-- Recommendation arrow upward -->
+
+      <path
+        class="arrow-cream"
+        d="M380 390 C385 340 400 315 425 285"
+      />
+
+
+      <!-- Conclusion panel -->
+
+      <rect
+        x="28"
+        y="45"
+        width="295"
+        height="148"
+        rx="25"
+        fill="#077A7D"
+        stroke="#7AE2CF"
+        stroke-width="2"
+      />
+
+      <text
+        x="53"
+        y="78"
+        fill="#EFFFFC"
+        font-size="10"
+        font-weight="950"
+        letter-spacing="1"
+      >
+        LONG-TERM TREND
+      </text>
+
+      <text
+        x="53"
+        y="126"
+        fill="#FDEB9E"
+        font-size="27"
+        font-weight="950"
+      >
+        CLIMATE + HUMAN
+      </text>
+
+      <text
+        x="53"
+        y="157"
+        fill="#EFFFFC"
+        font-size="11"
+        font-weight="800"
+      >
+        SHAPE MANGROVE GREENNESS
+      </text>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN FINDING
+     ===================================================== -->
+
+<section class="finding">
+
+  <div class="label">
+    Main finding
+  </div>
+
+  <h2>
+    Regional climate is pivotal to long-term greenness trends
+  </h2>
+
+  <p class="finding-text">
+    Across the 2000–2020 study period, the evidence indicates
+    that <strong>regional climate variability</strong> plays a
+    pivotal role in shaping Sundarbans vegetation greenness.
+    Increased mean annual precipitation is particularly important,
+    with the strongest greening response occurring during the
+    wet season.
+  </p>
+
+
+  <!-- ===================================================
+       CONCLUSION GRID
+       =================================================== -->
+
+  <div class="conclusion-grid">
+
+
+    <!-- CLIMATE -->
+
+    <article class="conclusion-card precipitation">
+
+      <div class="card-head">
+
+        <div class="icon">≈</div>
+
+        <h3>
+          Precipitation drives greening
+          <span>Key climatic driver</span>
+        </h3>
+
+      </div>
+
+      <p>
+        Increasing mean annual precipitation is associated with
+        higher NDVI, particularly during the wet season when
+        rainfall availability supports stronger vegetation growth.
+      </p>
+
+      <div class="badge">
+        Higher rainfall → higher NDVI
+      </div>
+
+    </article>
+
+
+    <!-- CENTRAL SUNDARBANS -->
+
+    <article class="conclusion-card central">
+
+      <div class="card-head">
+
+        <div class="icon">◎</div>
+
+        <h3>
+          Central Sundarbans needs attention
+          <span>Drier conditions</span>
+        </h3>
+
+      </div>
+
+      <p>
+        The central region shows comparatively lower greenness.
+        Its reduced rainfall and limited freshwater availability
+        make it a priority area for <strong>targeted
+        reforestation</strong>.
+      </p>
+
+      <div class="badge">
+        Priority: Reforestation
+      </div>
+
+    </article>
+
+
+    <!-- HUMAN THREAT -->
+
+    <article class="conclusion-card threat">
+
+      <div class="card-head">
+
+        <div class="icon">!</div>
+
+        <h3>
+          Agriculture + aquaculture
+          <span>Major human pressure</span>
+        </h3>
+
+      </div>
+
+      <p>
+        Human-induced land-cover change remains a major threat.
+        The expansion of aquaculture by <strong>5.8%</strong>,
+        together with agricultural expansion, increases pressure
+        on mangrove ecosystems.
+      </p>
+
+      <div class="badge">
+        Aquaculture +5.8%
+      </div>
+
+    </article>
+
+
+    <!-- MANAGEMENT -->
+
+    <article class="conclusion-card action">
+
+      <div class="card-head">
+
+        <div class="icon">✓</div>
+
+        <h3>
+          Management must be integrated
+          <span>Climate + land-use response</span>
+        </h3>
+
+      </div>
+
+      <p>
+        Long-term conservation requires more than climate
+        adaptation. Reforestation, sustainable land-use planning
+        and effective aquaculture management should work together.
+      </p>
+
+      <div class="badge">
+        Integrated conservation
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CLIMATE → NDVI FEATURE
+     ===================================================== -->
+
+<section class="climate-feature">
+
+  <div class="climate-content">
+
+    <div class="feature-label">
+      Central scientific message
+    </div>
+
+    <h2>
+      More precipitation supports stronger vegetation greenness
+    </h2>
+
+    <p>
+      The study's climate analysis links increasing precipitation
+      with the observed upward NDVI trend, especially during the
+      wet season.
+    </p>
+
+    <div class="climate-flow">
+
+      <div class="climate-pill">
+        ↑ Precipitation
+      </div>
+
+      <div class="climate-arrow">
+        →
+      </div>
+
+      <div class="climate-pill">
+        Better water availability
+      </div>
+
+      <div class="climate-arrow">
+        →
+      </div>
+
+      <div class="climate-pill highlight">
+        ↑ NDVI
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Rain + mangrove illustration -->
+
+  <svg
+    class="climate-art"
+    viewBox="0 0 390 255"
+    aria-hidden="true"
+  >
+
+    <!-- Rain cloud -->
+
+    <g transform="translate(45 35)">
+
+      <circle
+        cx="65"
+        cy="45"
+        r="32"
+        fill="#7AE2CF"
+      />
+
+      <circle
+        cx="105"
+        cy="37"
+        r="42"
+        fill="#7AE2CF"
+      />
+
+      <circle
+        cx="150"
+        cy="50"
+        r="30"
+        fill="#7AE2CF"
+      />
+
+      <rect
+        x="45"
+        y="45"
+        width="130"
+        height="35"
+        rx="18"
+        fill="#7AE2CF"
+      />
+
+      <g
+        stroke="#FDEB9E"
+        stroke-width="4"
+        stroke-linecap="round"
+      >
+        <line x1="70" y1="95" x2="62" y2="116"/>
+        <line x1="105" y1="95" x2="97" y2="116"/>
+        <line x1="140" y1="95" x2="132" y2="116"/>
+      </g>
+
+    </g>
+
+
+    <!-- Growing mangrove -->
+
+    <g transform="translate(230 90)">
+
+      <path
+        d="M60 140 L60 62"
+        stroke="#7AE2CF"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+
+      <path
+        d="M60 95 C38 78 25 63 15 50"
+        stroke="#7AE2CF"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+
+      <path
+        d="M60 105 C84 86 96 68 108 52"
+        stroke="#7AE2CF"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+
+      <circle
+        cx="60"
+        cy="48"
+        r="42"
+        fill="#4BC7B5"
+      />
+
+      <circle
+        cx="25"
+        cy="62"
+        r="25"
+        fill="#7AE2CF"
+      />
+
+      <circle
+        cx="95"
+        cy="62"
+        r="25"
+        fill="#7AE2CF"
+      />
+
+      <!-- growth arrow -->
+
+      <path
+        d="M145 135 C155 105 155 75 155 35"
+        fill="none"
+        stroke="#FDEB9E"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+
+      <path
+        d="M155 35 L144 50 M155 35 L166 50"
+        fill="none"
+        stroke="#FDEB9E"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+
+    </g>
+
+  </svg>
+
+</section>
+
+
+<!-- =====================================================
+     CENTRAL SUNDARBANS
+     ===================================================== -->
+
+<section class="central-action">
+
+  <div class="central-top">
+
+    <div class="central-mark">
+      !
+    </div>
+
+    <div>
+
+      <h2>
+        Target the Central Sundarbans
+        <span>Priority restoration zone</span>
+      </h2>
+
+    </div>
+
+  </div>
+
+  <p>
+    The central Sundarbans stands out because of its relatively
+    low greenness and more constrained freshwater conditions.
+    <strong>Targeted reforestation</strong> and restoration
+    strategies should therefore focus on areas where water
+    limitation and vegetation decline are most pronounced.
+  </p>
+
+</section>
+
+
+<!-- =====================================================
+     THREAT + RESPONSE
+     ===================================================== -->
+
+<section class="response">
+
+
+  <!-- THREAT -->
+
+  <article class="response-card">
+
+    <h3>
+      Major threat
+    </h3>
+
+    <p>
+      Agricultural expansion and aquaculture development
+      continue to alter the land-cover structure of the
+      Sundarbans and can undermine long-term mangrove stability.
+    </p>
+
+    <div class="threat-stat">
+      <strong>+5.8%</strong>
+      <span>aquaculture expansion</span>
+    </div>
+
+  </article>
+
+
+  <!-- RESPONSE -->
+
+  <article class="response-card">
+
+    <h3>
+      Conservation response
+    </h3>
+
+    <p>
+      Future management should combine ecological restoration
+      with sustainable land-use planning and stronger controls
+      on aquaculture pressure.
+    </p>
+
+    <div class="threat-stat">
+      <strong>3</strong>
+      <span>priority management actions</span>
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     RECOMMENDATIONS
+     ===================================================== -->
+
+<section class="recommendations">
+
+  <div class="rec-label">
+    Recommended strategy
+  </div>
+
+  <h2>
+    Three priorities for long-term Sundarbans resilience
+  </h2>
+
+
+  <div class="rec-grid">
+
+
+    <article class="rec">
+
+      <div class="rec-number">
+        01
+      </div>
+
+      <h3>
+        Intensify reforestation
+      </h3>
+
+      <p>
+        Prioritize degraded and low-greenness areas,
+        especially within the central Sundarbans.
+      </p>
+
+    </article>
+
+
+    <article class="rec">
+
+      <div class="rec-number">
+        02
+      </div>
+
+      <h3>
+        Promote sustainable land-use
+      </h3>
+
+      <p>
+        Reduce conversion pressure from agriculture and
+        settlement expansion through better land planning.
+      </p>
+
+    </article>
+
+
+    <article class="rec">
+
+      <div class="rec-number">
+        03
+      </div>
+
+      <h3>
+        Manage aquaculture pressure
+      </h3>
+
+      <p>
+        Limit damaging expansion and align aquaculture
+        practices with long-term mangrove conservation.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL TAKEAWAY
+     ===================================================== -->
+
+<section class="final">
+
+  <div class="final-content">
+
+    <div class="final-label">
+      Study conclusion
+    </div>
+
+    <h2>
+      Protecting Sundarbans greenness requires managing
+      both climate vulnerability and human land-use pressure.
+    </h2>
+
+    <p>
+      Climate determines much of the long-term vegetation
+      response, while sustainable land management can help
+      preserve and strengthen the ecosystem's resilience.
+    </p>
+
+  </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Navigation for the study sequence.
+
+  Change the filenames below if your project uses
+  a different naming convention.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "28.html";
+const NEXT_PAGE = "30.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

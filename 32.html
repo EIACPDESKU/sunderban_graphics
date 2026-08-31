@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block 32 — Funding & Data Availability</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F5FBF9;
+  --muted:#60767C;
+  --line:rgba(6,32,43,.12);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:clamp(14px,4vw,48px)
+          clamp(14px,4vw,48px)
+          155px;
+}
+
+.content{
+  width:min(1160px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:560px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,62px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+
+  width:min(55%,610px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.5rem;
+}
+
+h1{
+  max-width:620px;
+
+  font-size:clamp(2.5rem,6vw,4.7rem);
+  line-height:.94;
+  letter-spacing:-.07em;
+}
+
+.hero-subtitle{
+  max-width:540px;
+
+  margin-top:23px;
+
+  color:#D9EEEE;
+
+  font-size:clamp(.94rem,1.8vw,1.08rem);
+}
+
+
+/* =====================================================
+   HERO VECTOR
+   ===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:0;
+  bottom:0;
+
+  width:min(62%,720px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+
+/* =====================================================
+   INTRO
+   ===================================================== */
+
+.intro{
+  margin-top:24px;
+
+  padding:clamp(24px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:2px solid var(--line);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+
+  width:9px;
+  height:9px;
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.intro h2{
+  margin-top:10px;
+
+  font-size:clamp(1.55rem,3.2vw,2.25rem);
+  line-height:1.15;
+}
+
+.intro p{
+  max-width:900px;
+
+  margin-top:11px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* =====================================================
+   INFORMATION CARDS
+   ===================================================== */
+
+.info-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:18px;
+
+  margin-top:24px;
+}
+
+.info-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:210px;
+
+  padding:28px;
+
+  border-radius:25px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+
+  box-shadow:0 10px 30px rgba(6,32,43,.06);
+}
+
+.info-card::after{
+  content:"";
+
+  position:absolute;
+
+  width:150px;
+  height:150px;
+
+  right:-80px;
+  bottom:-80px;
+
+  border:22px solid rgba(122,226,207,.16);
+
+  border-radius:50%;
+}
+
+.info-card:nth-child(2){
+  background:var(--soft);
+}
+
+.info-card:nth-child(3){
+  background:#FFFBE5;
+}
+
+.info-card:nth-child(4){
+  background:var(--teal);
+  color:var(--white);
+}
+
+.card-icon{
+  width:48px;
+  height:48px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:15px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  font-size:1.25rem;
+  font-weight:950;
+}
+
+.info-card:nth-child(2) .card-icon{
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.info-card:nth-child(3) .card-icon{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.info-card:nth-child(4) .card-icon{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.info-card h3{
+  position:relative;
+  z-index:2;
+
+  margin-top:15px;
+
+  font-size:1.15rem;
+}
+
+.info-card p{
+  position:relative;
+  z-index:2;
+
+  max-width:480px;
+
+  margin-top:7px;
+
+  color:var(--muted);
+
+  font-size:.82rem;
+}
+
+.info-card:nth-child(4) p{
+  color:#D9EEEE;
+}
+
+
+/* =====================================================
+   FUNDING CARD
+   ===================================================== */
+
+.funding{
+  margin-top:24px;
+
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:18px;
+}
+
+.funding-main{
+  position:relative;
+  overflow:hidden;
+
+  padding:32px;
+
+  border-radius:27px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.funding-main::after{
+  content:"";
+
+  position:absolute;
+
+  width:210px;
+  height:210px;
+
+  right:-110px;
+  top:-100px;
+
+  border:25px solid rgba(122,226,207,.12);
+
+  border-radius:50%;
+}
+
+.funding-label{
+  color:var(--mint);
+
+  font-size:.7rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.funding-main h2{
+  position:relative;
+  z-index:2;
+
+  margin-top:10px;
+
+  color:var(--cream);
+
+  font-size:clamp(1.55rem,3vw,2.2rem);
+  line-height:1.1;
+}
+
+.grant{
+  position:relative;
+  z-index:2;
+
+  display:inline-block;
+
+  margin-top:20px;
+  padding:12px 16px;
+
+  border-radius:14px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  font-size:.82rem;
+  font-weight:850;
+}
+
+
+/* =====================================================
+   INSTITUTION
+   ===================================================== */
+
+.institution{
+  padding:32px;
+
+  border-radius:27px;
+
+  background:var(--mint);
+
+  color:var(--navy);
+}
+
+.institution h3{
+  margin-top:10px;
+
+  font-size:1.35rem;
+  line-height:1.2;
+}
+
+.institution p{
+  margin-top:11px;
+
+  color:#17494F;
+
+  font-size:.82rem;
+}
+
+
+/* =====================================================
+   ZENODO / DATA AVAILABILITY
+   ===================================================== */
+
+.data-section{
+  margin-top:24px;
+
+  padding:clamp(25px,4vw,38px);
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+
+  box-shadow:0 10px 30px rgba(6,32,43,.06);
+}
+
+.data-heading{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.data-icon{
+  width:54px;
+  height:54px;
+  flex:0 0 54px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:17px;
+
+  background:var(--teal);
+
+  color:var(--cream);
+
+  font-size:1.4rem;
+  font-weight:950;
+}
+
+.data-heading h2{
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.1;
+}
+
+.data-section p{
+  margin-top:14px;
+
+  color:var(--muted);
+
+  font-size:.84rem;
+}
+
+.data-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  margin-top:17px;
+
+  width:fit-content;
+  max-width:100%;
+
+  padding:13px 17px;
+
+  border-radius:15px;
+
+  background:var(--soft);
+
+  border:1px solid rgba(7,122,125,.18);
+
+  color:var(--teal);
+
+  text-decoration:none;
+
+  font-size:.8rem;
+  font-weight:850;
+
+  overflow-wrap:anywhere;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.data-link:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+
+  color:var(--navy);
+}
+
+
+/* =====================================================
+   CONFLICT OF INTEREST
+   ===================================================== */
+
+.conflict{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(27px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--cream);
+
+  border:2px solid rgba(7,122,125,.12);
+
+  text-align:center;
+}
+
+.conflict-content{
+  position:relative;
+  z-index:3;
+}
+
+.conflict-icon{
+  width:58px;
+  height:58px;
+
+  margin:0 auto;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:18px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  font-size:1.5rem;
+  font-weight:950;
+}
+
+.conflict h2{
+  margin-top:13px;
+
+  font-size:clamp(1.45rem,3.5vw,2.2rem);
+  line-height:1.1;
+}
+
+.conflict p{
+  margin-top:9px;
+
+  color:#506A70;
+
+  font-size:.83rem;
+}
+
+
+/* =====================================================
+   FINAL TAKEAWAY
+   ===================================================== */
+
+.final{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(28px,5vw,45px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+
+  color:var(--white);
+
+  text-align:center;
+}
+
+.final::before,
+.final::after{
+  content:"";
+
+  position:absolute;
+
+  width:160px;
+  height:160px;
+
+  border:20px solid rgba(122,226,207,.12);
+
+  border-radius:50%;
+}
+
+.final::before{
+  left:-90px;
+  top:-85px;
+}
+
+.final::after{
+  right:-90px;
+  bottom:-85px;
+}
+
+.final-content{
+  position:relative;
+  z-index:2;
+}
+
+.final-label{
+  color:var(--mint);
+
+  font-size:.7rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.final h2{
+  max-width:850px;
+
+  margin:9px auto 0;
+
+  color:var(--cream);
+
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  line-height:1.12;
+}
+
+.final p{
+  max-width:780px;
+
+  margin:12px auto 0;
+
+  color:#D9EEEE;
+
+  font-size:.83rem;
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+   ===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:900px){
+
+  .hero{
+    min-height:650px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:58%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.88) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .info-grid,
+  .funding{
+    grid-template-columns:1fr;
+  }
+}
+
+
+@media(max-width:650px){
+
+  .hero{
+    min-height:700px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:55%;
+    right:-34%;
+  }
+
+  .intro,
+  .info-card,
+  .funding-main,
+  .institution,
+  .data-section,
+  .conflict,
+  .final{
+    border-radius:22px;
+  }
+
+  .data-link{
+    width:100%;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:720px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+
+  .funding-main,
+  .institution,
+  .data-section{
+    padding:23px;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button,
+  .data-link{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 32 · Publication Information
+    </div>
+
+    <h1>
+      Funding &amp;<br>
+      Data Availability
+    </h1>
+
+    <p class="hero-subtitle">
+      The study's funding source, supporting institution,
+      public data repository and declaration of interests.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       RELATABLE VECTOR GRAPHIC
+       =================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Research document -->
+
+      <g transform="translate(70 72) rotate(-6)">
+
+        <rect
+          x="0"
+          y="0"
+          width="275"
+          height="310"
+          rx="24"
+          fill="#FFFFFF"
+        />
+
+        <!-- top lines -->
+
+        <rect
+          x="27"
+          y="29"
+          width="120"
+          height="12"
+          rx="6"
+          fill="#077A7D"
+        />
+
+        <rect
+          x="27"
+          y="52"
+          width="200"
+          height="6"
+          rx="3"
+          fill="#B9DAD6"
+        />
+
+        <!-- funding -->
+
+        <rect
+          x="27"
+          y="86"
+          width="221"
+          height="58"
+          rx="13"
+          fill="#E4F7F2"
+        />
+
+        <circle
+          cx="54"
+          cy="115"
+          r="17"
+          fill="#077A7D"
+        />
+
+        <text
+          x="48"
+          y="121"
+          fill="#FFFFFF"
+          font-size="18"
+          font-weight="900"
+        >
+          $
+        </text>
+
+        <rect
+          x="82"
+          y="103"
+          width="104"
+          height="7"
+          rx="3"
+          fill="#077A7D"
+        />
+
+        <rect
+          x="82"
+          y="117"
+          width="136"
+          height="6"
+          rx="3"
+          fill="#9BCAC4"
+        />
+
+
+        <!-- data -->
+
+        <rect
+          x="27"
+          y="158"
+          width="221"
+          height="58"
+          rx="13"
+          fill="#FFF7D4"
+        />
+
+        <circle
+          cx="54"
+          cy="187"
+          r="17"
+          fill="#FDEB9E"
+        />
+
+        <path
+          d="M46 188 L54 180 L62 188 L54 196 Z"
+          fill="#077A7D"
+        />
+
+        <rect
+          x="82"
+          y="175"
+          width="100"
+          height="7"
+          rx="3"
+          fill="#077A7D"
+        />
+
+        <rect
+          x="82"
+          y="189"
+          width="143"
+          height="6"
+          rx="3"
+          fill="#AFC5B2"
+        />
+
+
+        <!-- check / no conflict -->
+
+        <rect
+          x="27"
+          y="230"
+          width="221"
+          height="52"
+          rx="13"
+          fill="#06202B"
+        />
+
+        <circle
+          cx="54"
+          cy="256"
+          r="17"
+          fill="#7AE2CF"
+        />
+
+        <path
+          d="M46 256 L52 262 L63 249"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <rect
+          x="82"
+          y="246"
+          width="105"
+          height="7"
+          rx="3"
+          fill="#FDEB9E"
+        />
+
+        <rect
+          x="82"
+          y="260"
+          width="125"
+          height="6"
+          rx="3"
+          fill="#A4C8C3"
+        />
+
+      </g>
+
+
+      <!-- Funding coin -->
+
+      <g transform="translate(385 95)">
+
+        <circle
+          cx="78"
+          cy="78"
+          r="70"
+          fill="#FDEB9E"
+          stroke="#7AE2CF"
+          stroke-width="8"
+        />
+
+        <circle
+          cx="78"
+          cy="78"
+          r="49"
+          fill="none"
+          stroke="#077A7D"
+          stroke-width="5"
+          stroke-dasharray="6 8"
+        />
+
+        <text
+          x="78"
+          y="96"
+          text-anchor="middle"
+          fill="#06202B"
+          font-size="58"
+          font-weight="950"
+        >
+          $
+        </text>
+
+      </g>
+
+
+      <!-- Data cloud -->
+
+      <g transform="translate(465 270)">
+
+        <path
+          d="
+            M42 96
+            C18 96 5 80 5 60
+            C5 38 22 23 44 23
+            C51 7 66 0 84 0
+            C110 0 128 17 131 39
+            C151 40 166 55 166 75
+            C166 97 151 111 128 111
+            L42 111Z
+          "
+          fill="#7AE2CF"
+        />
+
+        <path
+          d="M58 74 L84 48 L108 68 L130 45"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <circle
+          cx="58"
+          cy="74"
+          r="6"
+          fill="#06202B"
+        />
+
+        <circle
+          cx="84"
+          cy="48"
+          r="6"
+          fill="#06202B"
+        />
+
+        <circle
+          cx="108"
+          cy="68"
+          r="6"
+          fill="#06202B"
+        />
+
+        <circle
+          cx="130"
+          cy="45"
+          r="6"
+          fill="#06202B"
+        />
+
+      </g>
+
+
+      <!-- Zenodo-style repository badge -->
+
+      <g transform="translate(360 390)">
+
+        <rect
+          x="0"
+          y="0"
+          width="245"
+          height="62"
+          rx="31"
+          fill="#077A7D"
+        />
+
+        <circle
+          cx="33"
+          cy="31"
+          r="18"
+          fill="#FDEB9E"
+        />
+
+        <path
+          d="M25 25 L41 25 L25 38 L41 38"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <text
+          x="64"
+          y="38"
+          fill="#FFFFFF"
+          font-size="18"
+          font-weight="900"
+        >
+          DATA AVAILABLE
+        </text>
+
+      </g>
+
+
+      <!-- Mangrove silhouette -->
+
+      <path
+        d="
+          M0 470
+          C85 435 145 467 220 443
+          C300 416 360 468 440 441
+          C530 411 620 459 720 430
+          L720 520
+          L0 520Z
+        "
+        fill="#077A7D"
+      />
+
+      <g transform="translate(30 382)">
+
+        <path
+          d="M45 90 L45 35"
+          stroke="#06202B"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M45 61 C28 52 15 41 5 27"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M45 65 C62 53 76 41 87 25"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+
+        <circle
+          cx="45"
+          cy="31"
+          r="34"
+          fill="#7AE2CF"
+        />
+
+        <circle
+          cx="17"
+          cy="43"
+          r="22"
+          fill="#4BC7B5"
+        />
+
+        <circle
+          cx="73"
+          cy="43"
+          r="22"
+          fill="#4BC7B5"
+        />
+
+      </g>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRO
+     ===================================================== -->
+
+<section class="intro">
+
+  <div class="label">
+    Publication details
+  </div>
+
+  <h2>
+    Transparency behind the research
+  </h2>
+
+  <p>
+    The study identifies its financial support, the institution
+    associated with the research, the location of supporting data,
+    and its declaration regarding conflicts of interest.
+  </p>
+
+</section>
+
+
+<!-- =====================================================
+     INFORMATION CARDS
+     ===================================================== -->
+
+<section class="info-grid">
+
+
+  <article class="info-card">
+
+    <div class="card-icon">
+      $
+    </div>
+
+    <h3>
+      Funding
+    </h3>
+
+    <p>
+      National Natural Science Foundation of China
+      (<strong>Grant No. 31961143023</strong>).
+    </p>
+
+  </article>
+
+
+  <article class="info-card">
+
+    <div class="card-icon">
+      ◈
+    </div>
+
+    <h3>
+      Supporting institution
+    </h3>
+
+    <p>
+      Key Laboratory of Vegetation Restoration and Management
+      of Degraded Ecosystems, South China National Botanical Garden.
+    </p>
+
+  </article>
+
+
+  <article class="info-card">
+
+    <div class="card-icon">
+      ↗
+    </div>
+
+    <h3>
+      Data availability
+    </h3>
+
+    <p>
+      Supporting data are hosted publicly on
+      <strong>Zenodo</strong>.
+    </p>
+
+  </article>
+
+
+  <article class="info-card">
+
+    <div class="card-icon">
+      ✓
+    </div>
+
+    <h3>
+      Conflict of interest
+    </h3>
+
+    <p>
+      The study declares <strong>no conflict of interest</strong>.
+    </p>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     FUNDING + INSTITUTION
+     ===================================================== -->
+
+<section class="funding">
+
+
+  <article class="funding-main">
+
+    <div class="funding-label">
+      Research support
+    </div>
+
+    <h2>
+      National Natural Science Foundation of China
+    </h2>
+
+    <div class="grant">
+      Grant No. 31961143023
+    </div>
+
+  </article>
+
+
+  <article class="institution">
+
+    <div class="label">
+      Supporting institution
+    </div>
+
+    <h3>
+      Key Laboratory of Vegetation Restoration and Management
+      of Degraded Ecosystems
+    </h3>
+
+    <p>
+      South China National Botanical Garden
+    </p>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     DATA AVAILABILITY
+     ===================================================== -->
+
+<section class="data-section">
+
+  <div class="data-heading">
+
+    <div class="data-icon">
+      ↗
+    </div>
+
+    <h2>
+      Supporting data are available on Zenodo
+    </h2>
+
+  </div>
+
+  <p>
+    The study provides a public repository record for the
+    associated data, improving accessibility and supporting
+    reproducibility of the research.
+  </p>
+
+  <a
+    class="data-link"
+    href="https://zenodo.org/records/14554096"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open Zenodo data record"
+  >
+    <span>Open Zenodo record</span>
+    <span>↗</span>
+  </a>
+
+</section>
+
+
+<!-- =====================================================
+     CONFLICT OF INTEREST
+     ===================================================== -->
+
+<section class="conflict">
+
+  <div class="conflict-content">
+
+    <div class="conflict-icon">
+      ✓
+    </div>
+
+    <h2>
+      No conflict of interest declared
+    </h2>
+
+    <p>
+      The authors reported no conflicts of interest associated
+      with the study.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL TAKEAWAY
+     ===================================================== -->
+
+<section class="final">
+
+  <div class="final-content">
+
+    <div class="final-label">
+      Block 32 · Key takeaway
+    </div>
+
+    <h2>
+      Funding, institutional support and data access are clearly stated.
+    </h2>
+
+    <p>
+      The study was supported by the National Natural Science
+      Foundation of China, identifies its supporting laboratory,
+      makes its data available through Zenodo, and declares no
+      conflict of interest.
+    </p>
+
+  </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Update these filenames if your project uses
+  different page names.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "31.html";
+const NEXT_PAGE = "quiz.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

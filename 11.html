@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Block 11 — LULC Classification Method</title>
+
+<style>
+:root {
+  --cream: #FDEB9E;
+  --mint: #7AE2CF;
+  --teal: #077A7D;
+  --navy: #06202B;
+  --white: #FFFFFF;
+  --soft: #F7FCFA;
+  --muted: #536D73;
+  --line: rgba(6,32,43,.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(14px,4vw,50px)
+           clamp(14px,4vw,50px)
+           150px;
+}
+
+.content {
+  width: min(1120px,100%);
+  margin: auto;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 540px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  padding: clamp(28px,5vw,60px);
+
+  border-radius: 32px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 8;
+  width: min(54%,590px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 18px;
+  padding: 7px 14px;
+
+  border-radius: 100px;
+  background: var(--mint);
+  color: var(--navy);
+
+  font-size: .74rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "●";
+  font-size: .55rem;
+}
+
+h1 {
+  max-width: 570px;
+  font-size: clamp(2.35rem,5.7vw,4.8rem);
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+
+.hero-subtitle {
+  max-width: 510px;
+  margin-top: 20px;
+
+  color: #d8eeee;
+  font-size: clamp(.95rem,1.8vw,1.1rem);
+}
+
+/* =========================================================
+   VECTOR GRAPHIC
+   Satellite imagery + map classification + transition
+========================================================= */
+
+.hero-art {
+  position: absolute;
+  z-index: 3;
+
+  right: -2%;
+  bottom: 0;
+
+  width: min(53%,620px);
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.hero-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.map-frame {
+  fill: var(--cream);
+}
+
+.map-inner {
+  fill: var(--navy);
+}
+
+.map-grid {
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: .42;
+}
+
+.water {
+  fill: var(--teal);
+}
+
+.land {
+  fill: var(--mint);
+}
+
+.land-dark {
+  fill: var(--cream);
+}
+
+.urban {
+  fill: var(--navy);
+}
+
+.agri {
+  fill: var(--cream);
+}
+
+.aqua {
+  fill: var(--teal);
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+
+.map-outline {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.year-box {
+  fill: var(--teal);
+}
+
+.year-text {
+  fill: var(--cream);
+  font-family: Inter,Arial,sans-serif;
+  font-weight: 900;
+}
+
+.arrow {
+  stroke: var(--mint);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.arrow-head {
+  fill: var(--mint);
+}
+
+.satellite {
+  fill: var(--cream);
+}
+
+.satellite-dark {
+  fill: var(--teal);
+}
+
+.satellite-line {
+  stroke: var(--mint);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.signal {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .85;
+}
+
+.pixel {
+  fill: var(--cream);
+}
+
+.pixel-alt {
+  fill: var(--mint);
+}
+
+.pixel-aqua {
+  fill: var(--teal);
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.card {
+  min-width: 0;
+
+  padding: clamp(22px,3vw,32px);
+
+  border-radius: 25px;
+  border: 2px solid rgba(6,32,43,.07);
+
+  background: var(--white);
+
+  box-shadow: 0 12px 35px rgba(6,32,43,.08);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: var(--teal);
+  font-size: .74rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.card h2 {
+  font-size: clamp(1.25rem,2.6vw,1.75rem);
+  line-height: 1.25;
+}
+
+.intro {
+  max-width: 850px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: clamp(.93rem,1.7vw,1.05rem);
+}
+
+/* =========================================================
+   METHOD OVERVIEW
+========================================================= */
+
+.method-overview {
+  display: grid;
+  grid-template-columns: 125px minmax(0,1fr);
+  gap: 25px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.method-icon {
+  display: grid;
+  place-items: center;
+
+  width: 125px;
+  height: 125px;
+
+  border-radius: 32px;
+  background: var(--teal);
+  color: var(--cream);
+
+  font-size: 2.8rem;
+  font-weight: 950;
+}
+
+.method-copy h3 {
+  color: var(--teal);
+  font-size: clamp(1.4rem,3vw,2rem);
+  line-height: 1.2;
+}
+
+.method-copy p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.timeline {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+
+  gap: 0;
+
+  margin-top: 30px;
+}
+
+.timeline::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  top: 29px;
+  left: 10%;
+  right: 10%;
+
+  height: 5px;
+
+  border-radius: 10px;
+  background: var(--mint);
+}
+
+.time-point {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  text-align: center;
+}
+
+.time-circle {
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  border: 5px solid var(--mint);
+  border-radius: 50%;
+
+  background: var(--navy);
+  color: var(--cream);
+
+  font-size: .85rem;
+  font-weight: 950;
+}
+
+.time-point h3 {
+  margin-top: 12px;
+  font-size: .95rem;
+}
+
+.time-point p {
+  max-width: 150px;
+  margin-top: 4px;
+
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+/* =========================================================
+   LAND-USE CLASSIFICATION
+========================================================= */
+
+.classification-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.class-item {
+  position: relative;
+
+  min-width: 0;
+  min-height: 145px;
+
+  padding: 18px 13px;
+
+  border-radius: 20px;
+
+  background: var(--soft);
+  border: 1px solid rgba(7,122,125,.12);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.class-icon {
+  position: relative;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 12px;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  background: var(--teal);
+}
+
+/* Mini landscape illustrations */
+
+.class-icon::before,
+.class-icon::after {
+  content: "";
+  position: absolute;
+}
+
+.urban-icon::before {
+  left: 9px;
+  bottom: 10px;
+
+  width: 15px;
+  height: 30px;
+
+  background: var(--cream);
+  box-shadow:
+    20px -10px 0 var(--mint),
+    33px 5px 0 var(--cream);
+}
+
+.urban-icon::after {
+  left: 11px;
+  bottom: 16px;
+
+  width: 6px;
+  height: 7px;
+
+  background: var(--teal);
+  box-shadow:
+    20px -10px 0 var(--teal),
+    33px 5px 0 var(--teal);
+}
+
+.rural-icon::before {
+  left: 8px;
+  bottom: 10px;
+
+  width: 42px;
+  height: 24px;
+
+  background: var(--cream);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.rural-icon::after {
+  left: 25px;
+  bottom: 10px;
+
+  width: 8px;
+  height: 15px;
+
+  background: var(--teal);
+}
+
+.vegetation-icon::before {
+  left: 28px;
+  bottom: 9px;
+
+  width: 5px;
+  height: 39px;
+
+  background: var(--cream);
+}
+
+.vegetation-icon::after {
+  left: 14px;
+  bottom: 29px;
+
+  width: 31px;
+  height: 25px;
+
+  border-radius: 50% 50% 45% 45%;
+
+  background: var(--mint);
+
+  transform: rotate(-12deg);
+}
+
+.agri-icon::before {
+  inset: 9px;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--cream) 0 5px,
+      var(--teal) 5px 9px
+    );
+}
+
+.agri-icon::after {
+  left: 25px;
+  top: 8px;
+
+  width: 7px;
+  height: 43px;
+
+  background: var(--mint);
+}
+
+.aqua-icon::before {
+  left: 7px;
+  right: 7px;
+  top: 12px;
+
+  height: 6px;
+
+  border-radius: 100%;
+  background: var(--mint);
+
+  box-shadow:
+    0 14px 0 var(--cream),
+    0 28px 0 var(--mint);
+}
+
+.aqua-icon::after {
+  left: 16px;
+  top: 11px;
+
+  width: 27px;
+  height: 35px;
+
+  border-left: 3px solid var(--cream);
+  border-right: 3px solid var(--cream);
+}
+
+.class-item h3 {
+  font-size: .88rem;
+  line-height: 1.25;
+}
+
+.class-item p {
+  margin-top: 4px;
+
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+/* =========================================================
+   CHANGE DETECTION
+========================================================= */
+
+.change-box {
+  display: grid;
+
+  grid-template-columns: 1fr 75px 1fr;
+
+  gap: 18px;
+  align-items: center;
+
+  margin-top: 20px;
+}
+
+.change-year {
+  min-width: 0;
+
+  padding: 23px 18px;
+
+  border-radius: 20px;
+
+  background: var(--navy);
+  color: var(--white);
+
+  text-align: center;
+}
+
+.change-year strong {
+  display: block;
+
+  color: var(--cream);
+
+  font-size: clamp(1.4rem,3vw,1.9rem);
+  line-height: 1;
+}
+
+.change-year span {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #d9eeee;
+
+  font-size: .75rem;
+}
+
+.change-arrow {
+  display: grid;
+  place-items: center;
+
+  width: 75px;
+  height: 75px;
+
+  border-radius: 50%;
+
+  background: var(--mint);
+  color: var(--navy);
+
+  font-size: 2rem;
+  font-weight: 950;
+}
+
+/* =========================================================
+   PURPOSE / OUTPUT
+========================================================= */
+
+.output {
+  position: relative;
+  overflow: hidden;
+
+  margin-top: 24px;
+
+  padding: clamp(26px,4vw,40px);
+
+  border-radius: 27px;
+
+  background: var(--teal);
+  color: var(--white);
+}
+
+.output::after {
+  content: "LULC";
+
+  position: absolute;
+  right: -15px;
+  bottom: -60px;
+
+  color: var(--mint);
+  opacity: .12;
+
+  font-size: 9rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.output-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.output h2 {
+  color: var(--cream);
+  font-size: clamp(1.4rem,3vw,2rem);
+  line-height: 1.25;
+}
+
+.output p {
+  margin-top: 10px;
+
+  color: #efffff;
+  font-size: clamp(.95rem,1.8vw,1.08rem);
+}
+
+/* =========================================================
+   FLOATING NAVIGATION
+========================================================= */
+
+.floating-nav {
+  position: fixed;
+  z-index: 100;
+
+  left: 50%;
+  bottom: 22px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  max-width: calc(100vw - 24px);
+
+  padding: 10px;
+
+  border-radius: 100px;
+
+  background: rgba(6,32,43,.97);
+
+  box-shadow:
+    0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button {
+  min-width: 92px;
+  min-height: 46px;
+
+  padding: 9px 16px;
+
+  border: none;
+  border-radius: 100px;
+
+  background: var(--teal);
+  color: var(--white);
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover {
+  transform: translateY(-2px);
+  background: var(--mint);
+  color: var(--navy);
+}
+
+.nav-button.home {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.nav-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .classification-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 950px) {
+
+  .hero {
+    min-height: 560px;
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-art {
+    width: 100%;
+    height: 58%;
+    right: -4%;
+  }
+
+  .hero::after {
+    content: "";
+
+    position: absolute;
+    z-index: 4;
+
+    inset: 0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 10%,
+        rgba(6,32,43,.72) 100%
+      );
+
+    pointer-events: none;
+  }
+
+  .timeline {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    row-gap: 25px;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
+  .change-box {
+    grid-template-columns: 1fr 60px 1fr;
+  }
+
+  .change-arrow {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 680px) {
+
+  .page {
+    padding: 13px 13px 130px;
+  }
+
+  .hero {
+    min-height: 600px;
+    padding: 25px 21px;
+    border-radius: 24px;
+  }
+
+  .hero-art {
+    width: 135%;
+    height: 55%;
+    right: -32%;
+    bottom: -1%;
+  }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .card {
+    padding: 21px;
+    border-radius: 20px;
+  }
+
+  .method-overview {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .method-icon {
+    width: 105px;
+    height: 105px;
+    margin: auto;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .classification-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .change-box {
+    grid-template-columns: 1fr;
+  }
+
+  .change-arrow {
+    width: 58px;
+    height: 58px;
+    margin: auto;
+
+    transform: rotate(90deg);
+  }
+
+  .floating-nav {
+    bottom: 12px;
+    padding: 7px;
+    gap: 6px;
+  }
+
+  .nav-button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: .78rem;
+  }
+
+  .nav-button .label {
+    display: none;
+  }
+
+  .nav-icon {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 390px) {
+
+  .hero {
+    min-height: 610px;
+  }
+
+  .hero-art {
+    width: 148%;
+    right: -40%;
+  }
+
+  .classification-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-button {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+<!-- =====================================================
+     HERO
+====================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 11 · Land-Cover Analysis
+    </div>
+
+    <h1>
+      LULC<br>
+      Classification
+    </h1>
+
+    <p class="hero-subtitle">
+      A post-classification comparison approach for revealing
+      how land-use and land-cover patterns changed across the
+      Sundarbans through time.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       VECTOR GRAPHIC
+       Satellite → classified map → temporal change
+  ==================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 590 470"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Satellite -->
+
+      <rect
+        class="satellite"
+        x="35"
+        y="60"
+        width="90"
+        height="58"
+        rx="8"
+      />
+
+      <rect
+        class="satellite-dark"
+        x="47"
+        y="72"
+        width="66"
+        height="34"
+        rx="4"
+      />
+
+      <line
+        class="satellite-line"
+        x1="47"
+        y1="79"
+        x2="113"
+        y2="99"
+      />
+
+      <line
+        class="satellite-line"
+        x1="47"
+        y1="98"
+        x2="113"
+        y2="78"
+      />
+
+      <line
+        class="satellite-line"
+        x1="80"
+        y1="72"
+        x2="80"
+        y2="106"
+      />
+
+      <path
+        class="signal"
+        d="
+          M35 137
+          C10 153 10 180 35 195
+        "
+      />
+
+      <path
+        class="signal"
+        d="
+          M18 128
+          C-10 150 -10 185 18 205
+        "
+      />
+
+
+      <!-- Arrow -->
+
+      <line
+        class="arrow"
+        x1="130"
+        y1="150"
+        x2="176"
+        y2="150"
+      />
+
+      <path
+        class="arrow-head"
+        d="
+          M176 150
+          L163 141
+          L163 159
+          Z
+        "
+      />
+
+
+      <!-- Map frame -->
+
+      <rect
+        class="map-frame"
+        x="180"
+        y="45"
+        width="310"
+        height="260"
+        rx="20"
+      />
+
+      <rect
+        class="map-inner"
+        x="198"
+        y="63"
+        width="274"
+        height="224"
+        rx="12"
+      />
+
+
+      <!-- Map grid -->
+
+      <line
+        class="map-grid"
+        x1="215"
+        y1="105"
+        x2="455"
+        y2="105"
+      />
+
+      <line
+        class="map-grid"
+        x1="215"
+        y1="150"
+        x2="455"
+        y2="150"
+      />
+
+      <line
+        class="map-grid"
+        x1="215"
+        y1="195"
+        x2="455"
+        y2="195"
+      />
+
+      <line
+        class="map-grid"
+        x1="275"
+        y1="78"
+        x2="275"
+        y2="270"
+      />
+
+      <line
+        class="map-grid"
+        x1="335"
+        y1="78"
+        x2="335"
+        y2="270"
+      />
+
+      <line
+        class="map-grid"
+        x1="395"
+        y1="78"
+        x2="395"
+        y2="270"
+      />
+
+
+      <!-- Stylized Sundarbans-like islands -->
+
+      <path
+        class="land"
+        d="
+          M215 115
+          C235 95 258 105 270 121
+          C283 137 277 155 293 166
+          C305 175 297 190 282 197
+          C264 206 246 198 231 207
+          C217 215 207 203 213 188
+          C219 173 204 161 214 145
+          Z
+        "
+      />
+
+      <path
+        class="land-dark"
+        d="
+          M325 86
+          C345 76 364 90 369 108
+          C373 123 390 126 393 142
+          C397 158 382 169 366 164
+          C349 159 341 172 327 165
+          C315 158 317 142 306 130
+          C295 118 306 95 325 86
+          Z
+        "
+      />
+
+      <path
+        class="land"
+        d="
+          M397 181
+          C414 164 437 173 448 188
+          C459 204 450 221 435 229
+          C421 237 407 228 392 235
+          C378 242 367 229 374 216
+          C381 203 384 194 397 181
+          Z
+        "
+      />
+
+
+      <!-- Agriculture -->
+
+      <path
+        class="agri"
+        d="
+          M230 125
+          L263 113
+          L272 151
+          L240 164
+          Z
+        "
+      />
+
+      <line
+        class="map-grid"
+        x1="236"
+        y1="129"
+        x2="267"
+        y2="142"
+      />
+
+      <line
+        class="map-grid"
+        x1="234"
+        y1="140"
+        x2="269"
+        y2="153"
+      />
+
+
+      <!-- Aquaculture ponds -->
+
+      <rect
+        class="aqua"
+        x="344"
+        y="105"
+        width="24"
+        height="13"
+        rx="3"
+      />
+
+      <rect
+        class="aqua"
+        x="372"
+        y="110"
+        width="19"
+        height="12"
+        rx="3"
+      />
+
+      <rect
+        class="aqua"
+        x="347"
+        y="124"
+        width="20"
+        height="11"
+        rx="3"
+      />
+
+      <rect
+        class="aqua"
+        x="372"
+        y="128"
+        width="25"
+        height="12"
+        rx="3"
+      />
+
+
+      <!-- Urban blocks -->
+
+      <rect
+        class="urban"
+        x="407"
+        y="190"
+        width="14"
+        height="17"
+        rx="2"
+      />
+
+      <rect
+        class="urban"
+        x="425"
+        y="184"
+        width="17"
+        height="23"
+        rx="2"
+      />
+
+      <rect
+        class="urban"
+        x="411"
+        y="210"
+        width="11"
+        height="13"
+        rx="2"
+      />
+
+
+      <!-- Classification labels -->
+
+      <rect
+        class="year-box"
+        x="214"
+        y="245"
+        width="70"
+        height="28"
+        rx="8"
+      />
+
+      <text
+        class="year-text"
+        x="249"
+        y="264"
+        text-anchor="middle"
+        font-size="12"
+      >
+        CLASSIFIED
+      </text>
+
+
+      <!-- Transition arrow -->
+
+      <line
+        class="arrow"
+        x1="490"
+        y1="175"
+        x2="535"
+        y2="175"
+      />
+
+      <path
+        class="arrow-head"
+        d="
+          M535 175
+          L522 166
+          L522 184
+          Z
+        "
+      />
+
+
+      <!-- Mini temporal panels -->
+
+      <rect
+        class="year-box"
+        x="465"
+        y="315"
+        width="92"
+        height="42"
+        rx="11"
+      />
+
+      <text
+        class="year-text"
+        x="511"
+        y="333"
+        text-anchor="middle"
+        font-size="11"
+      >
+        1989 → 2000
+      </text>
+
+      <text
+        class="year-text"
+        x="511"
+        y="348"
+        text-anchor="middle"
+        font-size="10"
+      >
+        CHANGE
+      </text>
+
+
+      <rect
+        class="year-box"
+        x="350"
+        y="355"
+        width="92"
+        height="42"
+        rx="11"
+      />
+
+      <text
+        class="year-text"
+        x="396"
+        y="373"
+        text-anchor="middle"
+        font-size="11"
+      >
+        2000 → 2010
+      </text>
+
+      <text
+        class="year-text"
+        x="396"
+        y="388"
+        text-anchor="middle"
+        font-size="10"
+      >
+        CHANGE
+      </text>
+
+
+      <rect
+        class="year-box"
+        x="235"
+        y="315"
+        width="92"
+        height="42"
+        rx="11"
+      />
+
+      <text
+        class="year-text"
+        x="281"
+        y="333"
+        text-anchor="middle"
+        font-size="11"
+      >
+        2010 → 2020
+      </text>
+
+      <text
+        class="year-text"
+        x="281"
+        y="348"
+        text-anchor="middle"
+        font-size="10"
+      >
+        CHANGE
+      </text>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTENT
+====================================================== -->
+
+<section class="section-grid">
+
+
+  <!-- METHOD -->
+
+  <article class="card full">
+
+    <div class="label">
+      Method
+    </div>
+
+    <div class="method-overview">
+
+      <div class="method-icon">
+        LULC
+      </div>
+
+      <div class="method-copy">
+
+        <h3>
+          Post-classification comparison
+        </h3>
+
+        <p>
+          Land-use and land-cover maps from different years
+          are classified separately and then compared to
+          identify how individual land-cover classes changed
+          spatially through time.
+        </p>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- LANDSAT TIMELINE -->
+
+  <article class="card full">
+
+    <div class="label">
+      Landsat Time Series
+    </div>
+
+    <h2>
+      Four snapshots of the Sundarbans landscape
+    </h2>
+
+    <p class="intro">
+      Landsat observations were used for four reference years,
+      allowing consecutive periods of land-cover change to be
+      examined.
+    </p>
+
+
+    <div class="timeline">
+
+      <div class="time-point">
+
+        <div class="time-circle">
+          1989
+        </div>
+
+        <h3>
+          Baseline
+        </h3>
+
+        <p>
+          Historical land-cover condition
+        </p>
+
+      </div>
+
+
+      <div class="time-point">
+
+        <div class="time-circle">
+          2000
+        </div>
+
+        <h3>
+          First comparison
+        </h3>
+
+        <p>
+          Decadal landscape change
+        </p>
+
+      </div>
+
+
+      <div class="time-point">
+
+        <div class="time-circle">
+          2010
+        </div>
+
+        <h3>
+          Second comparison
+        </h3>
+
+        <p>
+          Continued spatial transition
+        </p>
+
+      </div>
+
+
+      <div class="time-point">
+
+        <div class="time-circle">
+          2020
+        </div>
+
+        <h3>
+          Latest snapshot
+        </h3>
+
+        <p>
+          Recent land-cover condition
+        </p>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- CLASSES -->
+
+  <article class="card full">
+
+    <div class="label">
+      Land-Use Classes
+    </div>
+
+    <h2>
+      Five categories describe the landscape
+    </h2>
+
+    <p class="intro">
+      Each classified image separates the landscape into
+      five major land-use and land-cover categories.
+    </p>
+
+
+    <div class="classification-grid">
+
+
+      <div class="class-item">
+
+        <div class="class-icon urban-icon"></div>
+
+        <h3>
+          Urban settlements
+        </h3>
+
+        <p>
+          Built-up settlement areas
+        </p>
+
+      </div>
+
+
+      <div class="class-item">
+
+        <div class="class-icon rural-icon"></div>
+
+        <h3>
+          Rural settlements
+        </h3>
+
+        <p>
+          Settlements with vegetation
+        </p>
+
+      </div>
+
+
+      <div class="class-item">
+
+        <div class="class-icon vegetation-icon"></div>
+
+        <h3>
+          Dense vegetation
+        </h3>
+
+        <p>
+          High-density vegetated areas
+        </p>
+
+      </div>
+
+
+      <div class="class-item">
+
+        <div class="class-icon agri-icon"></div>
+
+        <h3>
+          Agricultural land
+        </h3>
+
+        <p>
+          Cultivated land
+        </p>
+
+      </div>
+
+
+      <div class="class-item">
+
+        <div class="class-icon aqua-icon"></div>
+
+        <h3>
+          Aquaculture
+        </h3>
+
+        <p>
+          Water-based farming areas
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </article>
+
+
+  <!-- CONSECUTIVE CHANGE -->
+
+  <article class="card full">
+
+    <div class="label">
+      Change Detection
+    </div>
+
+    <h2>
+      Compare consecutive classifications
+    </h2>
+
+    <p class="intro">
+      Instead of comparing only the first and last year,
+      the method examines spatial transitions between
+      consecutive classification dates.
+    </p>
+
+
+    <div class="change-box">
+
+      <div class="change-year">
+
+        <strong>
+          1989
+        </strong>
+
+        <span>
+          Land-cover map
+        </span>
+
+      </div>
+
+
+      <div class="change-arrow">
+        →
+      </div>
+
+
+      <div class="change-year">
+
+        <strong>
+          2000
+        </strong>
+
+        <span>
+          Detect spatial change
+        </span>
+
+      </div>
+
+
+      <div class="change-year">
+
+        <strong>
+          2000
+        </strong>
+
+        <span>
+          Land-cover map
+        </span>
+
+      </div>
+
+
+      <div class="change-arrow">
+        →
+      </div>
+
+
+      <div class="change-year">
+
+        <strong>
+          2010
+        </strong>
+
+        <span>
+          Detect spatial change
+        </span>
+
+      </div>
+
+
+      <div class="change-year">
+
+        <strong>
+          2010
+        </strong>
+
+        <span>
+          Land-cover map
+        </span>
+
+      </div>
+
+
+      <div class="change-arrow">
+        →
+      </div>
+
+
+      <div class="change-year">
+
+        <strong>
+          2020
+        </strong>
+
+        <span>
+          Detect spatial change
+        </span>
+
+      </div>
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     SUMMARY / PURPOSE
+====================================================== -->
+
+<section class="output">
+
+  <div class="output-content">
+
+    <h2>
+      The objective is to reveal where the landscape changed
+      and which land-cover classes drove that change.
+    </h2>
+
+    <p>
+      By comparing classified Landsat maps across 1989, 2000,
+      2010 and 2020, the study can identify spatial transitions
+      among urban settlements, rural vegetation, dense vegetation,
+      agriculture and aquaculture.
+    </p>
+
+  </div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+====================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Change these filenames if your project
+  uses a different naming convention.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "10.html";
+const NEXT_PAGE = "12.html";
+
+
+function goHome() {
+  window.location.href = HOME_PAGE;
+}
+
+
+function goBack() {
+  window.location.href = BACK_PAGE;
+}
+
+
+function goNext() {
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

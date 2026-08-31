@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block 25 — Land Conversion Details</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#fff;
+  --soft:#F5FBFA;
+  --muted:#60777D;
+  --red:#D96C5F;
+  --line:rgba(6,32,43,.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:clamp(14px,4vw,48px)
+          clamp(14px,4vw,48px)
+          145px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:570px;
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,60px);
+
+  border-radius:32px;
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+  width:min(54%,600px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.73rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.55rem;
+}
+
+h1{
+  max-width:620px;
+  font-size:clamp(2.3rem,5.4vw,4.25rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+
+.hero-subtitle{
+  max-width:520px;
+  margin-top:22px;
+
+  color:#D9EEEE;
+  font-size:clamp(.95rem,1.8vw,1.08rem);
+}
+
+
+/* ================= HERO VECTOR ================= */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+  right:-2%;
+  bottom:0;
+
+  width:min(68%,760px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.land{fill:var(--teal)}
+.land-dark{fill:#055F63}
+.water{fill:#063C47}
+.mint{fill:var(--mint)}
+.cream{fill:var(--cream)}
+
+.water-line{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:4;
+  stroke-linecap:round;
+  opacity:.75;
+}
+
+.arrow{
+  fill:none;
+  stroke:var(--cream);
+  stroke-width:8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.arrow-red{
+  fill:none;
+  stroke:var(--red);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.panel{
+  fill:rgba(7,122,125,.9);
+  stroke:var(--mint);
+  stroke-width:2;
+}
+
+.panel-title{
+  fill:#EFFFFC;
+  font-family:Inter,Arial,sans-serif;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.panel-number{
+  fill:var(--cream);
+  font-family:Inter,Arial,sans-serif;
+  font-size:30px;
+  font-weight:950;
+}
+
+.tree-trunk{fill:#064B51}
+.tree-leaf{fill:var(--mint)}
+
+.pond{
+  fill:#0A7476;
+  stroke:var(--cream);
+  stroke-width:3;
+}
+
+.house{
+  fill:var(--cream);
+}
+
+.house-roof{
+  fill:var(--mint);
+}
+
+
+/* ================= MAIN CARD ================= */
+
+.card{
+  margin-top:24px;
+  padding:clamp(22px,4vw,38px);
+
+  border:2px solid var(--line);
+  border-radius:27px;
+
+  background:var(--white);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.card h2{
+  margin-top:10px;
+  font-size:clamp(1.45rem,3vw,2.05rem);
+  line-height:1.2;
+}
+
+.intro{
+  max-width:870px;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* ================= CONVERSION FLOW ================= */
+
+.flow{
+  margin-top:32px;
+  padding:25px;
+
+  border-radius:24px;
+  background:var(--soft);
+}
+
+.flow-title{
+  margin-bottom:21px;
+
+  color:var(--teal);
+  font-size:.75rem;
+  font-weight:950;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+
+.flow-grid{
+  display:grid;
+  grid-template-columns:
+    minmax(0,1fr)
+    70px
+    minmax(0,1fr);
+
+  align-items:center;
+  gap:15px;
+}
+
+.flow-box{
+  min-height:155px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+
+  border-radius:20px;
+
+  background:var(--white);
+  border:1px solid var(--line);
+
+  text-align:center;
+}
+
+.flow-icon{
+  width:54px;
+  height:54px;
+
+  display:grid;
+  place-items:center;
+
+  margin-bottom:12px;
+
+  border-radius:17px;
+  background:var(--mint);
+
+  font-size:1.55rem;
+  font-weight:950;
+}
+
+.flow-box.to .flow-icon{
+  background:var(--cream);
+}
+
+.flow-box h3{
+  font-size:1rem;
+}
+
+.flow-box p{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+.flow-arrow{
+  display:grid;
+  place-items:center;
+
+  color:var(--teal);
+
+  font-size:2.8rem;
+  font-weight:950;
+}
+
+.flow-stat{
+  margin-top:10px;
+
+  color:var(--teal);
+  font-size:.8rem;
+  font-weight:950;
+}
+
+
+/* ================= CONVERSION CARDS ================= */
+
+.conversion-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:22px;
+}
+
+.conversion{
+  position:relative;
+  overflow:hidden;
+
+  padding:25px;
+
+  border-radius:23px;
+  border:1px solid var(--line);
+  background:var(--soft);
+}
+
+.conversion::after{
+  position:absolute;
+  right:-14px;
+  bottom:-47px;
+
+  font-size:8rem;
+  line-height:1;
+  font-weight:950;
+
+  opacity:.08;
+}
+
+.aqua::after{content:"≈";color:var(--teal)}
+.settlement::after{content:"<";color:var(--red)}
+.agri::after{content:"↑";color:var(--teal)}
+
+.conversion-head{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.icon{
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:15px;
+  background:var(--mint);
+
+  color:var(--navy);
+  font-size:1.35rem;
+  font-weight:950;
+}
+
+.settlement .icon{
+  background:#FBE3DE;
+  color:var(--red);
+}
+
+.agri .icon{
+  background:var(--cream);
+}
+
+.conversion h3{
+  font-size:1rem;
+}
+
+.metric{
+  position:relative;
+  z-index:2;
+  margin-top:23px;
+
+  color:var(--teal);
+
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1;
+
+  font-weight:950;
+  letter-spacing:-.055em;
+}
+
+.settlement .metric{
+  color:var(--red);
+}
+
+.metric-caption{
+  position:relative;
+  z-index:2;
+
+  margin-top:6px;
+
+  color:var(--muted);
+  font-size:.76rem;
+  font-weight:800;
+}
+
+.note{
+  position:relative;
+  z-index:3;
+
+  margin-top:18px;
+  padding:12px 14px;
+
+  border-radius:13px;
+
+  background:var(--white);
+  border-left:4px solid var(--teal);
+
+  color:var(--muted);
+
+  font-size:.76rem;
+  line-height:1.5;
+}
+
+.warning{
+  border-left-color:var(--red);
+}
+
+
+/* ================= MINI VISUAL ================= */
+
+.mini-bars{
+  margin-top:20px;
+}
+
+.mini-bar{
+  margin-top:9px;
+}
+
+.mini-label{
+  display:flex;
+  justify-content:space-between;
+
+  margin-bottom:5px;
+
+  color:var(--muted);
+
+  font-size:.71rem;
+  font-weight:850;
+}
+
+.track{
+  height:10px;
+  overflow:hidden;
+
+  border-radius:100px;
+  background:#DDEAE8;
+}
+
+.fill-teal{
+  height:100%;
+  border-radius:100px;
+  background:var(--teal);
+}
+
+.fill-mint{
+  height:100%;
+  border-radius:100px;
+  background:var(--mint);
+}
+
+.fill-red{
+  height:100%;
+  border-radius:100px;
+  background:var(--red);
+}
+
+.full{width:100%}
+.aqua-growth{width:40%}
+.aqua-growth-final{width:70%}
+.minimal{width:8%}
+
+
+/* ================= DRIVER SECTION ================= */
+
+.driver{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,1fr);
+
+  gap:20px;
+
+  margin-top:24px;
+}
+
+.driver-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:335px;
+
+  padding:28px;
+
+  border-radius:24px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.driver-card h3{
+  position:relative;
+  z-index:8;
+
+  color:var(--cream);
+
+  font-size:1.25rem;
+}
+
+.driver-card p{
+  position:relative;
+  z-index:8;
+
+  max-width:450px;
+  margin-top:7px;
+
+  color:#D9EEEE;
+  font-size:.83rem;
+}
+
+
+/* landscape */
+
+.landscape{
+  position:absolute;
+  left:-5%;
+  right:-5%;
+  bottom:0;
+
+  height:53%;
+
+  background:var(--teal);
+
+  border-radius:55% 45% 0 0 /
+             28% 30% 0 0;
+}
+
+.landscape-water{
+  position:absolute;
+  left:-5%;
+  right:-5%;
+  bottom:0;
+
+  height:28%;
+
+  background:#06444D;
+
+  border-radius:50% 50% 0 0;
+}
+
+.pond-small{
+  position:absolute;
+
+  width:78px;
+  height:34px;
+
+  border:3px solid var(--cream);
+  border-radius:50%;
+
+  background:#0A7174;
+}
+
+.ps1{right:18%;bottom:28%}
+.ps2{right:37%;bottom:40%}
+.ps3{right:5%;bottom:43%}
+
+
+/* population / built-up icon */
+
+.population{
+  position:absolute;
+  z-index:7;
+
+  right:15%;
+  top:35%;
+
+  display:flex;
+  align-items:flex-end;
+  gap:9px;
+}
+
+.person{
+  position:relative;
+  width:18px;
+  height:62px;
+}
+
+.person::before{
+  content:"";
+
+  position:absolute;
+  left:3px;
+  top:0;
+
+  width:13px;
+  height:13px;
+
+  border-radius:50%;
+  background:var(--cream);
+}
+
+.person::after{
+  content:"";
+
+  position:absolute;
+  left:5px;
+  top:18px;
+
+  width:9px;
+  height:42px;
+
+  border-radius:8px;
+
+  background:var(--mint);
+}
+
+.person.big{
+  transform:scale(1.35);
+  transform-origin:bottom;
+}
+
+
+/* ================= LANDSCAPE CHANGE DIAGRAM ================= */
+
+.change-diagram{
+  padding:27px;
+
+  border-radius:24px;
+
+  background:var(--soft);
+}
+
+.change-diagram h3{
+  font-size:1.15rem;
+}
+
+.diagram-sub{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:.78rem;
+}
+
+.change-rows{
+  display:grid;
+  gap:14px;
+  margin-top:20px;
+}
+
+.change-row{
+  display:grid;
+
+  grid-template-columns:
+    minmax(105px,.8fr)
+    40px
+    minmax(105px,1fr);
+
+  gap:12px;
+  align-items:center;
+}
+
+.source,
+.destination{
+  min-height:62px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:10px;
+
+  border-radius:15px;
+
+  text-align:center;
+
+  font-size:.74rem;
+  font-weight:850;
+}
+
+.source{
+  background:var(--white);
+  border:1px solid var(--line);
+}
+
+.destination{
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.change-row.minor .destination{
+  background:var(--cream);
+}
+
+.row-arrow{
+  color:var(--teal);
+  font-size:1.5rem;
+  font-weight:950;
+  text-align:center;
+}
+
+.row-percent{
+  grid-column:3;
+
+  margin-top:-8px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  text-align:center;
+}
+
+
+/* ================= AGRICULTURAL SPIKE ================= */
+
+.agri-spike{
+  margin-top:20px;
+  padding:22px;
+
+  border-radius:20px;
+
+  background:var(--cream);
+}
+
+.agri-spike-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.agri-spike h4{
+  font-size:.9rem;
+}
+
+.spike-value{
+  color:var(--teal);
+  font-size:2rem;
+  font-weight:950;
+  line-height:1;
+}
+
+.spike-track{
+  height:14px;
+  margin-top:15px;
+
+  overflow:hidden;
+
+  border-radius:100px;
+
+  background:rgba(7,122,125,.16);
+}
+
+.spike-fill{
+  width:78%;
+  height:100%;
+
+  border-radius:100px;
+
+  background:var(--teal);
+}
+
+.agri-spike p{
+  margin-top:9px;
+
+  color:#3E6469;
+  font-size:.74rem;
+}
+
+
+/* ================= KEY INTERPRETATION ================= */
+
+.interpretation{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+  padding:clamp(26px,4vw,38px);
+
+  border-radius:26px;
+
+  background:var(--teal);
+  color:var(--white);
+}
+
+.interpretation::after{
+  content:"↗";
+
+  position:absolute;
+  right:15px;
+  bottom:-60px;
+
+  color:var(--cream);
+  opacity:.13;
+
+  font-size:11rem;
+  line-height:1;
+  font-weight:950;
+}
+
+.interpretation-content{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+}
+
+.interpretation h2{
+  color:var(--cream);
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.25;
+}
+
+.interpretation p{
+  margin-top:10px;
+  color:#EFFFFC;
+  font-size:clamp(.94rem,1.8vw,1.05rem);
+}
+
+.pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:21px;
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+
+  padding:8px 12px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:900;
+}
+
+.pill::before{
+  content:"✓";
+}
+
+
+/* ================= FLOATING NAV ================= */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:630px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:59%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.80) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .driver{
+    grid-template-columns:1fr;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:13px 13px 135px;
+  }
+
+  .hero{
+    min-height:660px;
+    padding:25px 21px;
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:56%;
+    right:-34%;
+  }
+
+  .card{
+    margin-top:15px;
+    padding:21px;
+    border-radius:21px;
+  }
+
+  .flow{
+    padding:18px;
+  }
+
+  .flow-grid{
+    grid-template-columns:1fr;
+  }
+
+  .flow-arrow{
+    transform:rotate(90deg);
+    height:32px;
+  }
+
+  .conversion-grid{
+    grid-template-columns:1fr;
+  }
+
+  .driver{
+    margin-top:18px;
+  }
+
+  .change-row{
+    grid-template-columns:
+      minmax(90px,1fr)
+      30px
+      minmax(90px,1fr);
+    gap:7px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+    padding:9px 14px;
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:680px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+
+  .driver-card{
+    min-height:350px;
+    padding:22px;
+  }
+
+  .change-row{
+    grid-template-columns:
+      minmax(82px,1fr)
+      25px
+      minmax(82px,1fr);
+  }
+
+  .source,
+  .destination{
+    font-size:.68rem;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{scroll-behavior:auto}
+
+  .nav-button{transition:none}
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 25 · Land Conversion
+    </div>
+
+    <h1>
+      Land<br>
+      Conversion Details
+    </h1>
+
+    <p class="hero-subtitle">
+      The Sundarbans experienced a major transition in
+      land use, with rural vegetation and agricultural
+      land increasingly converted toward aquaculture and
+      built-up areas.
+    </p>
+
+  </div>
+
+
+  <!-- Responsive vector illustration -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- water -->
+
+      <path
+        class="water"
+        d="
+          M0 405
+          C100 375 180 425 270 398
+          C360 370 438 420 520 394
+          C600 370 655 404 720 382
+          L720 520
+          L0 520Z
+        "
+      />
+
+      <path
+        class="water-line"
+        d="
+          M20 438
+          C110 412 175 453 265 425
+          C350 398 430 448 516 420
+          C600 395 655 432 705 412
+        "
+      />
+
+
+      <!-- remaining vegetation -->
+
+      <path
+        class="land"
+        d="
+          M235 405
+          C215 360 250 315 310 305
+          C370 295 407 326 431 360
+          C449 387 462 405 500 411
+          L525 520
+          L200 520Z
+        "
+      />
+
+
+      <!-- aquaculture ponds -->
+
+      <ellipse
+        class="pond"
+        cx="470"
+        cy="358"
+        rx="68"
+        ry="29"
+        transform="rotate(-8 470 358)"
+      />
+
+      <ellipse
+        class="pond"
+        cx="575"
+        cy="345"
+        rx="63"
+        ry="27"
+        transform="rotate(7 575 345)"
+      />
+
+      <ellipse
+        class="pond"
+        cx="635"
+        cy="388"
+        rx="55"
+        ry="24"
+        transform="rotate(-8 635 388)"
+      />
+
+
+      <!-- land conversion panel -->
+
+      <rect
+        class="panel"
+        x="25"
+        y="48"
+        width="280"
+        height="175"
+        rx="25"
+      />
+
+      <text
+        class="panel-title"
+        x="50"
+        y="82"
+      >
+        RURAL / AGRICULTURAL
+      </text>
+
+      <text
+        class="panel-title"
+        x="50"
+        y="100"
+      >
+        LAND
+      </text>
+
+      <path
+        class="arrow"
+        d="M73 146 L122 146"
+      />
+
+      <path
+        class="arrow"
+        d="M108 132 L123 146 L108 160"
+      />
+
+      <text
+        class="panel-number"
+        x="142"
+        y="157"
+      >
+        AQUA
+      </text>
+
+      <text
+        class="panel-number"
+        x="50"
+        y="197"
+        font-size="24"
+      >
+        +5.8%
+      </text>
+
+
+      <!-- small population / pressure panel -->
+
+      <rect
+        class="panel"
+        x="337"
+        y="70"
+        width="230"
+        height="125"
+        rx="24"
+      />
+
+      <text
+        class="panel-title"
+        x="360"
+        y="103"
+      >
+        POPULATION
+      </text>
+
+      <text
+        class="panel-number"
+        x="360"
+        y="148"
+      >
+        PRESSURE
+      </text>
+
+      <path
+        class="arrow-red"
+        d="M505 160 L532 128"
+      />
+
+      <path
+        class="arrow-red"
+        d="M518 129 L533 127 L531 143"
+      />
+
+
+      <!-- houses / built-up areas -->
+
+      <g transform="translate(580 248)">
+
+        <rect
+          class="house"
+          x="0"
+          y="30"
+          width="45"
+          height="35"
+          rx="3"
+        />
+
+        <path
+          class="house-roof"
+          d="M-5 31 L22 -1 L50 31Z"
+        />
+
+      </g>
+
+
+      <g transform="translate(645 275) scale(.75)">
+
+        <rect
+          class="house"
+          x="0"
+          y="30"
+          width="45"
+          height="35"
+          rx="3"
+        />
+
+        <path
+          class="house-roof"
+          d="M-5 31 L22 -1 L50 31Z"
+        />
+
+      </g>
+
+
+      <!-- mangrove trees -->
+
+      <g transform="translate(270 315)">
+
+        <rect
+          class="tree-trunk"
+          x="34"
+          y="65"
+          width="9"
+          height="72"
+          rx="5"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="38"
+          cy="48"
+          r="35"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="8"
+          cy="65"
+          r="21"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="68"
+          cy="63"
+          r="22"
+        />
+
+      </g>
+
+
+      <g transform="translate(360 344) scale(.72)">
+
+        <rect
+          class="tree-trunk"
+          x="34"
+          y="65"
+          width="9"
+          height="72"
+          rx="5"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="38"
+          cy="48"
+          r="35"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="8"
+          cy="65"
+          r="21"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="68"
+          cy="63"
+          r="22"
+        />
+
+      </g>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CONTENT ================= -->
+
+<section class="card">
+
+  <div class="label">
+    Conversion Pathways
+  </div>
+
+  <h2>
+    Land-use transitions reveal where human pressure
+    is changing the Sundarbans
+  </h2>
+
+  <p class="intro">
+    The dominant decadal transition was the conversion of
+    rural vegetation and agricultural land toward aquaculture.
+    Population pressure and land degradation also encouraged
+    conversion toward built-up areas.
+  </p>
+
+
+  <!-- ================= MAIN FLOW ================= -->
+
+  <div class="flow">
+
+    <div class="flow-title">
+      Major Decadal Shift
+    </div>
+
+    <div class="flow-grid">
+
+      <div class="flow-box">
+
+        <div class="flow-icon">
+          🌿
+        </div>
+
+        <h3>
+          Rural vegetation /
+          agricultural land
+        </h3>
+
+        <p>
+          Existing rural and productive land
+        </p>
+
+      </div>
+
+
+      <div class="flow-arrow">
+        →
+      </div>
+
+
+      <div class="flow-box to">
+
+        <div class="flow-icon">
+          ≋
+        </div>
+
+        <h3>
+          Aquaculture
+        </h3>
+
+        <p>
+          Major expanding land-use category
+        </p>
+
+        <div class="flow-stat">
+          +5.8% overall
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= CONVERSION CARDS ================= -->
+
+  <div class="conversion-grid">
+
+
+    <article class="conversion aqua">
+
+      <div class="conversion-head">
+
+        <div class="icon">≈</div>
+
+        <h3>
+          Rural / Agricultural → Aquaculture
+        </h3>
+
+      </div>
+
+      <div class="metric">
+        +5.8%
+      </div>
+
+      <div class="metric-caption">
+        Overall increase in aquaculture
+      </div>
+
+
+      <div class="mini-bars">
+
+        <div class="mini-bar">
+
+          <div class="mini-label">
+            <span>Relative baseline</span>
+            <strong>1989</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill-mint aqua-growth"></div>
+          </div>
+
+        </div>
+
+
+        <div class="mini-bar">
+
+          <div class="mini-label">
+            <span>Expanded footprint</span>
+            <strong>2020</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill-teal aqua-growth-final"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="note warning">
+        This was the most important decadal land-conversion
+        pathway identified in the study.
+      </div>
+
+    </article>
+
+
+    <article class="conversion settlement">
+
+      <div class="conversion-head">
+
+        <div class="icon">⌂</div>
+
+        <h3>
+          Dense vegetation → Rural settlements
+        </h3>
+
+      </div>
+
+      <div class="metric">
+        &lt;1%
+      </div>
+
+      <div class="metric-caption">
+        Minimal share of pixel change
+      </div>
+
+
+      <div class="mini-bars">
+
+        <div class="mini-bar">
+
+          <div class="mini-label">
+            <span>Magnitude</span>
+            <strong>Minimal</strong>
+          </div>
+
+          <div class="track">
+            <div class="fill-red minimal"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="note">
+        Direct conversion from dense vegetation to rural
+        settlements was comparatively small, accounting for
+        less than 1% of pixel change.
+      </div>
+
+    </article>
+
+  </div>
+
+
+  <!-- ================= DRIVERS ================= -->
+
+  <div class="driver">
+
+    <div class="driver-card">
+
+      <h3>
+        Why is the landscape changing?
+      </h3>
+
+      <p>
+        Land degradation and population pressure are
+        identified as important forces behind conversion
+        toward built-up areas and aquaculture.
+      </p>
+
+
+      <div class="landscape"></div>
+      <div class="landscape-water"></div>
+
+      <div class="pond-small ps1"></div>
+      <div class="pond-small ps2"></div>
+      <div class="pond-small ps3"></div>
+
+
+      <div class="population">
+
+        <div class="person"></div>
+
+        <div class="person big"></div>
+
+        <div class="person"></div>
+
+      </div>
+
+    </div>
+
+
+    <!-- agricultural expansion -->
+
+    <div class="change-diagram">
+
+      <h3>
+        Agricultural land expansion
+      </h3>
+
+      <p class="diagram-sub">
+        A rapid short-term expansion was also reported.
+      </p>
+
+
+      <div class="agri-spike">
+
+        <div class="agri-spike-top">
+
+          <h4>
+            Growth in under 5 years
+          </h4>
+
+          <div class="spike-value">
+            &gt;6%
+          </div>
+
+        </div>
+
+        <div class="spike-track">
+          <div class="spike-fill"></div>
+        </div>
+
+        <p>
+          Population growth and increasing food demand
+          were identified as drivers of agricultural expansion.
+        </p>
+
+      </div>
+
+
+      <div class="change-rows">
+
+        <div class="change-row">
+
+          <div class="source">
+            Population pressure
+          </div>
+
+          <div class="row-arrow">
+            →
+          </div>
+
+          <div class="destination">
+            Food demand
+          </div>
+
+        </div>
+
+
+        <div class="change-row">
+
+          <div class="source">
+            Land demand
+          </div>
+
+          <div class="row-arrow">
+            →
+          </div>
+
+          <div class="destination">
+            Agricultural expansion
+          </div>
+
+        </div>
+
+
+        <div class="change-row">
+
+          <div class="source">
+            Degradation
+          </div>
+
+          <div class="row-arrow">
+            →
+          </div>
+
+          <div class="destination">
+            Built-up / aquaculture
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= KEY INTERPRETATION ================= -->
+
+  <div class="interpretation">
+
+    <div class="interpretation-content">
+
+      <h2>
+        Key insight: land conversion is not a single-direction process
+      </h2>
+
+      <p>
+        The strongest transition was the movement of rural
+        vegetation and agricultural land toward
+        <strong>aquaculture</strong>, which increased by
+        <strong>5.8%</strong>. Conversion of dense vegetation
+        directly to rural settlements was comparatively small
+        at <strong>&lt;1%</strong>. At the same time, population
+        and food-demand pressures contributed to rapid
+        agricultural expansion, while land degradation
+        encouraged conversion toward built-up areas and
+        aquaculture.
+      </p>
+
+
+      <div class="pills">
+
+        <span class="pill">
+          Aquaculture +5.8%
+        </span>
+
+        <span class="pill">
+          Vegetation → settlement &lt;1%
+        </span>
+
+        <span class="pill">
+          Agriculture &gt;6%
+        </span>
+
+        <span class="pill">
+          Population pressure
+        </span>
+
+        <span class="pill">
+          Land degradation
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- ================= FLOATING NAVIGATION ================= -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "24.html";
+const NEXT_PAGE = "26.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

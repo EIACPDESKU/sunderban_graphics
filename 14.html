@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Block 14 — Precipitation Trends</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F7FCFA;
+  --muted:#536D73;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:
+    clamp(14px,4vw,50px)
+    clamp(14px,4vw,50px)
+    155px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+
+  min-height:560px;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,60px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:8;
+  width:min(53%,570px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.74rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.55rem;
+}
+
+h1{
+  max-width:580px;
+
+  font-size:clamp(2.35rem,5.8vw,4.8rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+
+.hero-subtitle{
+  max-width:500px;
+  margin-top:20px;
+
+  color:#D8EEEE;
+  font-size:clamp(.95rem,1.8vw,1.1rem);
+}
+
+
+/* =====================================================
+   HERO RAINFALL VECTOR
+===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-1%;
+  bottom:0;
+
+  width:min(58%,650px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+}
+
+.cloud{
+  fill:#EFFFFC;
+}
+
+.cloud-shadow{
+  fill:rgba(122,226,207,.35);
+}
+
+.rain{
+  stroke:var(--mint);
+  stroke-width:6;
+  stroke-linecap:round;
+}
+
+.rain-heavy{
+  stroke:var(--cream);
+  stroke-width:7;
+  stroke-linecap:round;
+}
+
+.water{
+  fill:rgba(122,226,207,.17);
+  stroke:var(--mint);
+  stroke-width:2;
+}
+
+.wave{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:3;
+  stroke-linecap:round;
+}
+
+.hero-text{
+  fill:var(--cream);
+  font-family:Inter,Arial,sans-serif;
+  font-weight:950;
+}
+
+.hero-small{
+  fill:#D8EEEE;
+  font-family:Inter,Arial,sans-serif;
+  font-weight:750;
+}
+
+.hero-number{
+  fill:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  font-weight:950;
+}
+
+
+/* =====================================================
+   CONTENT CARDS
+===================================================== */
+
+.section-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:24px;
+}
+
+.card{
+  min-width:0;
+  padding:clamp(22px,3vw,32px);
+
+  border-radius:25px;
+  border:2px solid rgba(6,32,43,.07);
+
+  background:var(--white);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  margin-bottom:12px;
+
+  color:var(--teal);
+  font-size:.74rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.card h2{
+  font-size:clamp(1.25rem,2.6vw,1.75rem);
+  line-height:1.25;
+}
+
+.intro{
+  max-width:850px;
+  margin-top:9px;
+
+  color:var(--muted);
+  font-size:clamp(.93rem,1.7vw,1.05rem);
+}
+
+
+/* =====================================================
+   MEAN PRECIPITATION
+===================================================== */
+
+.mean-card{
+  display:grid;
+
+  grid-template-columns:minmax(0,1fr) auto;
+
+  align-items:center;
+  gap:30px;
+}
+
+.big-number{
+  color:var(--teal);
+
+  font-size:clamp(3rem,8vw,5.8rem);
+  line-height:.9;
+  letter-spacing:-.07em;
+  font-weight:950;
+}
+
+.unit{
+  margin-top:10px;
+
+  color:var(--muted);
+
+  font-size:.82rem;
+  font-weight:850;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.rain-icon{
+  position:relative;
+
+  width:150px;
+  height:150px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  background:var(--mint);
+
+  border:10px solid rgba(7,122,125,.1);
+}
+
+.rain-icon::before{
+  content:"";
+
+  position:absolute;
+
+  width:65px;
+  height:35px;
+
+  left:42px;
+  top:50px;
+
+  border-radius:40px;
+
+  background:var(--navy);
+}
+
+.rain-icon::after{
+  content:"";
+
+  position:absolute;
+
+  width:38px;
+  height:38px;
+
+  left:57px;
+  top:32px;
+
+  border-radius:50%;
+
+  background:var(--navy);
+}
+
+.drops{
+  position:absolute;
+
+  bottom:30px;
+
+  display:flex;
+  gap:12px;
+}
+
+.drop{
+  width:7px;
+  height:23px;
+
+  border-radius:100%;
+
+  background:var(--teal);
+
+  transform:rotate(12deg);
+}
+
+
+/* =====================================================
+   SPATIAL PATTERN
+===================================================== */
+
+.gradient-card{
+  position:relative;
+  overflow:hidden;
+}
+
+.gradient-visual{
+  position:relative;
+
+  margin-top:25px;
+  min-height:300px;
+
+  border-radius:22px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      var(--cream) 0%,
+      var(--mint) 52%,
+      var(--teal) 100%
+    );
+
+  border:2px solid rgba(6,32,43,.08);
+}
+
+.gradient-visual::before{
+  content:"";
+
+  position:absolute;
+  inset:18px;
+
+  border:
+    2px dashed rgba(6,32,43,.22);
+
+  border-radius:18px;
+}
+
+.gradient-arrow{
+  position:absolute;
+
+  left:50%;
+  top:38px;
+  bottom:38px;
+
+  width:4px;
+
+  transform:translateX(-50%);
+
+  background:var(--navy);
+}
+
+.gradient-arrow::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:50%;
+
+  width:18px;
+  height:18px;
+
+  border-top:4px solid var(--navy);
+  border-left:4px solid var(--navy);
+
+  transform:
+    translateX(-50%)
+    rotate(45deg);
+}
+
+.gradient-arrow::after{
+  content:"";
+
+  position:absolute;
+
+  bottom:0;
+  left:50%;
+
+  width:18px;
+  height:18px;
+
+  border-right:4px solid var(--navy);
+  border-bottom:4px solid var(--navy);
+
+  transform:
+    translateX(-50%)
+    rotate(45deg);
+}
+
+.direction{
+  position:absolute;
+
+  left:50%;
+
+  transform:translateX(-50%);
+
+  padding:6px 13px;
+
+  border-radius:100px;
+
+  background:var(--navy);
+  color:var(--cream);
+
+  font-size:.7rem;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.direction.north{
+  top:22px;
+}
+
+.direction.south{
+  bottom:22px;
+}
+
+.region{
+  position:absolute;
+
+  padding:12px 16px;
+
+  border-radius:16px;
+
+  background:rgba(255,255,255,.88);
+
+  box-shadow:0 7px 18px rgba(6,32,43,.12);
+
+  text-align:center;
+}
+
+.region strong{
+  display:block;
+
+  color:var(--navy);
+  font-size:1rem;
+  font-weight:950;
+}
+
+.region span{
+  display:block;
+
+  margin-top:2px;
+
+  color:var(--muted);
+
+  font-size:.72rem;
+  font-weight:700;
+}
+
+.region.north{
+  left:8%;
+  top:45px;
+}
+
+.region.southeast{
+  right:7%;
+  bottom:47px;
+}
+
+.gradient-caption{
+  margin-top:14px;
+
+  color:var(--muted);
+
+  text-align:center;
+
+  font-size:.85rem;
+  font-weight:750;
+}
+
+
+/* =====================================================
+   EXTREME YEARS
+===================================================== */
+
+.extreme-grid{
+  display:grid;
+
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:18px;
+
+  margin-top:22px;
+}
+
+.extreme{
+  position:relative;
+  overflow:hidden;
+
+  padding:25px;
+
+  border-radius:22px;
+
+  color:var(--white);
+}
+
+.extreme.high{
+  background:var(--teal);
+}
+
+.extreme.low{
+  background:var(--navy);
+}
+
+.extreme::after{
+  content:"";
+
+  position:absolute;
+
+  width:130px;
+  height:130px;
+
+  right:-50px;
+  top:-50px;
+
+  border:20px solid rgba(253,235,158,.18);
+  border-radius:50%;
+}
+
+.extreme-label{
+  position:relative;
+  z-index:2;
+
+  color:var(--mint);
+
+  font-size:.72rem;
+  font-weight:900;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.extreme-year{
+  position:relative;
+  z-index:2;
+
+  margin-top:5px;
+
+  color:var(--cream);
+
+  font-size:clamp(2.4rem,6vw,4rem);
+  font-weight:950;
+  line-height:1;
+  letter-spacing:-.06em;
+}
+
+.extreme-description{
+  position:relative;
+  z-index:2;
+
+  margin-top:10px;
+
+  color:#E6FAF7;
+
+  font-size:.9rem;
+}
+
+
+/* =====================================================
+   TREND
+===================================================== */
+
+.trend-chart{
+  position:relative;
+
+  margin-top:24px;
+  padding:25px 20px 18px;
+
+  border-radius:23px;
+
+  background:var(--soft);
+
+  border:1px solid rgba(7,122,125,.13);
+}
+
+.chart-title{
+  color:var(--teal);
+
+  font-size:.78rem;
+  font-weight:900;
+
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+.chart{
+  position:relative;
+  height:260px;
+  margin-top:15px;
+}
+
+.chart-grid{
+  position:absolute;
+
+  left:0;
+  right:0;
+
+  height:1px;
+
+  background:rgba(6,32,43,.09);
+}
+
+.grid1{top:10%}
+.grid2{top:35%}
+.grid3{top:60%}
+.grid4{top:85%}
+
+.chart-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.trend-line{
+  fill:none;
+
+  stroke:var(--teal);
+  stroke-width:5;
+
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.trend-area{
+  fill:rgba(122,226,207,.25);
+}
+
+.trend-point{
+  fill:var(--cream);
+  stroke:var(--teal);
+  stroke-width:4;
+}
+
+.chart-label{
+  fill:var(--muted);
+
+  font-family:Inter,Arial,sans-serif;
+
+  font-size:12px;
+  font-weight:800;
+}
+
+.chart-value{
+  fill:var(--navy);
+
+  font-family:Inter,Arial,sans-serif;
+
+  font-size:12px;
+  font-weight:950;
+}
+
+
+/* =====================================================
+   TREND SUMMARY
+===================================================== */
+
+.trend-note{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+
+  margin-top:20px;
+  padding:20px;
+
+  border-radius:20px;
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.trend-icon{
+  flex:0 0 42px;
+
+  width:42px;
+  height:42px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  background:var(--navy);
+  color:var(--cream);
+
+  font-size:1.3rem;
+  font-weight:950;
+}
+
+.trend-note strong{
+  display:block;
+  margin-bottom:3px;
+}
+
+.trend-note p{
+  font-size:.86rem;
+}
+
+
+/* =====================================================
+   LA NINA CALLOUT
+===================================================== */
+
+.lanina{
+  display:grid;
+
+  grid-template-columns:auto minmax(0,1fr);
+
+  align-items:center;
+
+  gap:20px;
+
+  margin-top:22px;
+  padding:23px;
+
+  border-radius:21px;
+
+  background:var(--cream);
+
+  border:2px solid rgba(7,122,125,.12);
+}
+
+.lanina-icon{
+  width:70px;
+  height:70px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  background:var(--teal);
+  color:var(--mint);
+
+  font-size:1.8rem;
+}
+
+.lanina h3{
+  color:var(--navy);
+  font-size:1.1rem;
+}
+
+.lanina p{
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:.86rem;
+}
+
+
+/* =====================================================
+   FINAL SUMMARY
+===================================================== */
+
+.summary{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--teal);
+  color:var(--white);
+}
+
+.summary::after{
+  content:"8.41";
+
+  position:absolute;
+
+  right:-20px;
+  bottom:-52px;
+
+  color:var(--mint);
+  opacity:.13;
+
+  font-size:9rem;
+  font-weight:950;
+  line-height:1;
+}
+
+.summary-content{
+  position:relative;
+  z-index:2;
+
+  max-width:850px;
+}
+
+.summary h2{
+  color:var(--cream);
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.25;
+}
+
+.summary p{
+  margin-top:10px;
+
+  color:#EFFFFC;
+
+  font-size:clamp(.95rem,1.8vw,1.08rem);
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:22px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:10px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:92px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.88rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.1rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:600px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:58%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.72) 100%
+      );
+
+    pointer-events:none;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:
+      13px
+      13px
+      135px;
+  }
+
+  .hero{
+    min-height:630px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:140%;
+    height:55%;
+
+    right:-31%;
+    bottom:-1%;
+  }
+
+  .section-grid{
+    grid-template-columns:1fr;
+
+    gap:14px;
+    margin-top:14px;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  .card{
+    padding:21px;
+    border-radius:20px;
+  }
+
+  .mean-card{
+    grid-template-columns:1fr;
+  }
+
+  .rain-icon{
+    margin:auto;
+  }
+
+  .extreme-grid{
+    grid-template-columns:1fr;
+  }
+
+  .gradient-visual{
+    min-height:330px;
+  }
+
+  .lanina{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .lanina-icon{
+    margin:auto;
+  }
+
+  .trend-chart{
+    padding:20px 12px 15px;
+  }
+
+  .chart{
+    height:225px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:420px){
+
+  .hero{
+    min-height:645px;
+  }
+
+  .hero-art{
+    width:150%;
+    right:-42%;
+  }
+
+  .gradient-visual{
+    min-height:350px;
+  }
+
+  .region{
+    padding:9px 11px;
+  }
+
+  .region strong{
+    font-size:.86rem;
+  }
+
+  .region span{
+    font-size:.65rem;
+  }
+
+  .chart{
+    height:210px;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 14 · Climate Analysis
+    </div>
+
+    <h1>
+      When the<br>
+      Rainfall Changes
+    </h1>
+
+    <p class="hero-subtitle">
+      From the relatively drier north to the wetter southeast,
+      precipitation across the Sundarbans shows a clear
+      spatial gradient and an increasing long-term trend.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       RAINFALL VECTOR
+  ==================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 650 500"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Large cloud -->
+
+      <path
+        class="cloud-shadow"
+        d="
+          M245 175
+          C245 135 276 106 315 106
+          C334 106 351 113 365 126
+          C381 89 416 66 458 66
+          C512 66 555 108 555 161
+          C589 161 615 185 615 218
+          C615 254 587 280 551 280
+          L276 280
+          C235 280 204 252 204 217
+          C204 185 221 158 245 175 Z
+        "
+      />
+
+      <path
+        class="cloud"
+        d="
+          M235 155
+          C235 120 263 95 300 95
+          C321 95 340 103 354 118
+          C369 83 403 60 444 60
+          C496 60 536 101 536 151
+          C569 151 594 175 594 207
+          C594 240 568 264 534 264
+          L266 264
+          C228 264 200 239 200 208
+          C200 181 215 159 235 155 Z
+        "
+      />
+
+
+      <!-- Rain -->
+
+      <line
+        class="rain"
+        x1="270"
+        y1="285"
+        x2="250"
+        y2="338"
+      />
+
+      <line
+        class="rain"
+        x1="320"
+        y1="285"
+        x2="300"
+        y2="346"
+      />
+
+      <line
+        class="rain-heavy"
+        x1="370"
+        y1="285"
+        x2="350"
+        y2="354"
+      />
+
+      <line
+        class="rain-heavy"
+        x1="420"
+        y1="285"
+        x2="400"
+        y2="350"
+      />
+
+      <line
+        class="rain-heavy"
+        x1="470"
+        y1="285"
+        x2="450"
+        y2="345"
+      />
+
+      <line
+        class="rain"
+        x1="520"
+        y1="285"
+        x2="500"
+        y2="337"
+      />
+
+
+      <!-- Water body -->
+
+      <path
+        class="water"
+        d="
+          M170 350
+          C225 329 275 373 330 350
+          C390 326 438 373 493 350
+          C543 329 575 354 605 347
+          L605 468
+          L170 468 Z
+        "
+      />
+
+      <path
+        class="wave"
+        d="
+          M190 375
+          C235 356 270 392 315 375
+          C360 358 400 393 445 375
+          C490 358 535 391 580 374
+        "
+      />
+
+      <path
+        class="wave"
+        d="
+          M190 412
+          C235 393 270 429 315 412
+          C360 395 400 430 445 412
+          C490 395 535 428 580 411
+        "
+      />
+
+
+      <!-- Main metric panel -->
+
+      <rect
+        x="18"
+        y="72"
+        width="175"
+        height="126"
+        rx="22"
+        fill="rgba(7,122,125,.85)"
+        stroke="var(--mint)"
+        stroke-width="2"
+      />
+
+      <text
+        class="hero-small"
+        x="105"
+        y="104"
+        text-anchor="middle"
+        font-size="12"
+      >
+        MEAN ANNUAL
+      </text>
+
+      <text
+        class="hero-number"
+        x="105"
+        y="145"
+        text-anchor="middle"
+        font-size="32"
+      >
+        1818
+      </text>
+
+      <text
+        class="hero-text"
+        x="105"
+        y="172"
+        text-anchor="middle"
+        font-size="13"
+      >
+        mm / year
+      </text>
+
+
+      <!-- Trend badge -->
+
+      <rect
+        x="435"
+        y="385"
+        width="155"
+        height="65"
+        rx="17"
+        fill="var(--navy)"
+        stroke="var(--cream)"
+        stroke-width="2"
+      />
+
+      <text
+        class="hero-small"
+        x="512"
+        y="410"
+        text-anchor="middle"
+        font-size="10"
+      >
+        ANNUAL TREND
+      </text>
+
+      <text
+        class="hero-text"
+        x="512"
+        y="435"
+        text-anchor="middle"
+        font-size="18"
+      >
+        +8.41 mm/year
+      </text>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<section class="section-grid">
+
+
+  <!-- Mean precipitation -->
+
+  <article class="card full">
+
+    <div class="label">
+      Average Rainfall
+    </div>
+
+    <div class="mean-card">
+
+      <div>
+
+        <h2>
+          Mean annual precipitation
+        </h2>
+
+        <div class="big-number">
+          1818
+        </div>
+
+        <div class="unit">
+          millimetres per year
+        </div>
+
+        <p class="intro">
+          Across the study period from 2000 to 2020,
+          the Sundarbans received an average annual
+          precipitation of approximately 1818 mm.
+        </p>
+
+      </div>
+
+
+      <div
+        class="rain-icon"
+        aria-hidden="true"
+      >
+
+        <div class="drops">
+          <span class="drop"></span>
+          <span class="drop"></span>
+          <span class="drop"></span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- Spatial gradient -->
+
+  <article class="card full gradient-card">
+
+    <div class="label">
+      Spatial Pattern
+    </div>
+
+    <h2>
+      Rainfall increases from north toward the south
+    </h2>
+
+    <p class="intro">
+      The northern part of the Sundarbans is comparatively
+      dry, while the southeast receives substantially more
+      annual precipitation.
+    </p>
+
+
+    <div class="gradient-visual">
+
+      <div class="direction north">
+        NORTH · DRIER
+      </div>
+
+      <div class="direction south">
+        SOUTH · WETTER
+      </div>
+
+
+      <div class="gradient-arrow"></div>
+
+
+      <div class="region north">
+
+        <strong>
+          1651–1735 mm
+        </strong>
+
+        <span>
+          Lowest rainfall
+        </span>
+
+      </div>
+
+
+      <div class="region southeast">
+
+        <strong>
+          1921–2059 mm
+        </strong>
+
+        <span>
+          Highest rainfall
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <p class="gradient-caption">
+      Approximate spatial gradient: precipitation increases
+      from the north toward the southeast.
+    </p>
+
+  </article>
+
+
+  <!-- Extreme years -->
+
+  <article class="card full">
+
+    <div class="label">
+      Extreme Years
+    </div>
+
+    <h2>
+      The wettest and driest years stand out
+    </h2>
+
+
+    <div class="extreme-grid">
+
+
+      <div class="extreme high">
+
+        <div class="extreme-label">
+          Highest rainfall
+        </div>
+
+        <div class="extreme-year">
+          2017
+        </div>
+
+        <div class="extreme-description">
+          2017 recorded the highest precipitation
+          during the 2000–2020 study period.
+        </div>
+
+      </div>
+
+
+      <div class="extreme low">
+
+        <div class="extreme-label">
+          Lowest rainfall
+        </div>
+
+        <div class="extreme-year">
+          2018
+        </div>
+
+        <div class="extreme-description">
+          2018 recorded the lowest precipitation,
+          associated in the study with La Niña conditions.
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="lanina">
+
+      <div class="lanina-icon">
+        ≋
+      </div>
+
+      <div>
+
+        <h3>
+          2018 and La Niña
+        </h3>
+
+        <p>
+          The study links the unusually low rainfall in
+          2018 to La Niña, highlighting how large-scale
+          climate variability can influence regional
+          precipitation.
+        </p>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- Trend -->
+
+  <article class="card full">
+
+    <div class="label">
+      Long-Term Trend
+    </div>
+
+    <h2>
+      Precipitation is increasing
+    </h2>
+
+    <p class="intro">
+      Despite year-to-year fluctuations, the overall
+      precipitation trend across 2000–2020 is positive.
+    </p>
+
+
+    <div class="trend-chart">
+
+      <div class="chart-title">
+        Schematic precipitation trend · 2000–2020
+      </div>
+
+      <div class="chart">
+
+        <div class="chart-grid grid1"></div>
+        <div class="chart-grid grid2"></div>
+        <div class="chart-grid grid3"></div>
+        <div class="chart-grid grid4"></div>
+
+
+        <svg
+          class="chart-svg"
+          viewBox="0 0 900 260"
+          preserveAspectRatio="none"
+          aria-label="Schematic increasing precipitation trend"
+        >
+
+          <!-- Area -->
+
+          <path
+            class="trend-area"
+            d="
+              M70 184
+              C150 201 185 143 250 165
+              C320 188 350 125 420 140
+              C480 153 525 110 580 123
+              C645 138 680 82 730 98
+              C790 115 815 58 835 68
+              L835 235
+              L70 235
+              Z
+            "
+          />
+
+
+          <!-- Trend -->
+
+          <path
+            class="trend-line"
+            d="
+              M70 184
+              C150 201 185 143 250 165
+              C320 188 350 125 420 140
+              C480 153 525 110 580 123
+              C645 138 680 82 730 98
+              C790 115 815 58 835 68
+            "
+          />
+
+
+          <!-- Beginning -->
+
+          <circle
+            class="trend-point"
+            cx="70"
+            cy="184"
+            r="8"
+          />
+
+
+          <!-- End -->
+
+          <circle
+            class="trend-point"
+            cx="835"
+            cy="68"
+            r="8"
+          />
+
+
+          <text
+            class="chart-value"
+            x="70"
+            y="163"
+            text-anchor="middle"
+          >
+            2000
+          </text>
+
+          <text
+            class="chart-value"
+            x="835"
+            y="48"
+            text-anchor="middle"
+          >
+            2020
+          </text>
+
+
+          <text
+            class="chart-label"
+            x="70"
+            y="253"
+            text-anchor="middle"
+          >
+            Study begins
+          </text>
+
+          <text
+            class="chart-label"
+            x="835"
+            y="253"
+            text-anchor="middle"
+          >
+            Study ends
+          </text>
+
+        </svg>
+
+      </div>
+
+    </div>
+
+
+    <div class="trend-note">
+
+      <div class="trend-icon">
+        ↑
+      </div>
+
+      <div>
+
+        <strong>
+          Trend rate: +8.41 mm/year
+        </strong>
+
+        <p>
+          The study reports an average increase of
+          8.41 mm of annual precipitation per year
+          over the 2000–2020 period.
+        </p>
+
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- Summary -->
+
+  <article class="summary">
+
+    <div class="summary-content">
+
+      <h2>
+        A wetter long-term signal with strong spatial variation
+      </h2>
+
+      <p>
+        Mean annual precipitation was 1818 mm. Rainfall was
+        lowest in the north and highest toward the southeast,
+        while the overall 2000–2020 trend increased by
+        8.41 mm/year. The extreme years of 2017 and 2018
+        demonstrate substantial interannual variability.
+      </p>
+
+    </div>
+
+  </article>
+
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "13.html";
+const NEXT_PAGE = "15.html";
+
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

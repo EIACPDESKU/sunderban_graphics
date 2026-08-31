@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block 26 — Discussion: Regional Greenness Drivers</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F4FBF9;
+  --muted:#5E757B;
+  --line:rgba(6,32,43,.11);
+  --warm:#E8B85C;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:clamp(14px,4vw,48px)
+          clamp(14px,4vw,48px)
+          145px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:590px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,62px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+
+  width:min(52%,590px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.5rem;
+}
+
+h1{
+  max-width:600px;
+
+  font-size:clamp(2.35rem,5.4vw,4.25rem);
+  line-height:.96;
+
+  letter-spacing:-.065em;
+}
+
+.hero-subtitle{
+  max-width:520px;
+  margin-top:23px;
+
+  color:#D8EEEE;
+
+  font-size:clamp(.94rem,1.8vw,1.08rem);
+}
+
+
+/* =========================================================
+   HERO VECTOR GRAPHICS
+   ========================================================= */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-2%;
+  bottom:0;
+
+  width:min(67%,760px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.water{
+  fill:#073F49;
+}
+
+.land{
+  fill:var(--teal);
+}
+
+.land-dark{
+  fill:#055F63;
+}
+
+.mint{
+  fill:var(--mint);
+}
+
+.cream{
+  fill:var(--cream);
+}
+
+.tree-trunk{
+  fill:#064B51;
+}
+
+.tree-leaf{
+  fill:var(--mint);
+}
+
+.rain{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:5;
+  stroke-linecap:round;
+  opacity:.85;
+}
+
+.sun{
+  fill:var(--cream);
+}
+
+.sun-ray{
+  stroke:var(--cream);
+  stroke-width:5;
+  stroke-linecap:round;
+}
+
+.arrow{
+  fill:none;
+  stroke:var(--cream);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.arrow-warm{
+  fill:none;
+  stroke:var(--warm);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.info-panel{
+  fill:rgba(7,122,125,.93);
+  stroke:var(--mint);
+  stroke-width:2;
+}
+
+.panel-title{
+  fill:#EFFFFC;
+  font-family:Inter,Arial,sans-serif;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:1px;
+}
+
+.panel-number{
+  fill:var(--cream);
+  font-family:Inter,Arial,sans-serif;
+  font-size:29px;
+  font-weight:950;
+}
+
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.card{
+  margin-top:24px;
+  padding:clamp(22px,4vw,38px);
+
+  border:2px solid var(--line);
+  border-radius:27px;
+
+  background:var(--white);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.card h2{
+  margin-top:10px;
+
+  font-size:clamp(1.45rem,3vw,2.05rem);
+  line-height:1.2;
+}
+
+.intro{
+  max-width:900px;
+  margin-top:9px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* =========================================================
+   CLIMATE DRIVER CARDS
+   ========================================================= */
+
+.driver-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+
+  margin-top:30px;
+}
+
+.driver-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:245px;
+
+  padding:27px;
+
+  border-radius:24px;
+  border:1px solid var(--line);
+
+  background:var(--soft);
+}
+
+.driver-card::after{
+  position:absolute;
+  right:-18px;
+  bottom:-46px;
+
+  font-size:9rem;
+  line-height:1;
+
+  opacity:.08;
+  font-weight:950;
+}
+
+.precip::after{
+  content:"≈";
+  color:var(--teal);
+}
+
+.temperature::after{
+  content:"°";
+  color:var(--warm);
+}
+
+.driver-head{
+  position:relative;
+  z-index:5;
+
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.icon{
+  width:52px;
+  height:52px;
+  flex:0 0 52px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:16px;
+
+  background:var(--mint);
+
+  color:var(--navy);
+
+  font-size:1.45rem;
+  font-weight:950;
+}
+
+.temperature .icon{
+  background:var(--cream);
+}
+
+.driver-card h3{
+  font-size:1.05rem;
+}
+
+.driver-card p{
+  position:relative;
+  z-index:5;
+
+  margin-top:18px;
+
+  color:var(--muted);
+
+  font-size:.85rem;
+}
+
+.driver-tag{
+  position:relative;
+  z-index:5;
+
+  display:inline-flex;
+
+  margin-top:18px;
+  padding:7px 12px;
+
+  border-radius:100px;
+
+  background:var(--white);
+
+  color:var(--teal);
+
+  font-size:.7rem;
+  font-weight:950;
+}
+
+
+/* =========================================================
+   REGIONAL COMPARISON
+   ========================================================= */
+
+.region-section{
+  margin-top:24px;
+}
+
+.section-title{
+  margin-bottom:16px;
+
+  color:var(--teal);
+
+  font-size:.76rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.region-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.region{
+  position:relative;
+  overflow:hidden;
+
+  min-height:355px;
+
+  padding:28px;
+
+  border-radius:25px;
+
+  color:var(--white);
+  background:var(--navy);
+}
+
+.region.central{
+  background:#084B54;
+}
+
+.region-label{
+  position:relative;
+  z-index:10;
+
+  display:inline-flex;
+
+  padding:6px 11px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.67rem;
+  font-weight:950;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.region.central .region-label{
+  background:var(--cream);
+}
+
+.region h3{
+  position:relative;
+  z-index:10;
+
+  margin-top:14px;
+
+  color:var(--cream);
+
+  font-size:1.55rem;
+}
+
+.region p{
+  position:relative;
+  z-index:10;
+
+  max-width:440px;
+  margin-top:8px;
+
+  color:#D9EEEE;
+
+  font-size:.83rem;
+}
+
+.factor-list{
+  position:relative;
+  z-index:10;
+
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+
+  margin-top:19px;
+}
+
+.factor{
+  padding:7px 10px;
+
+  border-radius:100px;
+
+  background:rgba(122,226,207,.13);
+  border:1px solid rgba(122,226,207,.35);
+
+  color:var(--mint);
+
+  font-size:.68rem;
+  font-weight:850;
+}
+
+.central .factor{
+  background:rgba(253,235,158,.11);
+  border-color:rgba(253,235,158,.35);
+
+  color:var(--cream);
+}
+
+
+/* western vegetation landscape */
+
+.west-landscape{
+  position:absolute;
+  z-index:2;
+
+  left:-8%;
+  right:-8%;
+  bottom:0;
+
+  height:42%;
+
+  background:var(--teal);
+
+  border-radius:60% 40% 0 0 /
+             35% 25% 0 0;
+}
+
+.west-water{
+  position:absolute;
+  z-index:1;
+
+  left:-10%;
+  right:-10%;
+  bottom:0;
+
+  height:18%;
+
+  background:#073F49;
+
+  border-radius:50% 50% 0 0;
+}
+
+.west-tree{
+  position:absolute;
+  z-index:6;
+  bottom:18%;
+
+  width:15px;
+  height:72px;
+
+  border-radius:10px;
+
+  background:#064B51;
+}
+
+.west-tree::before{
+  content:"";
+
+  position:absolute;
+
+  left:50%;
+  top:-36px;
+
+  width:74px;
+  height:74px;
+
+  transform:translateX(-50%);
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.wt1{left:17%}
+.wt2{left:34%;transform:scale(.8)}
+.wt3{left:52%;transform:scale(1.15)}
+.wt4{left:70%;transform:scale(.7)}
+
+
+/* central dry landscape */
+
+.central-land{
+  position:absolute;
+  z-index:2;
+
+  left:-10%;
+  right:-10%;
+  bottom:0;
+
+  height:36%;
+
+  background:#09646A;
+
+  clip-path:polygon(
+    0 35%,
+    15% 10%,
+    28% 35%,
+    42% 5%,
+    58% 38%,
+    74% 18%,
+    88% 42%,
+    100% 20%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.crack{
+  position:absolute;
+  z-index:7;
+
+  bottom:21%;
+
+  width:60px;
+  height:38px;
+
+  border-bottom:3px solid var(--cream);
+
+  opacity:.75;
+}
+
+.crack::before,
+.crack::after{
+  content:"";
+
+  position:absolute;
+
+  bottom:0;
+
+  width:3px;
+  height:30px;
+
+  background:var(--cream);
+
+  transform-origin:bottom;
+}
+
+.crack::before{
+  left:25px;
+  transform:rotate(35deg);
+}
+
+.crack::after{
+  left:34px;
+  transform:rotate(-28deg);
+}
+
+.c1{left:25%}
+.c2{left:58%;transform:scale(.75)}
+
+
+/* =========================================================
+   DRIVER FLOW
+   ========================================================= */
+
+.flow{
+  margin-top:24px;
+
+  padding:25px;
+
+  border-radius:24px;
+
+  background:var(--soft);
+}
+
+.flow-title{
+  color:var(--teal);
+
+  font-size:.75rem;
+  font-weight:950;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+
+.flow-grid{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    65px
+    minmax(0,1fr);
+
+  gap:14px;
+  align-items:center;
+
+  margin-top:19px;
+}
+
+.flow-box{
+  min-height:155px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  padding:20px;
+
+  border-radius:20px;
+
+  background:var(--white);
+  border:1px solid var(--line);
+
+  text-align:center;
+}
+
+.flow-box .flow-icon{
+  width:55px;
+  height:55px;
+
+  display:grid;
+  place-items:center;
+
+  margin-bottom:12px;
+
+  border-radius:17px;
+
+  background:var(--mint);
+
+  font-size:1.5rem;
+}
+
+.flow-box h3{
+  font-size:.98rem;
+}
+
+.flow-box p{
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:.72rem;
+}
+
+.flow-arrow{
+  color:var(--teal);
+
+  font-size:2.8rem;
+  font-weight:950;
+
+  text-align:center;
+}
+
+
+/* =========================================================
+   CONSERVATION
+   ========================================================= */
+
+.conservation{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,38px);
+
+  border-radius:27px;
+
+  background:var(--teal);
+  color:var(--white);
+}
+
+.conservation::after{
+  content:"🌿";
+
+  position:absolute;
+
+  right:3%;
+  bottom:-45px;
+
+  font-size:10rem;
+
+  opacity:.11;
+}
+
+.conservation-content{
+  position:relative;
+  z-index:5;
+
+  max-width:830px;
+}
+
+.conservation h2{
+  color:var(--cream);
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.25;
+}
+
+.conservation p{
+  margin-top:11px;
+
+  color:#EFFFFC;
+
+  font-size:clamp(.93rem,1.8vw,1.03rem);
+}
+
+.effort-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+
+  margin-top:21px;
+}
+
+.effort{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+
+  padding:8px 12px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.71rem;
+  font-weight:950;
+}
+
+.effort::before{
+  content:"✓";
+}
+
+
+/* =========================================================
+   CONCLUSION
+   ========================================================= */
+
+.conclusion{
+  margin-top:24px;
+
+  padding:25px;
+
+  border-radius:23px;
+
+  border:2px solid var(--line);
+
+  background:var(--white);
+}
+
+.conclusion-title{
+  color:var(--teal);
+
+  font-size:.74rem;
+  font-weight:950;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+
+.conclusion p{
+  margin-top:9px;
+
+  color:var(--muted);
+
+  font-size:.88rem;
+}
+
+.highlight{
+  display:inline;
+
+  padding:2px 6px;
+
+  border-radius:6px;
+
+  background:var(--cream);
+
+  color:var(--navy);
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   FLOATING NAVIGATION
+   ========================================================= */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:650px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:58%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.82) 100%
+      );
+
+    pointer-events:none;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:13px 13px 135px;
+  }
+
+  .hero{
+    min-height:690px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:56%;
+    right:-34%;
+  }
+
+  .card{
+    margin-top:15px;
+
+    padding:21px;
+
+    border-radius:21px;
+  }
+
+  .driver-grid,
+  .region-grid{
+    grid-template-columns:1fr;
+  }
+
+  .flow{
+    padding:18px;
+  }
+
+  .flow-grid{
+    grid-template-columns:1fr;
+  }
+
+  .flow-arrow{
+    height:32px;
+
+    transform:rotate(90deg);
+  }
+
+  .region{
+    min-height:340px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:710px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+
+  .driver-card,
+  .region{
+    padding:22px;
+  }
+
+  .region{
+    min-height:355px;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 26 · Discussion
+    </div>
+
+    <h1>
+      Regional<br>
+      Greenness Drivers
+    </h1>
+
+    <p class="hero-subtitle">
+      Climate conditions help explain why greenness
+      increased in some parts of the Sundarbans while
+      remaining lower in others.
+    </p>
+
+  </div>
+
+
+  <!-- Responsive vector illustration -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Sun / air temperature -->
+
+      <circle
+        class="sun"
+        cx="565"
+        cy="105"
+        r="32"
+      />
+
+      <g class="sun-ray">
+
+        <line x1="565" y1="55" x2="565" y2="38"/>
+        <line x1="565" y1="155" x2="565" y2="172"/>
+        <line x1="515" y1="105" x2="498" y2="105"/>
+        <line x1="615" y1="105" x2="632" y2="105"/>
+
+        <line x1="530" y1="70" x2="518" y2="58"/>
+        <line x1="600" y1="140" x2="612" y2="152"/>
+
+      </g>
+
+
+      <!-- Rain -->
+
+      <g class="rain">
+
+        <line x1="90" y1="210" x2="76" y2="245"/>
+        <line x1="125" y1="205" x2="111" y2="240"/>
+        <line x1="160" y1="215" x2="146" y2="250"/>
+        <line x1="195" y1="207" x2="181" y2="242"/>
+
+      </g>
+
+
+      <!-- Water -->
+
+      <path
+        class="water"
+        d="
+          M0 410
+          C95 375 175 426 265 397
+          C350 370 435 420 520 394
+          C603 370 662 410 720 385
+          L720 520
+          L0 520Z
+        "
+      />
+
+
+      <path
+        class="rain"
+        d="
+          M18 447
+          C110 416 178 455 265 428
+          C350 402 430 451 516 424
+          C600 399 655 438 705 415
+        "
+      />
+
+
+      <!-- Mangrove island -->
+
+      <path
+        class="land"
+        d="
+          M180 420
+          C190 360 245 325 315 320
+          C380 316 432 348 462 386
+          C485 414 516 422 555 426
+          L560 520
+          L160 520Z
+        "
+      />
+
+
+      <!-- Western dense vegetation -->
+
+      <g transform="translate(255 320)">
+
+        <rect
+          class="tree-trunk"
+          x="37"
+          y="70"
+          width="10"
+          height="85"
+          rx="5"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="42"
+          cy="53"
+          r="39"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="8"
+          cy="71"
+          r="23"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="76"
+          cy="69"
+          r="24"
+        />
+
+      </g>
+
+
+      <g transform="translate(350 345) scale(.76)">
+
+        <rect
+          class="tree-trunk"
+          x="37"
+          y="70"
+          width="10"
+          height="85"
+          rx="5"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="42"
+          cy="53"
+          r="39"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="8"
+          cy="71"
+          r="23"
+        />
+
+        <circle
+          class="tree-leaf"
+          cx="76"
+          cy="69"
+          r="24"
+        />
+
+      </g>
+
+
+      <!-- Central lower-greenness region -->
+
+      <path
+        class="land-dark"
+        d="
+          M450 420
+          C475 390 500 392 525 405
+          C550 418 570 420 595 412
+          C620 405 650 414 680 432
+          L680 520
+          L450 520Z
+        "
+      />
+
+
+      <!-- Information panel -->
+
+      <rect
+        class="info-panel"
+        x="30"
+        y="45"
+        width="280"
+        height="165"
+        rx="24"
+      />
+
+      <text
+        class="panel-title"
+        x="55"
+        y="79"
+      >
+        PRIMARY CLIMATE
+      </text>
+
+      <text
+        class="panel-title"
+        x="55"
+        y="98"
+      >
+        DRIVERS
+      </text>
+
+      <text
+        class="panel-number"
+        x="55"
+        y="142"
+      >
+        RAIN + AIR
+      </text>
+
+      <text
+        class="panel-number"
+        x="55"
+        y="180"
+      >
+        TEMP
+      </text>
+
+
+      <!-- Direction arrow -->
+
+      <path
+        class="arrow"
+        d="M335 165 C390 145 425 140 470 125"
+      />
+
+      <path
+        class="arrow"
+        d="M454 114 L472 124 L457 136"
+      />
+
+
+      <!-- Small regional markers -->
+
+      <circle
+        class="mint"
+        cx="530"
+        cy="260"
+        r="13"
+      />
+
+      <circle
+        class="cream"
+        cx="625"
+        cy="310"
+        r="13"
+      />
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTENT
+     ===================================================== -->
+
+<section class="card">
+
+  <div class="label">
+    Discussion
+  </div>
+
+  <h2>
+    Climate explains much of the regional difference in
+    mangrove greenness
+  </h2>
+
+  <p class="intro">
+    The study identifies <strong>precipitation</strong> and
+    <strong>air temperature</strong> as the primary climatic
+    drivers associated with regional NDVI variation. Their
+    influence differs across the western and central parts
+    of the Sundarbans.
+  </p>
+
+
+  <!-- ===================================================
+       PRIMARY DRIVERS
+       =================================================== -->
+
+  <div class="driver-grid">
+
+    <article class="driver-card precip">
+
+      <div class="driver-head">
+
+        <div class="icon">
+          ≋
+        </div>
+
+        <h3>
+          Precipitation
+        </h3>
+
+      </div>
+
+      <p>
+        Greater rainfall supports freshwater availability
+        and vegetation growth. The western Sundarbans show
+        a notable greenness increase associated with higher
+        precipitation.
+      </p>
+
+      <span class="driver-tag">
+        Strong regional influence
+      </span>
+
+    </article>
+
+
+    <article class="driver-card temperature">
+
+      <div class="driver-head">
+
+        <div class="icon">
+          °C
+        </div>
+
+        <h3>
+          Air Temperature
+        </h3>
+
+      </div>
+
+      <p>
+        Air temperature also shows a strong relationship with
+        vegetation greenness, with favorable temperatures
+        contributing to improved conditions in regions such
+        as the western Sundarbans.
+      </p>
+
+      <span class="driver-tag">
+        Climate-growth relationship
+      </span>
+
+    </article>
+
+  </div>
+
+
+  <!-- ===================================================
+       REGIONAL COMPARISON
+       =================================================== -->
+
+  <div class="region-section">
+
+    <div class="section-title">
+      Regional contrast
+    </div>
+
+    <div class="region-grid">
+
+
+      <!-- WEST -->
+
+      <article class="region west">
+
+        <span class="region-label">
+          Greening hotspot
+        </span>
+
+        <h3>
+          Western Sundarbans
+        </h3>
+
+        <p>
+          The most notable greenness increase occurs in the
+          western region, where higher precipitation and
+          favorable air temperature appear to support
+          vegetation growth.
+        </p>
+
+        <div class="factor-list">
+
+          <span class="factor">
+            ↑ Precipitation
+          </span>
+
+          <span class="factor">
+            Favorable air temperature
+          </span>
+
+          <span class="factor">
+            ↑ Greenness
+          </span>
+
+        </div>
+
+
+        <!-- decorative landscape -->
+
+        <div class="west-landscape"></div>
+        <div class="west-water"></div>
+
+        <div class="west-tree wt1"></div>
+        <div class="west-tree wt2"></div>
+        <div class="west-tree wt3"></div>
+        <div class="west-tree wt4"></div>
+
+      </article>
+
+
+      <!-- CENTRAL -->
+
+      <article class="region central">
+
+        <span class="region-label">
+          Lower greenness
+        </span>
+
+        <h3>
+          Central Sundarbans
+        </h3>
+
+        <p>
+          The central region shows lower greenness. Reduced
+          rainfall and limited freshwater availability are
+          identified as important constraints on vegetation
+          development.
+        </p>
+
+        <div class="factor-list">
+
+          <span class="factor">
+            ↓ Rainfall
+          </span>
+
+          <span class="factor">
+            Limited freshwater
+          </span>
+
+          <span class="factor">
+            ↓ Greenness
+          </span>
+
+        </div>
+
+
+        <!-- decorative dry landscape -->
+
+        <div class="central-land"></div>
+
+        <div class="crack c1"></div>
+        <div class="crack c2"></div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       CLIMATE FLOW
+       =================================================== -->
+
+  <div class="flow">
+
+    <div class="flow-title">
+      Simplified interpretation
+    </div>
+
+    <div class="flow-grid">
+
+      <div class="flow-box">
+
+        <div class="flow-icon">
+          ☁
+        </div>
+
+        <h3>
+          Climate conditions
+        </h3>
+
+        <p>
+          Precipitation + air temperature
+        </p>
+
+      </div>
+
+
+      <div class="flow-arrow">
+        →
+      </div>
+
+
+      <div class="flow-box">
+
+        <div class="flow-icon">
+          🌿
+        </div>
+
+        <h3>
+          Mangrove greenness
+        </h3>
+
+        <p>
+          Regional NDVI response
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       CONSERVATION
+       =================================================== -->
+
+  <section class="conservation">
+
+    <div class="conservation-content">
+
+      <h2>
+        Conservation appears to be supporting greenness
+        despite continuing pressures
+      </h2>
+
+      <p>
+        The study suggests that conservation efforts,
+        including the protection associated with UNESCO
+        World Heritage status and initiatives by both India
+        and Bangladesh, have contributed to maintaining or
+        improving vegetation greenness despite climate
+        variability and human-induced pressures.
+      </p>
+
+      <div class="effort-row">
+
+        <span class="effort">
+          UNESCO protection
+        </span>
+
+        <span class="effort">
+          India conservation efforts
+        </span>
+
+        <span class="effort">
+          Bangladesh conservation efforts
+        </span>
+
+        <span class="effort">
+          Vegetation protection
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       CONCLUSION
+       =================================================== -->
+
+  <section class="conclusion">
+
+    <div class="conclusion-title">
+      Takeaway
+    </div>
+
+    <p>
+      Regional greenness is shaped by a balance between
+      <span class="highlight">climatic support</span> and
+      <span class="highlight">environmental pressure</span>.
+      Higher precipitation and favorable air temperatures
+      help explain the stronger greening of the western
+      Sundarbans, whereas reduced rainfall and limited
+      freshwater availability constrain greenness in the
+      central region. Conservation measures provide an
+      additional protective influence.
+    </p>
+
+  </section>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Change these filenames if your project
+  uses a different naming convention.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "25.html";
+const NEXT_PAGE = "27.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

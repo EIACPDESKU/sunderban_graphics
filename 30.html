@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block 30 — Study Limitations</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F5FBF9;
+  --muted:#60767C;
+  --line:rgba(6,32,43,.12);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:
+    clamp(14px,4vw,48px)
+    clamp(14px,4vw,48px)
+    155px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:590px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,62px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+
+  width:min(55%,600px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.5rem;
+}
+
+h1{
+  max-width:600px;
+
+  font-size:clamp(2.6rem,6vw,4.7rem);
+  line-height:.94;
+  letter-spacing:-.07em;
+}
+
+.hero-subtitle{
+  max-width:530px;
+
+  margin-top:23px;
+
+  color:#D9EEEE;
+
+  font-size:clamp(.94rem,1.8vw,1.08rem);
+}
+
+
+/* =====================================================
+   LIMITATIONS VECTOR
+   ===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-2%;
+  bottom:0;
+
+  width:min(62%,720px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.mint{fill:var(--mint);}
+.teal{fill:var(--teal);}
+.cream{fill:var(--cream);}
+.white{fill:var(--white);}
+.dark{fill:#073F49;}
+
+.line-mint{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.line-cream{
+  fill:none;
+  stroke:var(--cream);
+  stroke-width:5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+
+/* =====================================================
+   INTRO
+   ===================================================== */
+
+.intro{
+  margin-top:24px;
+
+  padding:clamp(24px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:2px solid var(--line);
+
+  box-shadow:
+    0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+
+  width:9px;
+  height:9px;
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.intro h2{
+  margin-top:10px;
+
+  font-size:clamp(1.55rem,3.2vw,2.25rem);
+  line-height:1.15;
+}
+
+.intro p{
+  max-width:900px;
+
+  margin-top:11px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* =====================================================
+   LIMITATION CARDS
+   ===================================================== */
+
+.limitations{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap:18px;
+
+  margin-top:24px;
+}
+
+.limit-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:285px;
+
+  padding:27px;
+
+  border-radius:24px;
+
+  background:var(--soft);
+
+  border:1px solid var(--line);
+}
+
+.limit-card::after{
+  content:"";
+
+  position:absolute;
+
+  width:120px;
+  height:120px;
+
+  right:-48px;
+  bottom:-48px;
+
+  border:18px solid rgba(7,122,125,.08);
+
+  border-radius:50%;
+}
+
+.icon{
+  position:relative;
+  z-index:2;
+
+  width:58px;
+  height:58px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:17px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  font-size:1.5rem;
+  font-weight:950;
+}
+
+.limit-card:nth-child(2) .icon{
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.limit-card:nth-child(3) .icon{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.limit-card h3{
+  position:relative;
+  z-index:2;
+
+  margin-top:18px;
+
+  font-size:1.12rem;
+  line-height:1.15;
+}
+
+.limit-card .sub{
+  position:relative;
+  z-index:2;
+
+  display:block;
+
+  margin-top:4px;
+
+  color:var(--teal);
+
+  font-size:.67rem;
+  font-weight:850;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+}
+
+.limit-card p{
+  position:relative;
+  z-index:2;
+
+  margin-top:13px;
+
+  color:var(--muted);
+
+  font-size:.81rem;
+}
+
+.tag{
+  position:relative;
+  z-index:3;
+
+  display:inline-flex;
+
+  margin-top:18px;
+  padding:7px 12px;
+
+  border-radius:100px;
+
+  background:var(--white);
+
+  color:var(--teal);
+
+  font-size:.68rem;
+  font-weight:950;
+}
+
+
+/* =====================================================
+   THREE-DOMAIN GRAPHIC
+   ===================================================== */
+
+.domains{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.domains-content{
+  position:relative;
+  z-index:5;
+
+  max-width:620px;
+}
+
+.domains-label{
+  color:var(--mint);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.domains h2{
+  margin-top:8px;
+
+  color:var(--cream);
+
+  font-size:clamp(1.55rem,3.3vw,2.3rem);
+  line-height:1.12;
+}
+
+.domains p{
+  margin-top:10px;
+
+  color:#D9EEEE;
+
+  font-size:.84rem;
+}
+
+.domain-flow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+
+  margin-top:23px;
+}
+
+.domain-pill{
+  padding:10px 15px;
+
+  border-radius:100px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  font-size:.75rem;
+  font-weight:900;
+}
+
+.domain-pill.highlight{
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.domain-arrow{
+  color:var(--cream);
+
+  font-size:1.35rem;
+  font-weight:950;
+}
+
+.domain-art{
+  position:absolute;
+
+  right:3%;
+  bottom:-8px;
+
+  width:390px;
+  height:260px;
+
+  opacity:.95;
+}
+
+
+/* =====================================================
+   FUTURE RESEARCH
+   ===================================================== */
+
+.future{
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--teal);
+
+  color:var(--white);
+}
+
+.future-top{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+}
+
+.future-mark{
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:18px;
+
+  background:var(--cream);
+
+  color:var(--navy);
+
+  font-size:1.4rem;
+  font-weight:950;
+}
+
+.future h2{
+  color:var(--cream);
+
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.15;
+}
+
+.future h2 span{
+  display:block;
+
+  margin-top:4px;
+
+  color:#C9ECE6;
+
+  font-size:.7rem;
+  font-weight:750;
+}
+
+.future p{
+  max-width:920px;
+
+  margin-top:17px;
+
+  color:#EFFFFC;
+
+  font-size:.84rem;
+}
+
+.future strong{
+  color:var(--cream);
+}
+
+
+/* =====================================================
+   RESEARCH ROADMAP
+   ===================================================== */
+
+.roadmap{
+  margin-top:24px;
+
+  padding:clamp(26px,4vw,38px);
+
+  border-radius:27px;
+
+  background:var(--soft);
+
+  border:1px solid var(--line);
+}
+
+.roadmap-label{
+  color:var(--teal);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.roadmap h2{
+  margin-top:8px;
+
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.15;
+}
+
+.roadmap-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap:14px;
+
+  margin-top:22px;
+}
+
+.roadmap-card{
+  min-height:170px;
+
+  padding:20px;
+
+  border-radius:19px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+}
+
+.number{
+  width:34px;
+  height:34px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:11px;
+
+  background:var(--mint);
+
+  color:var(--navy);
+
+  font-size:.76rem;
+  font-weight:950;
+}
+
+.roadmap-card h3{
+  margin-top:13px;
+
+  font-size:.92rem;
+}
+
+.roadmap-card p{
+  margin-top:6px;
+
+  color:var(--muted);
+
+  font-size:.72rem;
+}
+
+
+/* =====================================================
+   FINAL TAKEAWAY
+   ===================================================== */
+
+.final{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(28px,5vw,45px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+
+  color:var(--white);
+
+  text-align:center;
+}
+
+.final::before,
+.final::after{
+  content:"";
+
+  position:absolute;
+
+  width:160px;
+  height:160px;
+
+  border:20px solid rgba(122,226,207,.12);
+
+  border-radius:50%;
+}
+
+.final::before{
+  left:-90px;
+  top:-85px;
+}
+
+.final::after{
+  right:-90px;
+  bottom:-85px;
+}
+
+.final-content{
+  position:relative;
+  z-index:2;
+}
+
+.final-label{
+  color:var(--mint);
+
+  font-size:.7rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.final h2{
+  max-width:850px;
+
+  margin:9px auto 0;
+
+  color:var(--cream);
+
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  line-height:1.12;
+}
+
+.final p{
+  max-width:790px;
+
+  margin:12px auto 0;
+
+  color:#D9EEEE;
+
+  font-size:.83rem;
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+   ===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:
+    0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:680px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:57%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.88) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .domains::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+      90deg,
+      rgba(6,32,43,.98) 0%,
+      rgba(6,32,43,.80) 65%,
+      rgba(6,32,43,.35) 100%
+    );
+  }
+
+  .domain-art{
+    opacity:.38;
+  }
+}
+
+
+@media(max-width:850px){
+
+  .limitations,
+  .roadmap-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+
+@media(max-width:650px){
+
+  .limitations,
+  .roadmap-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    min-height:700px;
+    padding:25px 21px;
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:55%;
+    right:-34%;
+  }
+
+  .intro,
+  .domains,
+  .future,
+  .roadmap,
+  .final{
+    border-radius:22px;
+  }
+
+  .domain-art{
+    width:270px;
+    height:185px;
+    right:-30px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+    padding:9px 14px;
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:730px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+
+  .domain-flow{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .domain-arrow{
+    transform:rotate(90deg);
+    margin-left:15px;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 30 · Study Limitations
+    </div>
+
+    <h1>
+      Study<br>Limitations
+    </h1>
+
+    <p class="hero-subtitle">
+      The study provides a strong regional picture of climate,
+      vegetation and land-cover relationships, but several
+      important environmental and human dimensions remain
+      outside its analytical framework.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       VECTOR GRAPHIC
+       =================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Research magnifying glass -->
+
+      <circle
+        cx="550"
+        cy="150"
+        r="72"
+        fill="none"
+        stroke="#7AE2CF"
+        stroke-width="14"
+      />
+
+      <line
+        x1="600"
+        y1="203"
+        x2="662"
+        y2="265"
+        stroke="#FDEB9E"
+        stroke-width="17"
+        stroke-linecap="round"
+      />
+
+      <!-- Question mark -->
+
+      <path
+        d="
+          M518 126
+          C518 104 538 91 560 91
+          C585 91 601 105 601 126
+          C601 146 589 157 571 169
+          C558 178 554 189 554 201
+        "
+        fill="none"
+        stroke="#FDEB9E"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+
+      <circle
+        cx="554"
+        cy="226"
+        r="6"
+        fill="#FDEB9E"
+      />
+
+
+      <!-- Mangrove landscape -->
+
+      <path
+        d="
+          M0 425
+          C75 390 145 425 215 402
+          C285 378 340 430 420 400
+          C500 370 600 420 720 395
+          L720 520
+          L0 520Z
+        "
+        fill="#077A7D"
+      />
+
+      <!-- Water -->
+
+      <path
+        d="
+          M0 447
+          C100 415 165 460 250 430
+          C340 398 415 456 510 428
+          C590 405 660 445 720 426
+          L720 520
+          L0 520Z
+        "
+        fill="#073F49"
+      />
+
+
+      <!-- Mangrove tree -->
+
+      <g transform="translate(100 280)">
+
+        <path
+          d="M62 150 L62 62"
+          stroke="#064B51"
+          stroke-width="12"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M62 105 C38 88 20 70 6 51"
+          stroke="#064B51"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M62 115 C89 95 107 75 121 53"
+          stroke="#064B51"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+
+        <circle
+          cx="62"
+          cy="48"
+          r="58"
+          fill="#7AE2CF"
+        />
+
+        <circle
+          cx="15"
+          cy="70"
+          r="37"
+          fill="#4BC7B5"
+        />
+
+        <circle
+          cx="111"
+          cy="70"
+          r="37"
+          fill="#4BC7B5"
+        />
+
+      </g>
+
+
+      <!-- Three missing-factor symbols -->
+
+      <g transform="translate(285 360)">
+
+        <!-- soil -->
+
+        <path
+          d="
+            M0 70
+            C30 50 60 50 90 70
+            C60 88 30 88 0 70Z
+          "
+          fill="#FDEB9E"
+        />
+
+        <circle
+          cx="25"
+          cy="67"
+          r="4"
+          fill="#077A7D"
+        />
+
+        <circle
+          cx="48"
+          cy="60"
+          r="4"
+          fill="#077A7D"
+        />
+
+        <circle
+          cx="68"
+          cy="70"
+          r="4"
+          fill="#077A7D"
+        />
+
+
+        <!-- marine waves -->
+
+        <path
+          d="M120 55 C140 38 160 72 180 55"
+          class="line-mint"
+        />
+
+        <path
+          d="M120 76 C140 59 160 93 180 76"
+          class="line-cream"
+        />
+
+
+        <!-- human activity -->
+
+        <circle
+          cx="235"
+          cy="38"
+          r="18"
+          fill="#7AE2CF"
+        />
+
+        <path
+          d="
+            M235 58
+            L235 105
+            M235 70
+            L212 88
+            M235 70
+            L258 88
+            M235 105
+            L217 130
+            M235 105
+            L253 130
+          "
+          class="line-mint"
+        />
+
+      </g>
+
+
+      <!-- Floating warning labels -->
+
+      <rect
+        x="38"
+        y="58"
+        width="285"
+        height="130"
+        rx="25"
+        fill="#077A7D"
+        stroke="#7AE2CF"
+        stroke-width="2"
+      />
+
+      <text
+        x="62"
+        y="90"
+        fill="#7AE2CF"
+        font-size="10"
+        font-weight="950"
+        letter-spacing="1"
+      >
+        WHAT IS MISSING?
+      </text>
+
+      <text
+        x="62"
+        y="129"
+        fill="#FDEB9E"
+        font-size="25"
+        font-weight="950"
+      >
+        SOIL · MARINE ·
+      </text>
+
+      <text
+        x="62"
+        y="160"
+        fill="#FDEB9E"
+        font-size="25"
+        font-weight="950"
+      >
+        HUMAN FACTORS
+      </text>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRO
+     ===================================================== -->
+
+<section class="intro">
+
+  <div class="label">
+    Scope of the limitation
+  </div>
+
+  <h2>
+    Important drivers were outside the study framework
+  </h2>
+
+  <p>
+    Although the study combines satellite vegetation data,
+    climate variables and land-cover information, it does not
+    capture every factor that can influence mangrove condition.
+    Three major gaps concern <strong>soil properties</strong>,
+    <strong>marine conditions</strong> and additional
+    <strong>drought indicators</strong>.
+  </p>
+
+</section>
+
+
+<!-- =====================================================
+     LIMITATION CARDS
+     ===================================================== -->
+
+<section class="limitations">
+
+
+  <!-- SOIL -->
+
+  <article class="limit-card">
+
+    <div class="icon">
+      ◇
+    </div>
+
+    <h3>
+      Soil properties
+    </h3>
+
+    <span class="sub">
+      Environmental gap
+    </span>
+
+    <p>
+      Soil characteristics can influence mangrove growth,
+      nutrient availability, water retention and vegetation
+      response, but they were not incorporated into the analysis.
+    </p>
+
+    <div class="tag">
+      Soil data needed
+    </div>
+
+  </article>
+
+
+  <!-- MARINE -->
+
+  <article class="limit-card">
+
+    <div class="icon">
+      ≋
+    </div>
+
+    <h3>
+      Marine factors
+    </h3>
+
+    <span class="sub">
+      Coastal processes
+    </span>
+
+    <p>
+      Important marine controls such as
+      <strong>salinity, acidity and sea surface temperature</strong>
+      were not included, limiting the ability to explain
+      vegetation responses to changing coastal conditions.
+    </p>
+
+    <div class="tag">
+      Ocean–mangrove link
+    </div>
+
+  </article>
+
+
+  <!-- DROUGHT -->
+
+  <article class="limit-card">
+
+    <div class="icon">
+      %
+    </div>
+
+    <h3>
+      SPEI drought signal
+    </h3>
+
+    <span class="sub">
+      Water-stress indicator
+    </span>
+
+    <p>
+      The <strong>Standardized Precipitation-Evapotranspiration
+      Index (SPEI)</strong> was not used, so drought conditions
+      and combined precipitation–evapotranspiration stress could
+      not be represented directly.
+    </p>
+
+    <div class="tag">
+      Add drought insight
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     THREE-DOMAIN FEATURE
+     ===================================================== -->
+
+<section class="domains">
+
+  <div class="domains-content">
+
+    <div class="domains-label">
+      Future analytical framework
+    </div>
+
+    <h2>
+      A fuller model needs more than climate and NDVI
+    </h2>
+
+    <p>
+      Better prediction accuracy can come from integrating
+      terrestrial, marine and human-activity information with
+      the existing satellite and climate datasets.
+    </p>
+
+    <div class="domain-flow">
+
+      <div class="domain-pill">
+        Soil
+      </div>
+
+      <div class="domain-arrow">
+        +
+      </div>
+
+      <div class="domain-pill">
+        Marine
+      </div>
+
+      <div class="domain-arrow">
+        +
+      </div>
+
+      <div class="domain-pill">
+        Human activity
+      </div>
+
+      <div class="domain-arrow">
+        →
+      </div>
+
+      <div class="domain-pill highlight">
+        Better prediction
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Vector graphic -->
+
+  <svg
+    class="domain-art"
+    viewBox="0 0 390 260"
+    aria-hidden="true"
+  >
+
+    <!-- central prediction target -->
+
+    <circle
+      cx="305"
+      cy="130"
+      r="70"
+      fill="none"
+      stroke="#7AE2CF"
+      stroke-width="4"
+      opacity=".35"
+    />
+
+    <circle
+      cx="305"
+      cy="130"
+      r="48"
+      fill="none"
+      stroke="#FDEB9E"
+      stroke-width="5"
+      opacity=".65"
+    />
+
+    <circle
+      cx="305"
+      cy="130"
+      r="18"
+      fill="#7AE2CF"
+    />
+
+    <!-- soil -->
+
+    <path
+      d="
+        M30 78
+        C55 58 85 58 110 78
+        C85 96 55 96 30 78Z
+      "
+      fill="#FDEB9E"
+    />
+
+    <circle cx="55" cy="75" r="4" fill="#077A7D"/>
+    <circle cx="76" cy="69" r="4" fill="#077A7D"/>
+    <circle cx="94" cy="79" r="4" fill="#077A7D"/>
+
+
+    <!-- sea -->
+
+    <path
+      d="M28 130 C55 108 82 151 110 130"
+      fill="none"
+      stroke="#7AE2CF"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M28 153 C55 131 82 174 110 153"
+      fill="none"
+      stroke="#FDEB9E"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+
+    <!-- human -->
+
+    <circle
+      cx="76"
+      cy="210"
+      r="14"
+      fill="#7AE2CF"
+    />
+
+    <path
+      d="
+        M76 226
+        L76 250
+        M76 231
+        L58 242
+        M76 231
+        L94 242
+      "
+      stroke="#7AE2CF"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+
+
+    <!-- connecting arrows -->
+
+    <path
+      d="M118 80 C175 78 215 95 255 112"
+      fill="none"
+      stroke="#FDEB9E"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M118 145 C175 140 215 135 255 130"
+      fill="none"
+      stroke="#7AE2CF"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M118 220 C175 200 215 165 255 145"
+      fill="none"
+      stroke="#7AE2CF"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+  </svg>
+
+</section>
+
+
+<!-- =====================================================
+     FUTURE RESEARCH
+     ===================================================== -->
+
+<section class="future">
+
+  <div class="future-top">
+
+    <div class="future-mark">
+      +
+    </div>
+
+    <div>
+
+      <h2>
+        Future research should integrate missing dimensions
+        <span>Toward stronger prediction accuracy</span>
+      </h2>
+
+    </div>
+
+  </div>
+
+  <p>
+    Future studies can strengthen prediction accuracy by
+    combining the current NDVI–climate framework with
+    <strong>detailed soil measurements, marine environmental
+    variables, drought indicators such as SPEI, and richer
+    human-activity datasets</strong>.
+  </p>
+
+</section>
+
+
+<!-- =====================================================
+     RESEARCH ROADMAP
+     ===================================================== -->
+
+<section class="roadmap">
+
+  <div class="roadmap-label">
+    Future research roadmap
+  </div>
+
+  <h2>
+    Three directions can close the evidence gap
+  </h2>
+
+
+  <div class="roadmap-grid">
+
+
+    <article class="roadmap-card">
+
+      <div class="number">
+        01
+      </div>
+
+      <h3>
+        Add soil observations
+      </h3>
+
+      <p>
+        Include soil characteristics to explain local
+        differences in mangrove growth and water availability.
+      </p>
+
+    </article>
+
+
+    <article class="roadmap-card">
+
+      <div class="number">
+        02
+      </div>
+
+      <h3>
+        Couple land and ocean data
+      </h3>
+
+      <p>
+        Incorporate salinity, acidity and sea surface
+        temperature to better represent coastal stress.
+      </p>
+
+    </article>
+
+
+    <article class="roadmap-card">
+
+      <div class="number">
+        03
+      </div>
+
+      <h3>
+        Improve drought & human signals
+      </h3>
+
+      <p>
+        Add SPEI and finer human-activity data to capture
+        water stress and anthropogenic pressure more precisely.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL TAKEAWAY
+     ===================================================== -->
+
+<section class="final">
+
+  <div class="final-content">
+
+    <div class="final-label">
+      Key takeaway
+    </div>
+
+    <h2>
+      Better prediction requires a more complete picture
+      of the Sundarbans ecosystem.
+    </h2>
+
+    <p>
+      Climate and NDVI provide a valuable foundation, but
+      future models should connect soil, ocean processes,
+      drought and human activity to explain vegetation
+      dynamics with greater accuracy.
+    </p>
+
+  </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "29.html";
+const NEXT_PAGE = "31.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

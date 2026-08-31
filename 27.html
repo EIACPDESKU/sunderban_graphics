@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block 27 — LST vs Air Temperature Effects</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F4FBF9;
+  --muted:#60767C;
+  --line:rgba(6,32,43,.12);
+  --warm:#E8B85C;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:clamp(14px,4vw,48px)
+          clamp(14px,4vw,48px)
+          145px;
+}
+
+.content{
+  width:min(1120px,100%);
+  margin:auto;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:570px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,62px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+  width:min(54%,590px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.5rem;
+}
+
+h1{
+  max-width:610px;
+
+  font-size:clamp(2.3rem,5.4vw,4.15rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+
+.hero-subtitle{
+  max-width:530px;
+  margin-top:23px;
+
+  color:#D9EEEE;
+
+  font-size:clamp(.94rem,1.8vw,1.08rem);
+}
+
+
+/* =========================================================
+   HERO GRAPHICS
+   ========================================================= */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-2%;
+  bottom:0;
+
+  width:min(65%,750px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+.water{
+  fill:#073F49;
+}
+
+.land{
+  fill:var(--teal);
+}
+
+.land-dark{
+  fill:#055F63;
+}
+
+.mint{
+  fill:var(--mint);
+}
+
+.cream{
+  fill:var(--cream);
+}
+
+.trunk{
+  fill:#064B51;
+}
+
+.rain{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:5;
+  stroke-linecap:round;
+}
+
+.sun-ray{
+  stroke:var(--cream);
+  stroke-width:5;
+  stroke-linecap:round;
+}
+
+.cool-arrow{
+  fill:none;
+  stroke:var(--mint);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.warm-arrow{
+  fill:none;
+  stroke:var(--cream);
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.panel{
+  fill:rgba(7,122,125,.94);
+  stroke:var(--mint);
+  stroke-width:2;
+}
+
+.panel-title{
+  fill:#EFFFFC;
+  font-family:Inter,Arial,sans-serif;
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:1px;
+}
+
+.panel-main{
+  fill:var(--cream);
+  font-family:Inter,Arial,sans-serif;
+  font-size:27px;
+  font-weight:950;
+}
+
+.heat{
+  fill:var(--cream);
+  opacity:.95;
+}
+
+.cool{
+  fill:var(--mint);
+  opacity:.95;
+}
+
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.card{
+  margin-top:24px;
+  padding:clamp(22px,4vw,38px);
+
+  border:2px solid var(--line);
+  border-radius:27px;
+
+  background:var(--white);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+
+  border-radius:50%;
+  background:var(--mint);
+}
+
+.card h2{
+  margin-top:10px;
+
+  font-size:clamp(1.45rem,3vw,2.05rem);
+  line-height:1.2;
+}
+
+.intro{
+  max-width:900px;
+  margin-top:9px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* =========================================================
+   COMPARISON CARDS
+   ========================================================= */
+
+.compare-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+
+  margin-top:30px;
+}
+
+.compare{
+  position:relative;
+  overflow:hidden;
+
+  min-height:315px;
+
+  padding:28px;
+
+  border-radius:25px;
+  border:1px solid var(--line);
+
+  background:var(--soft);
+}
+
+.compare.surface{
+  border-top:6px solid var(--mint);
+}
+
+.compare.air{
+  border-top:6px solid var(--cream);
+}
+
+.compare-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.icon{
+  width:56px;
+  height:56px;
+  flex:0 0 56px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:17px;
+
+  background:var(--mint);
+
+  color:var(--navy);
+
+  font-size:1.35rem;
+  font-weight:950;
+}
+
+.air .icon{
+  background:var(--cream);
+}
+
+.compare h3{
+  font-size:1.15rem;
+  line-height:1.15;
+}
+
+.compare h3 span{
+  display:block;
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:.69rem;
+  font-weight:750;
+}
+
+.compare p{
+  margin-top:18px;
+
+  color:var(--muted);
+
+  font-size:.84rem;
+}
+
+.relation{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-top:19px;
+  padding:8px 12px;
+
+  border-radius:100px;
+
+  background:var(--white);
+
+  color:var(--teal);
+
+  font-size:.71rem;
+  font-weight:950;
+}
+
+.relation.negative::before{
+  content:"↓";
+}
+
+.relation.positive::before{
+  content:"↑";
+}
+
+.mini-graphic{
+  position:absolute;
+
+  right:22px;
+  bottom:20px;
+
+  width:115px;
+  height:75px;
+
+  opacity:.9;
+}
+
+
+/* =========================================================
+   OPPOSITE EFFECT SECTION
+   ========================================================= */
+
+.opposite{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(25px,4vw,38px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.opposite-title{
+  color:var(--mint);
+
+  font-size:.74rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.opposite h2{
+  max-width:800px;
+  margin-top:8px;
+
+  color:var(--cream);
+
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.2;
+}
+
+.opposite-sub{
+  max-width:820px;
+  margin-top:10px;
+
+  color:#D9EEEE;
+
+  font-size:.91rem;
+}
+
+.effect-flow{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    72px
+    minmax(0,1fr);
+
+  gap:16px;
+  align-items:center;
+
+  margin-top:28px;
+}
+
+.effect-box{
+  position:relative;
+
+  min-height:190px;
+
+  padding:24px;
+
+  border-radius:22px;
+
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(122,226,207,.28);
+}
+
+.effect-box.air-box{
+  border-color:rgba(253,235,158,.35);
+}
+
+.effect-label{
+  display:inline-flex;
+
+  padding:6px 10px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.66rem;
+  font-weight:950;
+  text-transform:uppercase;
+}
+
+.air-box .effect-label{
+  background:var(--cream);
+}
+
+.effect-box h3{
+  margin-top:12px;
+
+  font-size:1.2rem;
+}
+
+.effect-box p{
+  margin-top:7px;
+
+  color:#C8E2E2;
+
+  font-size:.79rem;
+}
+
+.big-effect{
+  position:absolute;
+
+  right:22px;
+  bottom:12px;
+
+  font-size:4.3rem;
+  line-height:1;
+
+  font-weight:950;
+
+  color:var(--mint);
+}
+
+.air-box .big-effect{
+  color:var(--cream);
+}
+
+.effect-arrow{
+  text-align:center;
+
+  font-size:2.8rem;
+  font-weight:950;
+
+  color:var(--mint);
+}
+
+
+/* =========================================================
+   KEY DISTINCTION
+   ========================================================= */
+
+.distinction{
+  margin-top:24px;
+
+  padding:27px;
+
+  border-radius:24px;
+
+  background:var(--soft);
+
+  border:1px solid var(--line);
+}
+
+.distinction-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.distinction-head::before{
+  content:"↔";
+
+  width:38px;
+  height:38px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:12px;
+
+  background:var(--teal);
+  color:var(--cream);
+
+  font-weight:950;
+}
+
+.distinction h3{
+  font-size:1.15rem;
+}
+
+.distinction-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+
+  margin-top:20px;
+}
+
+.distinction-item{
+  padding:19px;
+
+  border-radius:18px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+}
+
+.distinction-item strong{
+  display:block;
+
+  color:var(--teal);
+
+  font-size:.83rem;
+}
+
+.distinction-item p{
+  margin-top:5px;
+
+  color:var(--muted);
+
+  font-size:.77rem;
+}
+
+
+/* =========================================================
+   TAKEAWAY
+   ========================================================= */
+
+.takeaway{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:28px;
+
+  border-radius:25px;
+
+  background:var(--teal);
+  color:var(--white);
+}
+
+.takeaway::after{
+  content:"🌿";
+
+  position:absolute;
+
+  right:3%;
+  bottom:-40px;
+
+  font-size:9rem;
+
+  opacity:.10;
+}
+
+.takeaway-content{
+  position:relative;
+  z-index:5;
+
+  max-width:850px;
+}
+
+.takeaway-title{
+  color:var(--cream);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.takeaway p{
+  margin-top:9px;
+
+  color:#EFFFFC;
+
+  font-size:clamp(.92rem,1.8vw,1.02rem);
+}
+
+.highlight{
+  color:var(--cream);
+  font-weight:950;
+}
+
+
+/* =========================================================
+   REFERENCES
+   ========================================================= */
+
+.refs{
+  margin-top:22px;
+
+  padding:20px 23px;
+
+  border-left:5px solid var(--mint);
+  border-radius:0 17px 17px 0;
+
+  background:#FFFDF2;
+}
+
+.refs-title{
+  color:var(--teal);
+
+  font-size:.7rem;
+  font-weight:950;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.refs p{
+  margin-top:7px;
+
+  color:var(--muted);
+
+  font-size:.73rem;
+}
+
+
+/* =========================================================
+   FLOATING NAVIGATION
+   ========================================================= */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:950px){
+
+  .hero{
+    min-height:650px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:58%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.84) 100%
+      );
+
+    pointer-events:none;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .page{
+    padding:13px 13px 135px;
+  }
+
+  .hero{
+    min-height:690px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:55%;
+    right:-34%;
+  }
+
+  .card{
+    margin-top:15px;
+
+    padding:21px;
+
+    border-radius:21px;
+  }
+
+  .compare-grid,
+  .distinction-grid{
+    grid-template-columns:1fr;
+  }
+
+  .effect-flow{
+    grid-template-columns:1fr;
+  }
+
+  .effect-arrow{
+    transform:rotate(90deg);
+
+    height:35px;
+  }
+
+  .effect-box{
+    min-height:175px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:710px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+
+  .compare,
+  .opposite,
+  .distinction,
+  .takeaway{
+    padding:21px;
+  }
+
+  .mini-graphic{
+    right:15px;
+    bottom:15px;
+    transform:scale(.8);
+    transform-origin:bottom right;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 27 · Discussion
+    </div>
+
+    <h1>
+      LST vs<br>
+      Air Temperature
+    </h1>
+
+    <p class="hero-subtitle">
+      Two temperature measures show opposite relationships
+      with mangrove greenness: surface temperature tends to
+      fall as vegetation becomes denser, while air temperature
+      can support vegetation growth.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       VECTOR TYPOGRAPHY / ILLUSTRATION
+       =================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Sun -->
+
+      <circle
+        class="cream"
+        cx="595"
+        cy="92"
+        r="31"
+      />
+
+      <g class="sun-ray">
+
+        <line x1="595" y1="45" x2="595" y2="28"/>
+        <line x1="595" y1="139" x2="595" y2="156"/>
+        <line x1="548" y1="92" x2="531" y2="92"/>
+        <line x1="642" y1="92" x2="659" y2="92"/>
+
+        <line x1="562" y1="59" x2="550" y2="47"/>
+        <line x1="628" y1="125" x2="640" y2="137"/>
+
+      </g>
+
+
+      <!-- Main mangrove island -->
+
+      <path
+        class="land"
+        d="
+          M120 430
+          C170 385 220 370 280 375
+          C340 380 382 340 435 354
+          C500 370 532 412 600 420
+          L630 520
+          L90 520Z
+        "
+      />
+
+      <!-- Water -->
+
+      <path
+        class="water"
+        d="
+          M0 455
+          C90 425 140 470 225 445
+          C315 418 365 470 455 442
+          C545 414 620 460 720 432
+          L720 520
+          L0 520Z
+        "
+      />
+
+      <!-- Mangrove tree -->
+
+      <g transform="translate(250 315)">
+
+        <rect
+          class="trunk"
+          x="42"
+          y="82"
+          width="11"
+          height="100"
+          rx="5"
+        />
+
+        <circle
+          class="mint"
+          cx="48"
+          cy="62"
+          r="47"
+        />
+
+        <circle
+          class="mint"
+          cx="10"
+          cy="83"
+          r="28"
+        />
+
+        <circle
+          class="mint"
+          cx="87"
+          cy="82"
+          r="29"
+        />
+
+      </g>
+
+
+      <!-- Secondary trees -->
+
+      <g transform="translate(365 348) scale(.72)">
+
+        <rect
+          class="trunk"
+          x="42"
+          y="82"
+          width="11"
+          height="100"
+          rx="5"
+        />
+
+        <circle
+          class="mint"
+          cx="48"
+          cy="62"
+          r="47"
+        />
+
+        <circle
+          class="mint"
+          cx="10"
+          cy="83"
+          r="28"
+        />
+
+        <circle
+          class="mint"
+          cx="87"
+          cy="82"
+          r="29"
+        />
+
+      </g>
+
+
+      <!-- COOLING arrows from vegetation to surface -->
+
+      <path
+        class="cool-arrow"
+        d="M312 315 C335 275 352 245 365 212"
+      />
+
+      <path
+        class="cool-arrow"
+        d="M352 222 L366 208 L374 226"
+      />
+
+
+      <!-- WARMING / photosynthesis arrow -->
+
+      <path
+        class="warm-arrow"
+        d="M505 170 C470 205 445 235 430 275"
+      />
+
+      <path
+        class="warm-arrow"
+        d="M427 256 L430 278 L447 266"
+      />
+
+
+      <!-- Temperature labels -->
+
+      <rect
+        class="panel"
+        x="38"
+        y="48"
+        width="280"
+        height="160"
+        rx="24"
+      />
+
+      <text
+        class="panel-title"
+        x="62"
+        y="82"
+      >
+        TWO TEMPERATURE
+      </text>
+
+      <text
+        class="panel-title"
+        x="62"
+        y="101"
+      >
+        SIGNALS
+      </text>
+
+      <text
+        class="panel-main"
+        x="62"
+        y="145"
+      >
+        LST ↓
+      </text>
+
+      <text
+        class="panel-main"
+        x="165"
+        y="145"
+      >
+        AIR ↑
+      </text>
+
+      <text
+        class="panel-title"
+        x="62"
+        y="179"
+      >
+        OPPOSITE EFFECTS
+      </text>
+
+
+      <!-- Decorative heat dots -->
+
+      <circle class="heat" cx="548" cy="190" r="8"/>
+      <circle class="heat" cx="580" cy="210" r="6"/>
+      <circle class="heat" cx="615" cy="180" r="7"/>
+
+      <!-- Cooling dots -->
+
+      <circle class="cool" cx="220" cy="245" r="7"/>
+      <circle class="cool" cx="190" cy="270" r="5"/>
+      <circle class="cool" cx="240" cy="280" r="6"/>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRO
+     ===================================================== -->
+
+<section class="card">
+
+  <div class="label">
+    Discussion
+  </div>
+
+  <h2>
+    Temperature matters — but surface and air temperature
+    tell different ecological stories
+  </h2>
+
+  <p class="intro">
+    The study finds an important distinction between
+    <strong>Land Surface Temperature (LST)</strong> and
+    <strong>air temperature</strong>. Their relationships
+    with mangrove greenness point in opposite directions,
+    reflecting the difference between a vegetation-cooled
+    surface and the broader atmospheric environment.
+  </p>
+
+
+  <!-- ===================================================
+       COMPARISON
+       =================================================== -->
+
+  <div class="compare-grid">
+
+
+    <!-- LST -->
+
+    <article class="compare surface">
+
+      <div class="compare-head">
+
+        <div class="icon">
+          ↓°
+        </div>
+
+        <h3>
+          Land Surface Temperature
+          <span>LST · surface-level signal</span>
+        </h3>
+
+      </div>
+
+      <p>
+        LST shows a <strong>negative relationship</strong>
+        with greenness. Areas with denser vegetation tend to
+        have cooler land surfaces, consistent with findings
+        reported by Thakur et al. (2021) and Alexander (2020).
+      </p>
+
+      <span class="relation negative">
+        More greenness → lower LST
+      </span>
+
+
+      <!-- Simple cooling graphic -->
+
+      <svg
+        class="mini-graphic"
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+      >
+
+        <path
+          d="M15 65 C35 50 50 53 65 40 C80 27 96 30 110 17"
+          fill="none"
+          stroke="#077A7D"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M92 17 L110 17 L103 34"
+          fill="none"
+          stroke="#077A7D"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </svg>
+
+    </article>
+
+
+    <!-- AIR TEMPERATURE -->
+
+    <article class="compare air">
+
+      <div class="compare-head">
+
+        <div class="icon">
+          ↑°
+        </div>
+
+        <h3>
+          Air Temperature
+          <span>Atmospheric / regional signal</span>
+        </h3>
+
+      </div>
+
+      <p>
+        Air temperature shows a <strong>positive
+        relationship</strong> with greenness. Warmer
+        atmospheric conditions may support photosynthesis
+        through enhanced transpiration, as suggested by
+        Uddin et al. (2023).
+      </p>
+
+      <span class="relation positive">
+        Favorable warmth → growth support
+      </span>
+
+
+      <!-- Simple warming graphic -->
+
+      <svg
+        class="mini-graphic"
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+      >
+
+        <path
+          d="M15 65 C35 54 50 55 65 43 C80 31 96 30 110 15"
+          fill="none"
+          stroke="#E8B85C"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M92 15 L110 15 L103 32"
+          fill="none"
+          stroke="#E8B85C"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </svg>
+
+    </article>
+
+  </div>
+
+
+  <!-- ===================================================
+       OPPOSITE EFFECT
+       =================================================== -->
+
+  <section class="opposite">
+
+    <div class="opposite-title">
+      Key ecological contrast
+    </div>
+
+    <h2>
+      The same word — “temperature” — can represent
+      two very different processes
+    </h2>
+
+    <p class="opposite-sub">
+      LST primarily describes the thermal condition of the
+      surface, while air temperature describes the atmospheric
+      environment experienced by vegetation.
+    </p>
+
+
+    <div class="effect-flow">
+
+
+      <article class="effect-box">
+
+        <span class="effect-label">
+          Surface response
+        </span>
+
+        <h3>
+          Dense vegetation cools the surface
+        </h3>
+
+        <p>
+          Vegetation can reduce surface heating through
+          shading and evapotranspiration, producing a
+          lower LST signal.
+        </p>
+
+        <div class="big-effect">
+          ↓°
+        </div>
+
+      </article>
+
+
+      <div class="effect-arrow">
+        ≠
+      </div>
+
+
+      <article class="effect-box air-box">
+
+        <span class="effect-label">
+          Atmospheric influence
+        </span>
+
+        <h3>
+          Favorable air temperature can support growth
+        </h3>
+
+        <p>
+          Suitable atmospheric warmth can contribute to
+          photosynthetic activity and vegetation productivity.
+        </p>
+
+        <div class="big-effect">
+          ↑°
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       DISTINCTION
+       =================================================== -->
+
+  <section class="distinction">
+
+    <div class="distinction-head">
+
+      <h3>
+        Why do the relationships point in opposite directions?
+      </h3>
+
+    </div>
+
+
+    <div class="distinction-grid">
+
+      <div class="distinction-item">
+
+        <strong>
+          LST is partly an outcome of vegetation
+        </strong>
+
+        <p>
+          Denser vegetation can cool the land surface,
+          so high NDVI and low LST can occur together.
+        </p>
+
+      </div>
+
+
+      <div class="distinction-item">
+
+        <strong>
+          Air temperature can act as an environmental input
+        </strong>
+
+        <p>
+          Within a suitable range, atmospheric warmth may
+          promote physiological activity and photosynthesis.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       TAKEAWAY
+       =================================================== -->
+
+  <section class="takeaway">
+
+    <div class="takeaway-content">
+
+      <div class="takeaway-title">
+        Study takeaway
+      </div>
+
+      <p>
+        <span class="highlight">LST and air temperature should
+        not be interpreted interchangeably.</span>
+        In the Sundarbans, LST's negative relationship with
+        NDVI is consistent with the cooling influence of dense
+        vegetation, whereas the positive air-temperature
+        relationship suggests that suitable atmospheric
+        conditions may enhance vegetation growth.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       REFERENCES
+       =================================================== -->
+
+  <section class="refs">
+
+    <div class="refs-title">
+      Studies referenced in the discussion
+    </div>
+
+    <p>
+      Thakur et al. (2021) · Alexander (2020) ·
+      Uddin et al. (2023)
+    </p>
+
+  </section>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Update these filenames if your project uses
+  a different naming convention.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "26.html";
+const NEXT_PAGE = "28.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>

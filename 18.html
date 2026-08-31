@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block 18 — NDVI Seasonal Growth Rates</title>
+
+<style>
+:root{
+  --cream:#FDEB9E;
+  --mint:#7AE2CF;
+  --teal:#077A7D;
+  --navy:#06202B;
+  --white:#FFFFFF;
+  --soft:#F4FBF9;
+  --muted:#60767C;
+  --line:rgba(6,32,43,.12);
+  --green-soft:#E3F7F2;
+  --yellow-soft:#FFF7D4;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  line-height:1.6;
+}
+
+.page{
+  width:100%;
+  padding:
+    clamp(14px,4vw,48px)
+    clamp(14px,4vw,48px)
+    155px;
+}
+
+.content{
+  width:min(1160px,100%);
+  margin:auto;
+}
+
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  min-height:570px;
+
+  display:flex;
+  align-items:center;
+
+  padding:clamp(28px,5vw,62px);
+
+  border-radius:32px;
+
+  background:var(--navy);
+  color:var(--white);
+}
+
+.hero-content{
+  position:relative;
+  z-index:10;
+
+  width:min(52%,590px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  margin-bottom:18px;
+  padding:7px 14px;
+
+  border-radius:100px;
+
+  background:var(--mint);
+  color:var(--navy);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"●";
+  font-size:.5rem;
+}
+
+h1{
+  max-width:610px;
+
+  font-size:clamp(2.5rem,6vw,4.65rem);
+  line-height:.94;
+  letter-spacing:-.07em;
+}
+
+.hero-subtitle{
+  max-width:520px;
+
+  margin-top:23px;
+
+  color:#D9EEEE;
+
+  font-size:clamp(.94rem,1.8vw,1.08rem);
+}
+
+
+/* =====================================================
+   HERO VECTOR GRAPHIC
+   ===================================================== */
+
+.hero-art{
+  position:absolute;
+  z-index:3;
+
+  right:-1%;
+  bottom:0;
+
+  width:min(61%,720px);
+  height:100%;
+
+  pointer-events:none;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+
+/* =====================================================
+   INTRO
+   ===================================================== */
+
+.intro{
+  margin-top:24px;
+
+  padding:clamp(24px,4vw,40px);
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:2px solid var(--line);
+
+  box-shadow:0 12px 35px rgba(6,32,43,.08);
+}
+
+.label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  color:var(--teal);
+
+  font-size:.73rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.label::before{
+  content:"";
+
+  width:9px;
+  height:9px;
+
+  border-radius:50%;
+
+  background:var(--mint);
+}
+
+.intro h2{
+  margin-top:10px;
+
+  font-size:clamp(1.55rem,3.2vw,2.25rem);
+  line-height:1.15;
+}
+
+.intro p{
+  max-width:900px;
+
+  margin-top:11px;
+
+  color:var(--muted);
+
+  font-size:clamp(.93rem,1.7vw,1.04rem);
+}
+
+
+/* =====================================================
+   GROWTH RATE CARDS
+   ===================================================== */
+
+.rate-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:18px;
+
+  margin-top:24px;
+}
+
+.rate-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:250px;
+
+  padding:30px;
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+
+  box-shadow:0 10px 30px rgba(6,32,43,.07);
+}
+
+.rate-card.wet{
+  background:var(--green-soft);
+}
+
+.rate-card.dry{
+  background:var(--yellow-soft);
+}
+
+.rate-card::after{
+  content:"";
+
+  position:absolute;
+
+  width:180px;
+  height:180px;
+
+  right:-90px;
+  bottom:-90px;
+
+  border:24px solid rgba(7,122,125,.10);
+
+  border-radius:50%;
+}
+
+.rate-top{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.rate-icon{
+  width:52px;
+  height:52px;
+  flex:0 0 52px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:16px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  font-size:1.35rem;
+  font-weight:950;
+}
+
+.dry .rate-icon{
+  background:var(--navy);
+}
+
+.rate-card h3{
+  font-size:1.05rem;
+}
+
+.rate-value{
+  position:relative;
+  z-index:2;
+
+  margin-top:23px;
+
+  color:var(--teal);
+
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:950;
+  line-height:1;
+  letter-spacing:-.06em;
+}
+
+.dry .rate-value{
+  color:var(--navy);
+}
+
+.rate-unit{
+  position:relative;
+  z-index:2;
+
+  margin-top:5px;
+
+  color:var(--muted);
+
+  font-size:.78rem;
+  font-weight:750;
+}
+
+.rate-note{
+  position:relative;
+  z-index:2;
+
+  margin-top:17px;
+
+  max-width:430px;
+
+  color:#506A70;
+
+  font-size:.79rem;
+}
+
+
+/* =====================================================
+   SEASON COMPARISON
+   ===================================================== */
+
+.comparison{
+  margin-top:24px;
+
+  padding:clamp(24px,4vw,36px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+
+  color:var(--white);
+}
+
+.comparison-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+
+  margin-bottom:25px;
+}
+
+.comparison-heading h2{
+  color:var(--cream);
+
+  font-size:clamp(1.45rem,3vw,2.05rem);
+  line-height:1.1;
+}
+
+.comparison-heading p{
+  max-width:400px;
+
+  color:#B9D8D6;
+
+  font-size:.76rem;
+  text-align:right;
+}
+
+.bar-area{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:25px;
+}
+
+.bar-group{
+  padding:22px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,.055);
+
+  border:1px solid rgba(255,255,255,.09);
+}
+
+.bar-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:15px;
+
+  font-size:.84rem;
+  font-weight:850;
+}
+
+.bar-title span:last-child{
+  color:var(--mint);
+}
+
+.bar-track{
+  width:100%;
+  height:18px;
+
+  overflow:hidden;
+
+  border-radius:100px;
+
+  background:rgba(255,255,255,.11);
+}
+
+.bar-fill{
+  height:100%;
+
+  border-radius:100px;
+
+  background:var(--mint);
+}
+
+.bar-fill.wet{
+  width:100%;
+}
+
+.bar-fill.dry{
+  width:61.54%;
+  background:var(--cream);
+}
+
+.bar-caption{
+  margin-top:12px;
+
+  color:#B9D8D6;
+
+  font-size:.72rem;
+}
+
+
+/* =====================================================
+   REGIONAL PATTERN
+   ===================================================== */
+
+.regions{
+  display:grid;
+
+  grid-template-columns:
+    1.1fr .9fr;
+
+  gap:18px;
+
+  margin-top:24px;
+}
+
+.region-card{
+  position:relative;
+  overflow:hidden;
+
+  padding:30px;
+
+  border-radius:27px;
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+
+  box-shadow:0 10px 30px rgba(6,32,43,.06);
+}
+
+.region-card.highlight{
+  background:var(--teal);
+  color:var(--white);
+}
+
+.region-card h2{
+  font-size:clamp(1.4rem,3vw,2rem);
+  line-height:1.1;
+}
+
+.region-card p{
+  margin-top:10px;
+
+  color:var(--muted);
+
+  font-size:.81rem;
+}
+
+.region-card.highlight p{
+  color:#D9EEEE;
+}
+
+.region-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+
+  margin-top:19px;
+}
+
+.region-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+
+  padding:8px 12px;
+
+  border-radius:100px;
+
+  background:var(--green-soft);
+
+  color:var(--teal);
+
+  font-size:.72rem;
+  font-weight:850;
+}
+
+.highlight .region-pill{
+  background:rgba(253,235,158,.18);
+  color:var(--cream);
+}
+
+.region-pill::before{
+  content:"";
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:currentColor;
+}
+
+
+/* =====================================================
+   MAIN INSIGHT
+   ===================================================== */
+
+.insight{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(28px,4vw,42px);
+
+  border-radius:27px;
+
+  background:var(--cream);
+
+  border:2px solid rgba(7,122,125,.12);
+}
+
+.insight-content{
+  position:relative;
+  z-index:5;
+
+  max-width:760px;
+}
+
+.insight-label{
+  color:var(--teal);
+
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.insight h2{
+  margin-top:9px;
+
+  font-size:clamp(1.6rem,3.7vw,2.55rem);
+  line-height:1.08;
+}
+
+.insight p{
+  margin-top:12px;
+
+  color:#506A70;
+
+  font-size:.84rem;
+}
+
+.insight strong{
+  color:var(--teal);
+}
+
+.insight-graphic{
+  position:absolute;
+
+  right:4%;
+  top:50%;
+
+  width:260px;
+  height:190px;
+
+  transform:translateY(-50%);
+
+  opacity:.8;
+}
+
+
+/* =====================================================
+   FINAL TAKEAWAY
+   ===================================================== */
+
+.final{
+  position:relative;
+  overflow:hidden;
+
+  margin-top:24px;
+
+  padding:clamp(28px,5vw,45px);
+
+  border-radius:27px;
+
+  background:var(--navy);
+
+  color:var(--white);
+
+  text-align:center;
+}
+
+.final::before,
+.final::after{
+  content:"";
+
+  position:absolute;
+
+  width:160px;
+  height:160px;
+
+  border:20px solid rgba(122,226,207,.12);
+
+  border-radius:50%;
+}
+
+.final::before{
+  left:-90px;
+  top:-85px;
+}
+
+.final::after{
+  right:-90px;
+  bottom:-85px;
+}
+
+.final-content{
+  position:relative;
+  z-index:2;
+}
+
+.final-label{
+  color:var(--mint);
+
+  font-size:.7rem;
+  font-weight:950;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.final h2{
+  max-width:850px;
+
+  margin:9px auto 0;
+
+  color:var(--cream);
+
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  line-height:1.12;
+}
+
+.final p{
+  max-width:800px;
+
+  margin:12px auto 0;
+
+  color:#D9EEEE;
+
+  font-size:.83rem;
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION
+   ===================================================== */
+
+.floating-nav{
+  position:fixed;
+  z-index:100;
+
+  left:50%;
+  bottom:20px;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  max-width:calc(100vw - 24px);
+
+  padding:9px;
+
+  border-radius:100px;
+
+  background:rgba(6,32,43,.97);
+
+  box-shadow:0 14px 40px rgba(6,32,43,.30);
+}
+
+.nav-button{
+  min-width:90px;
+  min-height:46px;
+
+  padding:9px 16px;
+
+  border:none;
+  border-radius:100px;
+
+  background:var(--teal);
+
+  color:var(--white);
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+
+  font:inherit;
+  font-size:.86rem;
+  font-weight:850;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.nav-button:hover{
+  transform:translateY(-2px);
+
+  background:var(--mint);
+  color:var(--navy);
+}
+
+.nav-button.home{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.nav-icon{
+  font-size:1.15rem;
+  line-height:1;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:900px){
+
+  .hero{
+    min-height:650px;
+    align-items:flex-start;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-art{
+    width:100%;
+    height:58%;
+    right:-3%;
+  }
+
+  .hero::after{
+    content:"";
+
+    position:absolute;
+    z-index:4;
+    inset:0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6,32,43,0) 0%,
+        rgba(6,32,43,.9) 100%
+      );
+
+    pointer-events:none;
+  }
+
+  .regions{
+    grid-template-columns:1fr;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .rate-grid,
+  .bar-area{
+    grid-template-columns:1fr;
+  }
+
+  .comparison-heading{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .comparison-heading p{
+    text-align:left;
+  }
+
+  .insight-graphic{
+    opacity:.2;
+  }
+}
+
+
+@media(max-width:650px){
+
+  .hero{
+    min-height:700px;
+
+    padding:25px 21px;
+
+    border-radius:24px;
+  }
+
+  .hero-art{
+    width:145%;
+    height:55%;
+    right:-34%;
+  }
+
+  .intro,
+  .rate-card,
+  .comparison,
+  .region-card,
+  .insight,
+  .final{
+    border-radius:22px;
+  }
+
+  .floating-nav{
+    bottom:12px;
+
+    padding:7px;
+    gap:6px;
+  }
+
+  .nav-button{
+    min-width:0;
+    min-height:44px;
+
+    padding:9px 14px;
+
+    font-size:.78rem;
+  }
+
+  .nav-button .label{
+    display:none;
+  }
+
+  .nav-icon{
+    font-size:1.2rem;
+  }
+}
+
+
+@media(max-width:440px){
+
+  .hero{
+    min-height:720px;
+  }
+
+  .hero-art{
+    width:158%;
+    right:-44%;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  .nav-button{
+    transition:none;
+  }
+}
+</style>
+</head>
+
+
+<body>
+
+<main class="page">
+
+<div class="content">
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Block 18 · Seasonal Analysis
+    </div>
+
+    <h1>
+      NDVI Seasonal<br>
+      Growth Rates
+    </h1>
+
+    <p class="hero-subtitle">
+      Vegetation greenness increased in both seasons from
+      2000–2020, with a noticeably stronger trend during
+      the wet season.
+    </p>
+
+  </div>
+
+
+  <!-- ===================================================
+       RELATABLE VECTOR GRAPHIC
+       =================================================== -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg
+      viewBox="0 0 720 520"
+      preserveAspectRatio="xMidYMax meet"
+    >
+
+      <!-- Background rising trend -->
+
+      <path
+        d="M300 390
+           C350 370 370 320 415 335
+           C455 347 460 280 505 292
+           C548 304 565 220 610 230"
+        fill="none"
+        stroke="#7AE2CF"
+        stroke-width="8"
+        stroke-linecap="round"
+        opacity=".28"
+      />
+
+
+      <!-- Main chart panel -->
+
+      <g transform="translate(275 62)">
+
+        <rect
+          x="0"
+          y="0"
+          width="310"
+          height="265"
+          rx="24"
+          fill="#FFFFFF"
+        />
+
+        <!-- Header -->
+
+        <rect
+          x="25"
+          y="25"
+          width="105"
+          height="10"
+          rx="5"
+          fill="#077A7D"
+        />
+
+        <rect
+          x="25"
+          y="46"
+          width="175"
+          height="6"
+          rx="3"
+          fill="#C9E4E0"
+        />
+
+        <!-- chart grid -->
+
+        <line
+          x1="45"
+          y1="85"
+          x2="45"
+          y2="218"
+          stroke="#BFD9D6"
+          stroke-width="2"
+        />
+
+        <line
+          x1="45"
+          y1="218"
+          x2="275"
+          y2="218"
+          stroke="#BFD9D6"
+          stroke-width="2"
+        />
+
+        <line
+          x1="45"
+          y1="175"
+          x2="275"
+          y2="175"
+          stroke="#E4EFED"
+          stroke-width="2"
+        />
+
+        <line
+          x1="45"
+          y1="132"
+          x2="275"
+          y2="132"
+          stroke="#E4EFED"
+          stroke-width="2"
+        />
+
+        <!-- Wet season line -->
+
+        <path
+          d="
+            M55 193
+            L95 178
+            L135 160
+            L175 139
+            L215 113
+            L263 82
+          "
+          fill="none"
+          stroke="#077A7D"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Dry season line -->
+
+        <path
+          d="
+            M55 203
+            L95 197
+            L135 189
+            L175 179
+            L215 167
+            L263 150
+          "
+          fill="none"
+          stroke="#F0C84B"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Wet season points -->
+
+        <circle cx="55" cy="193" r="6" fill="#7AE2CF"/>
+        <circle cx="95" cy="178" r="6" fill="#7AE2CF"/>
+        <circle cx="135" cy="160" r="6" fill="#7AE2CF"/>
+        <circle cx="175" cy="139" r="6" fill="#7AE2CF"/>
+        <circle cx="215" cy="113" r="6" fill="#7AE2CF"/>
+        <circle cx="263" cy="82" r="6" fill="#7AE2CF"/>
+
+        <!-- Dry season points -->
+
+        <circle cx="55" cy="203" r="5" fill="#FDEB9E"/>
+        <circle cx="95" cy="197" r="5" fill="#FDEB9E"/>
+        <circle cx="135" cy="189" r="5" fill="#FDEB9E"/>
+        <circle cx="175" cy="179" r="5" fill="#FDEB9E"/>
+        <circle cx="215" cy="167" r="5" fill="#FDEB9E"/>
+        <circle cx="263" cy="150" r="5" fill="#FDEB9E"/>
+
+      </g>
+
+
+      <!-- Wet-season badge -->
+
+      <g transform="translate(430 15)">
+
+        <rect
+          x="0"
+          y="0"
+          width="190"
+          height="53"
+          rx="27"
+          fill="#7AE2CF"
+        />
+
+        <circle
+          cx="27"
+          cy="26"
+          r="12"
+          fill="#06202B"
+        />
+
+        <path
+          d="M27 17 L27 35 M18 26 L36 26"
+          stroke="#FDEB9E"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+
+        <text
+          x="49"
+          y="33"
+          fill="#06202B"
+          font-size="15"
+          font-weight="900"
+        >
+          WET · +0.0026
+        </text>
+
+      </g>
+
+
+      <!-- Dry-season badge -->
+
+      <g transform="translate(500 345)">
+
+        <rect
+          x="0"
+          y="0"
+          width="185"
+          height="53"
+          rx="27"
+          fill="#FDEB9E"
+        />
+
+        <circle
+          cx="27"
+          cy="26"
+          r="12"
+          fill="#077A7D"
+        />
+
+        <path
+          d="M21 26 L33 26"
+          stroke="#FFFFFF"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+
+        <text
+          x="49"
+          y="33"
+          fill="#06202B"
+          font-size="15"
+          font-weight="900"
+        >
+          DRY · +0.0016
+        </text>
+
+      </g>
+
+
+      <!-- Rain cloud -->
+
+      <g transform="translate(55 185)">
+
+        <path
+          d="
+            M38 90
+            C17 90 4 76 4 58
+            C4 39 18 25 37 25
+            C44 10 58 3 74 3
+            C96 3 111 17 114 36
+            C132 37 145 50 145 67
+            C145 85 131 98 112 98
+            L38 98Z
+          "
+          fill="#7AE2CF"
+        />
+
+        <path
+          d="M38 70 L32 88"
+          stroke="#077A7D"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M67 70 L61 88"
+          stroke="#077A7D"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M96 70 L90 88"
+          stroke="#077A7D"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+
+      </g>
+
+
+      <!-- Rising arrow -->
+
+      <g transform="translate(575 125) rotate(-15)">
+
+        <path
+          d="M0 80 L75 5"
+          stroke="#FDEB9E"
+          stroke-width="12"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M43 7 L75 5 L73 37"
+          fill="none"
+          stroke="#FDEB9E"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </g>
+
+
+      <!-- Mangrove base -->
+
+      <path
+        d="
+          M0 455
+          C80 425 150 462 230 435
+          C315 405 390 460 470 430
+          C565 395 640 450 720 422
+          L720 520
+          L0 520Z
+        "
+        fill="#077A7D"
+      />
+
+      <!-- Mangrove tree -->
+
+      <g transform="translate(90 348)">
+
+        <path
+          d="M50 108 L50 52"
+          stroke="#06202B"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M50 75 C31 64 17 51 5 34"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M50 78 C69 65 83 51 96 32"
+          fill="none"
+          stroke="#06202B"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+
+        <circle
+          cx="50"
+          cy="43"
+          r="40"
+          fill="#7AE2CF"
+        />
+
+        <circle
+          cx="17"
+          cy="54"
+          r="25"
+          fill="#4BC7B5"
+        />
+
+        <circle
+          cx="85"
+          cy="54"
+          r="25"
+          fill="#4BC7B5"
+        />
+
+      </g>
+
+
+      <!-- Season legend -->
+
+      <g transform="translate(420 450)">
+
+        <circle cx="10" cy="10" r="7" fill="#7AE2CF"/>
+
+        <text
+          x="25"
+          y="15"
+          fill="#FFFFFF"
+          font-size="13"
+          font-weight="800"
+        >
+          Wet season
+        </text>
+
+        <circle cx="120" cy="10" r="7" fill="#FDEB9E"/>
+
+        <text
+          x="135"
+          y="15"
+          fill="#FFFFFF"
+          font-size="13"
+          font-weight="800"
+        >
+          Dry season
+        </text>
+
+      </g>
+
+    </svg>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRO
+     ===================================================== -->
+
+<section class="intro">
+
+  <div class="label">
+    2000–2020 · Seasonal trend
+  </div>
+
+  <h2>
+    Both seasons became greener — but the wet season led
+  </h2>
+
+  <p>
+    NDVI increased steadily in both seasons. The wet-season
+    increase was <strong>0.0026/year</strong>, substantially higher
+    than the dry-season increase of <strong>0.0016/year</strong>.
+    Increased precipitation helped drive greening across several
+    parts of the Sundarbans.
+  </p>
+
+</section>
+
+
+<!-- =====================================================
+     GROWTH RATE CARDS
+     ===================================================== -->
+
+<section class="rate-grid">
+
+
+  <article class="rate-card wet">
+
+    <div class="rate-top">
+
+      <div class="rate-icon">
+        ☁
+      </div>
+
+      <h3>
+        Wet Season
+      </h3>
+
+    </div>
+
+    <div class="rate-value">
+      +0.0026
+    </div>
+
+    <div class="rate-unit">
+      NDVI units per year
+    </div>
+
+    <p class="rate-note">
+      The stronger seasonal trend indicates more widespread
+      vegetation improvement during the wetter months.
+    </p>
+
+  </article>
+
+
+  <article class="rate-card dry">
+
+    <div class="rate-top">
+
+      <div class="rate-icon">
+        ☀
+      </div>
+
+      <h3>
+        Dry Season
+      </h3>
+
+    </div>
+
+    <div class="rate-value">
+      +0.0016
+    </div>
+
+    <div class="rate-unit">
+      NDVI units per year
+    </div>
+
+    <p class="rate-note">
+      Greenness still increased, but at a slower rate than
+      during the wet season.
+    </p>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     SEASON COMPARISON
+     ===================================================== -->
+
+<section class="comparison">
+
+  <div class="comparison-heading">
+
+    <h2>
+      Wet season leads the growth trend
+    </h2>
+
+    <p>
+      Relative comparison of the reported annual NDVI
+      growth rates.
+    </p>
+
+  </div>
+
+
+  <div class="bar-area">
+
+
+    <div class="bar-group">
+
+      <div class="bar-title">
+        <span>Wet season</span>
+        <span>0.0026 / year</span>
+      </div>
+
+      <div class="bar-track">
+        <div class="bar-fill wet"></div>
+      </div>
+
+      <div class="bar-caption">
+        Reference level · strongest seasonal increase
+      </div>
+
+    </div>
+
+
+    <div class="bar-group">
+
+      <div class="bar-title">
+        <span>Dry season</span>
+        <span>0.0016 / year</span>
+      </div>
+
+      <div class="bar-track">
+        <div class="bar-fill dry"></div>
+      </div>
+
+      <div class="bar-caption">
+        About 62% of the wet-season growth rate
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     REGIONAL PATTERN
+     ===================================================== -->
+
+<section class="regions">
+
+
+  <article class="region-card highlight">
+
+    <div class="label" style="color:var(--cream);">
+      Wet-season improvement
+    </div>
+
+    <h2>
+      North · South · West
+    </h2>
+
+    <p>
+      These regions showed notable wet-season NDVI improvement,
+      with increased precipitation identified as an important
+      driver.
+    </p>
+
+    <div class="region-list">
+
+      <span class="region-pill">
+        North
+      </span>
+
+      <span class="region-pill">
+        South
+      </span>
+
+      <span class="region-pill">
+        West
+      </span>
+
+    </div>
+
+  </article>
+
+
+  <article class="region-card">
+
+    <div class="label">
+      Lower NDVI areas
+    </div>
+
+    <h2>
+      Southwest · Northeast
+    </h2>
+
+    <p>
+      Lower NDVI values were particularly evident during the
+      dry season, highlighting stronger seasonal constraints
+      on vegetation greenness.
+    </p>
+
+    <div class="region-list">
+
+      <span class="region-pill">
+        Southwest
+      </span>
+
+      <span class="region-pill">
+        Northeast
+      </span>
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     KEY INSIGHT
+     ===================================================== -->
+
+<section class="insight">
+
+  <div class="insight-content">
+
+    <div class="insight-label">
+      Key interpretation
+    </div>
+
+    <h2>
+      More rainfall, stronger seasonal greening.
+    </h2>
+
+    <p>
+      The wet season combines a higher NDVI growth rate with
+      precipitation-driven improvement across the North, South
+      and West. The dry season also shows positive growth, but
+      its lower rate suggests that vegetation response is more
+      constrained during the drier part of the year.
+    </p>
+
+  </div>
+
+
+  <!-- Decorative seasonal-cycle vector -->
+
+  <svg
+    class="insight-graphic"
+    viewBox="0 0 260 190"
+    aria-hidden="true"
+  >
+
+    <!-- circular seasonal cycle -->
+
+    <path
+      d="M130 24
+         A71 71 0 1 1 68 61"
+      fill="none"
+      stroke="#077A7D"
+      stroke-width="8"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M70 62 L68 38 L92 49"
+      fill="none"
+      stroke="#077A7D"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- leaf -->
+
+    <path
+      d="M130 76
+         C105 81 96 101 104 120
+         C122 121 142 108 147 84
+         C143 80 137 77 130 76Z"
+      fill="#7AE2CF"
+    />
+
+    <path
+      d="M106 117 L142 85"
+      stroke="#077A7D"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+    <!-- rain -->
+
+    <path
+      d="M170 130 L164 147"
+      stroke="#077A7D"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M192 130 L186 147"
+      stroke="#077A7D"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M214 130 L208 147"
+      stroke="#077A7D"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="
+        M161 125
+        C154 125 149 120 149 113
+        C149 106 154 101 161 101
+        C164 96 169 93 175 93
+        C184 93 191 99 192 107
+        C200 107 205 112 205 119
+        C205 126 200 130 193 130
+        Z
+      "
+      fill="#7AE2CF"
+    />
+
+  </svg>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL TAKEAWAY
+     ===================================================== -->
+
+<section class="final">
+
+  <div class="final-content">
+
+    <div class="final-label">
+      Block 18 · Key takeaway
+    </div>
+
+    <h2>
+      Both seasons show steady NDVI growth — with the wet season clearly ahead.
+    </h2>
+
+    <p>
+      Wet-season NDVI increased at <strong>0.0026/year</strong>,
+      compared with <strong>0.0016/year</strong> during the dry
+      season. Increased precipitation helped support greening
+      across the North, South and West.
+    </p>
+
+  </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     FLOATING NAVIGATION
+     ===================================================== -->
+
+<nav
+  class="floating-nav"
+  aria-label="Study navigation"
+>
+
+  <button
+    class="nav-button home"
+    type="button"
+    onclick="goHome()"
+    aria-label="Home"
+  >
+    <span class="nav-icon">⌂</span>
+    <span class="label">Home</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goBack()"
+    aria-label="Previous block"
+  >
+    <span class="nav-icon">←</span>
+    <span class="label">Back</span>
+  </button>
+
+
+  <button
+    class="nav-button"
+    type="button"
+    onclick="goNext()"
+    aria-label="Next block"
+  >
+    <span class="label">Next</span>
+    <span class="nav-icon">→</span>
+  </button>
+
+</nav>
+
+
+<script>
+
+/*
+  Change these filenames if your project uses
+  different filenames.
+*/
+
+const HOME_PAGE = "main.html";
+const BACK_PAGE = "17.html";
+const NEXT_PAGE = "19.html";
+
+function goHome(){
+  window.location.href = HOME_PAGE;
+}
+
+function goBack(){
+  window.location.href = BACK_PAGE;
+}
+
+function goNext(){
+  window.location.href = NEXT_PAGE;
+}
+
+</script>
+
+</body>
+</html>
